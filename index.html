@@ -360,6 +360,21 @@
       animation: orbitRing2 12s linear infinite;
     }
 
+    /* Performance: defer offscreen below-the-fold rendering */
+    #services, #portfolio, #contact, footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 700px;
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#07070a] text-white font-sans antialiased selection:bg-red-600 selection:text-white">
@@ -1744,21 +1759,17 @@
   <!-- ========================================================================= -->
   <!-- 7. 5-STEP GROWTH ENGINE PROTOCOL (PHOTO 5 - RETHEMED RED/BLACK)            -->
   <!-- ========================================================================= -->
-  <section class="w-full relative overflow-hidden py-24 lg:py-28 bg-[#0a0a0f] text-white border-y border-red-500/20" id="protocol">
+  <section class="w-full relative overflow-hidden py-14 sm:py-16 lg:py-20 bg-[#0a0a0f] text-white border-y border-red-500/20" id="protocol">
     <!-- Ambient Red Nebulae -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
       <div class="absolute -top-32 left-1/4 w-[550px] h-[550px] bg-gradient-to-br from-red-600/15 via-rose-500/10 to-transparent rounded-full blur-[140px] animate-pulse"></div>
       <div class="absolute -bottom-32 right-1/4 w-[550px] h-[550px] bg-gradient-to-tr from-rose-600/15 via-red-700/10 to-transparent rounded-full blur-[140px] animate-pulse" style="animation-delay: 2s;"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 space-y-14">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 space-y-8 sm:space-y-10">
       
       <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-950/70 border border-red-500/30 text-red-300 text-xs font-mono font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(239,68,68,0.25)]">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-          <span>THE PROTOCOL // SEQUENTIAL ENGINE</span>
-        </div>
+      <div class="text-center max-w-2xl mx-auto space-y-3">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
           Our 5–Step <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-300 to-white drop-shadow-[0_0_30px_rgba(239,68,68,0.5)]">Growth Engine</span>
         </h2>
@@ -1767,230 +1778,95 @@
         </p>
       </div>
 
-      <!-- Moving Pipeline Track -->
-      <div class="relative pt-4 sm:pt-6 pb-2" id="protocol-engine">
-        
-        <!-- MOBILE VIEW (<768px): Sleek Connected Step Process Timeline (No Stacked Detached Floating Boxes) -->
-        <div class="md:hidden relative space-y-3.5 pl-3">
-          
-          <!-- Continuous Left Connector Laser Line -->
-          <div class="absolute left-6 top-4 bottom-4 w-[2px] bg-gradient-to-b from-red-500 via-rose-500/50 to-transparent pointer-events-none"></div>
+      <!-- Interactive Wow-Factor Stage Showcase -->
+      <div class="relative pt-2" id="protocol-engine">
 
-          <!-- Step 1 -->
-          <div class="flex items-start gap-3.5 relative z-10 group cursor-pointer" onclick="setActiveStep(1)">
-            <div class="w-8 h-8 rounded-xl bg-red-600 text-white font-mono font-black text-xs flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(239,68,68,0.6)] border border-red-400 mt-0.5">
-              01
-            </div>
-            <div class="flex-1 p-3.5 rounded-xl bg-[#111219]/90 border border-red-500/40 backdrop-blur-md shadow-md">
-              <div class="flex items-center justify-between">
-                <span class="text-[9px] font-mono font-bold text-red-400 uppercase tracking-wider">STAGE 01</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-              </div>
-              <h3 class="text-sm font-extrabold text-white tracking-tight mt-0.5">Discover</h3>
-              <p class="text-xs text-slate-300 font-normal mt-0.5">Audit &amp; Positioning &bull; <span class="text-red-400 font-mono text-[10px]">Unit Economics Matrix</span></p>
-            </div>
+        <!-- MOBILE VIEW (<768px): Compact Tappable Card Deck with Top Pill Indicator -->
+        <div class="md:hidden space-y-4">
+          <div class="flex items-center justify-between gap-1.5 bg-white/[0.03] border border-white/10 rounded-full p-1.5 backdrop-blur-sm" role="tablist" aria-label="Protocol Stages">
+            <button type="button" onclick="window.setProtocolStage(0)" class="proto-mob-tab flex-1 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all duration-300 bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.45)]" data-stage="0">01</button>
+            <button type="button" onclick="window.setProtocolStage(1)" class="proto-mob-tab flex-1 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all duration-300 text-slate-400 hover:text-white" data-stage="1">02</button>
+            <button type="button" onclick="window.setProtocolStage(2)" class="proto-mob-tab flex-1 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all duration-300 text-slate-400 hover:text-white" data-stage="2">03</button>
+            <button type="button" onclick="window.setProtocolStage(3)" class="proto-mob-tab flex-1 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all duration-300 text-slate-400 hover:text-white" data-stage="3">04</button>
+            <button type="button" onclick="window.setProtocolStage(4)" class="proto-mob-tab flex-1 py-1.5 rounded-full text-[11px] font-mono font-bold transition-all duration-300 text-slate-400 hover:text-white" data-stage="4">05</button>
           </div>
 
-          <!-- Step 2 -->
-          <div class="flex items-start gap-3.5 relative z-10 group cursor-pointer" onclick="setActiveStep(2)">
-            <div class="w-8 h-8 rounded-xl bg-[#161722] text-slate-300 font-mono font-black text-xs flex items-center justify-center shrink-0 border border-white/20 mt-0.5 group-hover:border-red-500">
-              02
-            </div>
-            <div class="flex-1 p-3.5 rounded-xl bg-[#111219]/90 border border-white/10 hover:border-red-500/40 backdrop-blur-md shadow-sm transition-all">
-              <div class="flex items-center justify-between">
-                <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">STAGE 02</span>
+          <div id="proto-mob-card" class="relative rounded-2xl p-6 bg-gradient-to-br from-[#13141c] via-[#0c0d12] to-[#08080c] border border-red-500/35 shadow-[0_15px_40px_-10px_rgba(220,38,38,0.22)] overflow-hidden transition-all duration-300">
+            <div class="absolute -right-3 -top-6 text-[96px] font-black text-white/[0.04] select-none pointer-events-none leading-none" id="proto-mob-num">01</div>
+            <div class="relative z-10 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center shrink-0">
+                  <span id="proto-mob-icon" class="material-symbols-outlined text-[18px]">travel_explore</span>
+                </div>
+                <div>
+                  <span id="proto-mob-kicker" class="text-[10px] font-mono text-red-400 uppercase tracking-widest block">STAGE 01</span>
+                  <h3 id="proto-mob-title" class="text-xl font-black text-white tracking-tight">Discover</h3>
+                </div>
               </div>
-              <h3 class="text-sm font-extrabold text-white tracking-tight mt-0.5">Strategize</h3>
-              <p class="text-xs text-slate-300 font-normal mt-0.5">CAC/LTV Blueprint &bull; <span class="text-red-400 font-mono text-[10px]">Precision Funnel</span></p>
+              <p id="proto-mob-desc" class="text-sm text-slate-300 leading-relaxed">Unit Economics Audit &amp; Market Positioning</p>
+              <div class="pt-2 flex items-center justify-between border-t border-white/10">
+                <span id="proto-mob-tag" class="text-[11px] font-mono text-red-300/90">Market Intelligence</span>
+                <span class="text-[10px] font-mono text-white/40">TAP 01-05 ABOVE</span>
+              </div>
             </div>
           </div>
-
-          <!-- Step 3 -->
-          <div class="flex items-start gap-3.5 relative z-10 group cursor-pointer" onclick="setActiveStep(3)">
-            <div class="w-8 h-8 rounded-xl bg-[#161722] text-slate-300 font-mono font-black text-xs flex items-center justify-center shrink-0 border border-white/20 mt-0.5 group-hover:border-red-500">
-              03
-            </div>
-            <div class="flex-1 p-3.5 rounded-xl bg-[#111219]/90 border border-white/10 hover:border-red-500/40 backdrop-blur-md shadow-sm transition-all">
-              <div class="flex items-center justify-between">
-                <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">STAGE 03</span>
-              </div>
-              <h3 class="text-sm font-extrabold text-white tracking-tight mt-0.5">Create</h3>
-              <p class="text-xs text-slate-300 font-normal mt-0.5">High-Hook Creative Assets &bull; <span class="text-red-400 font-mono text-[10px]">Math Synthesis</span></p>
-            </div>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="flex items-start gap-3.5 relative z-10 group cursor-pointer" onclick="setActiveStep(4)">
-            <div class="w-8 h-8 rounded-xl bg-[#161722] text-slate-300 font-mono font-black text-xs flex items-center justify-center shrink-0 border border-white/20 mt-0.5 group-hover:border-red-500">
-              04
-            </div>
-            <div class="flex-1 p-3.5 rounded-xl bg-[#111219]/90 border border-white/10 hover:border-red-500/40 backdrop-blur-md shadow-sm transition-all">
-              <div class="flex items-center justify-between">
-                <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">STAGE 04</span>
-              </div>
-              <h3 class="text-sm font-extrabold text-white tracking-tight mt-0.5">Execute</h3>
-              <p class="text-xs text-slate-300 font-normal mt-0.5">Omnichannel Scaling &bull; <span class="text-red-400 font-mono text-[10px]">Media Placement</span></p>
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="flex items-start gap-3.5 relative z-10 group cursor-pointer" onclick="setActiveStep(5)">
-            <div class="w-8 h-8 rounded-xl bg-[#161722] text-slate-300 font-mono font-black text-xs flex items-center justify-center shrink-0 border border-white/20 mt-0.5 group-hover:border-red-500">
-              05
-            </div>
-            <div class="flex-1 p-3.5 rounded-xl bg-[#111219]/90 border border-white/10 hover:border-red-500/40 backdrop-blur-md shadow-sm transition-all">
-              <div class="flex items-center justify-between">
-                <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-wider">STAGE 05</span>
-              </div>
-              <h3 class="text-sm font-extrabold text-white tracking-tight mt-0.5">Optimize</h3>
-              <p class="text-xs text-slate-300 font-normal mt-0.5">Attribution Tuning &bull; <span class="text-red-400 font-mono text-[10px]">Compounded Equity</span></p>
-            </div>
-          </div>
-
         </div>
 
-        <!-- DESKTOP VIEW (≥768px): Animated Connecting Rail with Moving Comet Beam -->
-        <div class="hidden md:block absolute top-[52px] left-[7%] right-[7%] h-1.5 bg-[#181822] rounded-full overflow-hidden z-0 border border-white/10">
-          <div id="protocol-progress-bar" class="absolute top-0 left-0 h-full bg-gradient-to-r from-red-500 via-rose-500 to-white transition-all duration-700 ease-out" style="width: 20%;"></div>
-          <div class="laser-comet-stream"></div>
-        </div>
+        <!-- DESKTOP VIEW (>=768px): Elevated 3D Dark-Glass Showcase + Interactive Progress Beam -->
+        <div class="hidden md:block space-y-6">
+          <div id="proto-desk-card" class="relative rounded-3xl p-8 lg:p-10 bg-gradient-to-br from-[#14151e] via-[#0b0c11] to-[#08080c] border border-red-500/30 shadow-[0_25px_60px_-15px_rgba(220,38,38,0.2)] overflow-hidden transition-all duration-500">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/60 to-transparent pointer-events-none"></div>
+            <div id="proto-desk-num" class="absolute right-8 -bottom-6 text-[150px] lg:text-[180px] font-black text-white/[0.035] select-none pointer-events-none leading-none tracking-tighter">01</div>
 
-        <!-- DESKTOP VIEW (≥768px): 5 Interactive Step Columns -->
-        <div class="hidden md:grid md:grid-cols-5 gap-3.5 sm:gap-5 relative z-10">
-          
-          <!-- Step 1: Discover -->
-          <div class="flex flex-col items-center text-center space-y-5 cursor-pointer protocol-step-col" data-step="1">
-            <div class="step-node-bubble active-node relative w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 text-white flex items-center justify-center shadow-[0_0_30px_rgba(239,68,68,0.7)] border border-red-400 group-hover:scale-110">
-              <span class="text-lg font-black tracking-tight relative z-10 font-mono">01</span>
-              <div class="node-status-badge absolute -top-3 px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-black tracking-wider uppercase z-10 shadow-[0_0_10px_#ef4444]">
-                ACTIVE
-              </div>
-            </div>
-            
-            <div class="protocol-step-card active-step w-full bg-[#111219]/90 backdrop-blur-xl p-5 pb-6 rounded-2xl border border-white/15 shadow-xl flex flex-col justify-between min-h-[140px]">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-center gap-1.5 text-red-400 text-[11px] font-mono font-bold uppercase pb-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
-                  <span>Stage 01</span>
+            <div class="relative z-10 grid grid-cols-12 gap-8 items-center">
+              <div class="col-span-8 space-y-4">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-mono font-bold uppercase tracking-widest">
+                  <span id="proto-desk-kicker">STAGE 01 // DISCOVER</span>
                 </div>
-                <h3 class="text-base font-bold text-white tracking-tight leading-snug">Discover</h3>
-                <p class="text-xs text-slate-300 leading-relaxed font-normal">Audit &amp; Positioning</p>
+                <h3 id="proto-desk-title" class="text-3xl lg:text-4xl font-black text-white tracking-tight">Discover</h3>
+                <p id="proto-desk-desc" class="text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl">Unit Economics Audit &amp; Market Positioning</p>
               </div>
-              <div class="pt-2 text-[10px] font-mono text-red-400/90 border-t border-white/10 mt-2">
-                Unit Economics Matrix
+              <div class="col-span-4 flex flex-col items-end justify-center gap-3">
+                <div class="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center shadow-[0_0_30px_rgba(220,38,38,0.25)]">
+                  <span id="proto-desk-icon" class="material-symbols-outlined text-[32px]">travel_explore</span>
+                </div>
+                <span id="proto-desk-tag" class="text-xs font-mono text-red-300/90 uppercase tracking-wider">Market Intelligence</span>
               </div>
             </div>
           </div>
 
-          <!-- Step 2: Strategize -->
-          <div class="flex flex-col items-center text-center space-y-5 cursor-pointer protocol-step-col" data-step="2">
-            <div class="step-node-bubble relative w-16 h-16 rounded-2xl bg-[#13141f] text-slate-300 border border-white/20 flex items-center justify-center shadow-md">
-              <span class="text-lg font-black tracking-tight relative z-10 font-mono">02</span>
-              <div class="node-status-badge hidden absolute -top-3 px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-black tracking-wider uppercase z-10 shadow-[0_0_10px_#ef4444]">
-                ACTIVE
-              </div>
+          <div class="relative bg-white/[0.02] border border-white/10 rounded-2xl p-2">
+            <div class="relative grid grid-cols-5 gap-2" role="tablist" aria-label="Protocol Stages">
+              <button type="button" onclick="window.setProtocolStage(0)" onmouseenter="window.setProtocolStage(0)" class="proto-desk-tab group relative z-10 text-left px-4 py-3 rounded-xl transition-all duration-300 bg-red-600/15 border border-red-500/40" data-stage="0">
+                <span class="text-[10px] font-mono font-bold text-red-400 block">01</span>
+                <span class="text-sm font-bold text-white block truncate">Discover</span>
+              </button>
+              <button type="button" onclick="window.setProtocolStage(1)" onmouseenter="window.setProtocolStage(1)" class="proto-desk-tab group relative z-10 text-left px-4 py-3 rounded-xl transition-all duration-300 border border-transparent hover:bg-white/[0.04]" data-stage="1">
+                <span class="text-[10px] font-mono font-bold text-slate-500 group-hover:text-red-400 block">02</span>
+                <span class="text-sm font-bold text-slate-300 group-hover:text-white block truncate">Strategize</span>
+              </button>
+              <button type="button" onclick="window.setProtocolStage(2)" onmouseenter="window.setProtocolStage(2)" class="proto-desk-tab group relative z-10 text-left px-4 py-3 rounded-xl transition-all duration-300 border border-transparent hover:bg-white/[0.04]" data-stage="2">
+                <span class="text-[10px] font-mono font-bold text-slate-500 group-hover:text-red-400 block">03</span>
+                <span class="text-sm font-bold text-slate-300 group-hover:text-white block truncate">Create</span>
+              </button>
+              <button type="button" onclick="window.setProtocolStage(3)" onmouseenter="window.setProtocolStage(3)" class="proto-desk-tab group relative z-10 text-left px-4 py-3 rounded-xl transition-all duration-300 border border-transparent hover:bg-white/[0.04]" data-stage="3">
+                <span class="text-[10px] font-mono font-bold text-slate-500 group-hover:text-red-400 block">04</span>
+                <span class="text-sm font-bold text-slate-300 group-hover:text-white block truncate">Execute</span>
+              </button>
+              <button type="button" onclick="window.setProtocolStage(4)" onmouseenter="window.setProtocolStage(4)" class="proto-desk-tab group relative z-10 text-left px-4 py-3 rounded-xl transition-all duration-300 border border-transparent hover:bg-white/[0.04]" data-stage="4">
+                <span class="text-[10px] font-mono font-bold text-slate-500 group-hover:text-red-400 block">05</span>
+                <span class="text-sm font-bold text-slate-300 group-hover:text-white block truncate">Optimize</span>
+              </button>
             </div>
-            
-            <div class="protocol-step-card w-full bg-[#111219]/90 backdrop-blur-xl p-5 pb-6 rounded-2xl border border-white/15 shadow-xl flex flex-col justify-between min-h-[140px]">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-center gap-1.5 text-white/50 text-[11px] font-mono font-semibold uppercase pb-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                  <span>Stage 02</span>
-                </div>
-                <h3 class="text-base font-bold text-white tracking-tight leading-snug">Strategize</h3>
-                <p class="text-xs text-slate-300 leading-relaxed font-normal">CAC/LTV Blueprint</p>
-              </div>
-              <div class="pt-2 text-[10px] font-mono text-red-400/90 border-t border-white/10 mt-2">
-                Precision Acquisition Funnel
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 3: Create -->
-          <div class="flex flex-col items-center text-center space-y-5 cursor-pointer protocol-step-col" data-step="3">
-            <div class="step-node-bubble relative w-16 h-16 rounded-2xl bg-[#13141f] text-slate-300 border border-white/20 flex items-center justify-center shadow-md">
-              <span class="text-lg font-black tracking-tight relative z-10 font-mono">03</span>
-              <div class="node-status-badge hidden absolute -top-3 px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-black tracking-wider uppercase z-10 shadow-[0_0_10px_#ef4444]">
-                ACTIVE
-              </div>
-            </div>
-            
-            <div class="protocol-step-card w-full bg-[#111219]/90 backdrop-blur-xl p-5 pb-6 rounded-2xl border border-white/15 shadow-xl flex flex-col justify-between min-h-[140px]">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-center gap-1.5 text-white/50 text-[11px] font-mono font-semibold uppercase pb-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                  <span>Stage 03</span>
-                </div>
-                <h3 class="text-base font-bold text-white tracking-tight leading-snug">Create</h3>
-                <p class="text-xs text-slate-300 leading-relaxed font-normal">High-Hook Assets</p>
-              </div>
-              <div class="pt-2 text-[10px] font-mono text-red-400/90 border-t border-white/10 mt-2">
-                Artistic Math Synthesis
-              </div>
+            <div class="mt-2 h-0.5 w-full bg-white/10 rounded-full overflow-hidden">
+              <div id="proto-progress-beam" class="h-full bg-gradient-to-r from-red-600 via-rose-400 to-red-500 shadow-[0_0_12px_rgba(239,68,68,0.8)] transition-transform duration-500 ease-out origin-left" style="transform: scaleX(0.2);"></div>
             </div>
           </div>
-
-          <!-- Step 4: Execute -->
-          <div class="flex flex-col items-center text-center space-y-5 cursor-pointer protocol-step-col" data-step="4">
-            <div class="step-node-bubble relative w-16 h-16 rounded-2xl bg-[#13141f] text-slate-300 border border-white/20 flex items-center justify-center shadow-md">
-              <span class="text-lg font-black tracking-tight relative z-10 font-mono">04</span>
-              <div class="node-status-badge hidden absolute -top-3 px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-black tracking-wider uppercase z-10 shadow-[0_0_10px_#ef4444]">
-                ACTIVE
-              </div>
-            </div>
-            
-            <div class="protocol-step-card w-full bg-[#111219]/90 backdrop-blur-xl p-5 pb-6 rounded-2xl border border-white/15 shadow-xl flex flex-col justify-between min-h-[140px]">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-center gap-1.5 text-white/50 text-[11px] font-mono font-semibold uppercase pb-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                  <span>Stage 04</span>
-                </div>
-                <h3 class="text-base font-bold text-white tracking-tight leading-snug">Execute</h3>
-                <p class="text-xs text-slate-300 leading-relaxed font-normal">Omnichannel Scale</p>
-              </div>
-              <div class="pt-2 text-[10px] font-mono text-red-400/90 border-t border-white/10 mt-2">
-                Aggressive Media Placement
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 5: Optimize -->
-          <div class="flex flex-col items-center text-center space-y-5 cursor-pointer protocol-step-col" data-step="5">
-            <div class="step-node-bubble relative w-16 h-16 rounded-2xl bg-[#13141f] text-slate-300 border border-white/20 flex items-center justify-center shadow-md">
-              <span class="text-lg font-black tracking-tight relative z-10 font-mono">05</span>
-              <div class="node-status-badge hidden absolute -top-3 px-2 py-0.5 rounded-full bg-red-500 text-white text-[9px] font-black tracking-wider uppercase z-10 shadow-[0_0_10px_#ef4444]">
-                ACTIVE
-              </div>
-            </div>
-            
-            <div class="protocol-step-card w-full bg-[#111219]/90 backdrop-blur-xl p-5 pb-6 rounded-2xl border border-white/15 shadow-xl flex flex-col justify-between min-h-[140px]">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-center gap-1.5 text-white/50 text-[11px] font-mono font-semibold uppercase pb-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                  <span>Stage 05</span>
-                </div>
-                <h3 class="text-base font-bold text-white tracking-tight leading-snug">Optimize</h3>
-                <p class="text-xs text-slate-300 leading-relaxed font-normal">Attribution Tuning</p>
-              </div>
-              <div class="pt-2 text-[10px] font-mono text-red-400/90 border-t border-white/10 mt-2">
-                Compounded Equity Growth
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>
 
       <!-- Live Telemetry Readout -->
-      <div class="text-center pt-2">
-        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#111219] border border-red-500/30 text-white text-xs font-mono backdrop-blur-md shadow-[0_0_25px_rgba(239,68,68,0.2)]">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-          <span class="text-red-400 font-bold" id="protocol-live-hud">PROTOCOL ENGINE ACTIVE // STAGE 01: AUDIT &amp; POSITIONING</span>
-          <span class="text-white/20 hidden sm:inline">|</span>
-          <span class="text-slate-400 hidden sm:inline">HOVER STAGES TO INSPECT</span>
-        </div>
-      </div>
 
     </div>
   </section>
@@ -2060,7 +1936,7 @@
                   <span class="material-symbols-outlined text-[15px] text-red-400">call</span>
                   <span>Direct Phone Number</span>
                 </label>
-                <input class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-red-400/40 transition-all" placeholder="+1 (555) 019-2834" type="tel">
+                <input class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-red-400/40 transition-all" placeholder="+1 (555) 019-2834" type="tel" required>
               </div>
 
               <!-- Growth Objective -->
@@ -2219,24 +2095,33 @@
   window.addEventListener('scroll', handleNavScroll, { passive: true });
   window.addEventListener('DOMContentLoaded', handleNavScroll);
   handleNavScroll();
-
-  // Hero Interactive Particle Canvas with Cursor Interaction
+  </script>
+  <script src="assets/admantra-perf.js"></script>
+  <script>
+  // Hero Particle Canvas
   (function initHeroCanvas() {
     const canvas = document.getElementById('hero-particle-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const perf = window.AdmantraPerf;
+    const profile = perf.profile;
     let particles = [];
-    let w, h;
-    let mouse = { x: -1000, y: -1000, active: false };
+    let w = 0, h = 0, rafId = null, lastTime = 0;
+    const mouse = { x: -1000, y: -1000, active: false };
 
     function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = canvas.parentElement.offsetHeight || window.innerHeight;
+      const dpr = perf.getCappedDpr(profile);
+      w = window.innerWidth;
+      h = (canvas.parentElement && canvas.parentElement.offsetHeight) || window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', perf.debounce(resize, 150), { passive: true });
 
-    for (let i = 0; i < 50; i++) {
+    const count = profile.heroParticles;
+    for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * (w || 1200),
         y: Math.random() * (h || 800),
@@ -2247,46 +2132,61 @@
       });
     }
 
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
-    });
+    if (profile.enableMouseTracking) {
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }, { passive: true });
 
-    window.addEventListener('mouseleave', () => {
-      mouse.active = false;
-    });
+      window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      }, { passive: true });
+    }
 
-    function drawHero() {
+    const maxDistSq = 120 * 120;
+    const mouseDistSq = 150 * 150;
+
+    function drawHero(now) {
+      rafId = requestAnimationFrame(drawHero);
+      if (profile.frameIntervalMs && now - lastTime < profile.frameIntervalMs) return;
+      const dt = lastTime ? Math.min((now - lastTime) / 16.667, 3) : 1;
+      lastTime = now;
+
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < particles.length; i++) {
+        const pi = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          const pj = particles[j];
+          const dx = pi.x - pj.x;
+          const dy = pi.y - pj.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
+            const dist = Math.sqrt(distSq);
             ctx.strokeStyle = `rgba(239, 68, 68, ${0.25 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.moveTo(pi.x, pi.y);
+            ctx.lineTo(pj.x, pj.y);
             ctx.stroke();
           }
         }
       }
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
 
-        if (mouse.active) {
+        if (mouse.active && profile.enableMouseTracking) {
           const mdx = p.x - mouse.x;
           const mdy = p.y - mouse.y;
-          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist < 150) {
-            p.x += (mdx / mdist) * 2;
-            p.y += (mdy / mdist) * 2;
+          const mdistSq = mdx * mdx + mdy * mdy;
+          if (mdistSq < mouseDistSq && mdistSq > 0) {
+            const mdist = Math.sqrt(mdistSq);
+            p.x += (mdx / mdist) * 2 * dt;
+            p.y += (mdy / mdist) * 2 * dt;
           }
         }
 
@@ -2294,10 +2194,14 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
-      });
-      requestAnimationFrame(drawHero);
+      }
     }
-    drawHero();
+
+    perf.attachCanvasLifecycle(
+      canvas,
+      () => { if (!rafId) { lastTime = 0; rafId = requestAnimationFrame(drawHero); } },
+      () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+    );
   })();
 
   // Nexus 3D Canvas
@@ -2533,36 +2437,40 @@
     const canvas = document.getElementById('luxury-hero-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const perf = window.AdmantraPerf;
+    const profile = perf.profile;
 
-    let w = 0, h = 0;
+    let w = 0, h = 0, rafId = null, lastTime = 0;
     let time = 0;
     const mouse = { x: -1000, y: -1000, targetX: 0, targetY: 0, currentX: 0, currentY: 0 };
 
     function resize() {
-      const dpr = window.devicePixelRatio || 1;
-      w = canvas.parentElement.offsetWidth || window.innerWidth;
-      h = canvas.parentElement.offsetHeight || window.innerHeight;
+      const dpr = perf.getCappedDpr(profile);
+      w = (canvas.parentElement && canvas.parentElement.offsetWidth) || window.innerWidth;
+      h = (canvas.parentElement && canvas.parentElement.offsetHeight) || window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', perf.debounce(resize, 150), { passive: true });
 
     // Smooth Mouse Physics
-    window.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.targetX = (e.clientX - rect.left - w / 2) / (w / 2);
-      mouse.targetY = (e.clientY - rect.top - h / 2) / (h / 2);
-    });
+    if (profile.enableMouseTracking) {
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.targetX = (e.clientX - rect.left - w / 2) / (w / 2);
+        mouse.targetY = (e.clientY - rect.top - h / 2) / (h / 2);
+      }, { passive: true });
 
-    window.addEventListener('mouseleave', () => {
-      mouse.targetX = 0;
-      mouse.targetY = 0;
-    });
+      window.addEventListener('mouseleave', () => {
+        mouse.targetX = 0;
+        mouse.targetY = 0;
+      }, { passive: true });
+    }
 
-    // 60 Luminous Micro Embers / Cinematic Bokeh Dust (Graceful & Elegant)
-    const dustCount = 55;
+    // Luminous Micro Embers / Cinematic Bokeh Dust
+    const dustCount = profile.luxuryDust;
     const dust = [];
     for (let i = 0; i < dustCount; i++) {
       dust.push({
@@ -2576,18 +2484,24 @@
       });
     }
 
-    // 5 Continuous Undulating Silk Ribbon Streams (Apple/Dolby Luxury Fluid Aesthetic)
-    const ribbons = [
+    // Continuous Undulating Silk Ribbon Streams
+    const allRibbons = [
       { yBase: 0.38, amp: 85, freq: 0.0018, speed: 0.012, color: 'rgba(239, 68, 68, 0.22)', width: 2.2 },
       { yBase: 0.44, amp: 110, freq: 0.0014, speed: 0.009, color: 'rgba(185, 28, 28, 0.28)', width: 2.8 },
       { yBase: 0.50, amp: 95, freq: 0.0020, speed: 0.014, color: 'rgba(244, 63, 94, 0.20)', width: 1.8 },
       { yBase: 0.56, amp: 125, freq: 0.0012, speed: 0.008, color: 'rgba(153, 27, 27, 0.25)', width: 3.2 },
       { yBase: 0.62, amp: 75, freq: 0.0022, speed: 0.015, color: 'rgba(239, 68, 68, 0.16)', width: 1.5 }
     ];
+    const ribbons = allRibbons.slice(0, profile.luxuryRibbons);
 
-    function render() {
+    function render(now) {
+      rafId = requestAnimationFrame(render);
+      if (profile.frameIntervalMs && now - lastTime < profile.frameIntervalMs) return;
+      const dt = lastTime ? Math.min((now - lastTime) / 16.667, 3) : 1;
+      lastTime = now;
+
       ctx.clearRect(0, 0, w, h);
-      time += 0.016;
+      time += 0.016 * dt;
 
       // Smooth camera damping
       mouse.currentX += (mouse.targetX - mouse.currentX) * 0.05;
@@ -2671,10 +2585,13 @@
       ctx.fillStyle = beamGrad;
       ctx.fillRect(cx - w * 0.45, cy - 1, w * 0.9, 2);
 
-      requestAnimationFrame(render);
     }
 
-    render();
+    perf.attachCanvasLifecycle(
+      canvas,
+      () => { if (!rafId) { lastTime = 0; rafId = requestAnimationFrame(render); } },
+      () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+    );
   })();
 
   // Mobile Hero Service Interactive Selector
@@ -2879,5 +2796,59 @@
 
 
 </script>
+  <script>
+  (function initWowProtocol() {
+    const stages = [
+      { num: '01', kicker: 'STAGE 01 // DISCOVER', title: 'Discover', desc: 'Unit Economics Audit & Market Positioning', tag: 'Market Intelligence', icon: 'travel_explore' },
+      { num: '02', kicker: 'STAGE 02 // STRATEGIZE', title: 'Strategize', desc: 'Full-Funnel Growth & Creative Architecture', tag: 'Growth Blueprint', icon: 'architecture' },
+      { num: '03', kicker: 'STAGE 03 // CREATE', title: 'Create', desc: 'High-Hook Creative Assets & Narrative Synthesis', tag: 'Production Engine', icon: 'movie_edit' },
+      { num: '04', kicker: 'STAGE 04 // EXECUTE', title: 'Execute', desc: 'Omnichannel Scaling & Precision Media Placement', tag: 'Media Velocity', icon: 'rocket_launch' },
+      { num: '05', kicker: 'STAGE 05 // OPTIMIZE', title: 'Optimize', desc: 'Attribution Tuning & Compounded Equity', tag: 'ROI Compounding', icon: 'monitoring' }
+    ];
+
+    window.setProtocolStage = function(idx) {
+      const s = stages[idx];
+      if (!s) return;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('proto-mob-num', s.num);
+      setTxt('proto-mob-kicker', 'STAGE ' + s.num);
+      setTxt('proto-mob-title', s.title);
+      setTxt('proto-mob-desc', s.desc);
+      setTxt('proto-mob-tag', s.tag);
+      setTxt('proto-mob-icon', s.icon);
+
+      setTxt('proto-desk-num', s.num);
+      setTxt('proto-desk-kicker', s.kicker);
+      setTxt('proto-desk-title', s.title);
+      setTxt('proto-desk-desc', s.desc);
+      setTxt('proto-desk-tag', s.tag);
+      setTxt('proto-desk-icon', s.icon);
+
+      const beam = document.getElementById('proto-progress-beam');
+      if (beam) beam.style.transform = `scaleX(${(idx + 1) * 0.2})`;
+
+      document.querySelectorAll('.proto-mob-tab').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('bg-red-600', 'text-white', 'shadow-[0_0_15px_rgba(220,38,38,0.45)]');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('bg-red-600', 'text-white', 'shadow-[0_0_15px_rgba(220,38,38,0.45)]');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      document.querySelectorAll('.proto-desk-tab').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('bg-red-600/15', 'border-red-500/40');
+          btn.classList.remove('border-transparent');
+        } else {
+          btn.classList.remove('bg-red-600/15', 'border-red-500/40');
+          btn.classList.add('border-transparent');
+        }
+      });
+    };
+  })();
+  </script>
 </body>
 </html>

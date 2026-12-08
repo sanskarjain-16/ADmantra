@@ -1673,7 +1673,7 @@ if ( ! $has_custom_content ) :
                   <span class="material-symbols-outlined text-[15px] text-red-400">call</span>
                   <span>Direct Phone Number</span>
                 </label>
-                <input class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-red-400/40 transition-all" placeholder="+1 (555) 019-2834" type="tel">
+                <input class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-red-400/40 transition-all" placeholder="+1 (555) 019-2834" type="tel" required>
               </div>
 
               <!-- Growth Objective -->
