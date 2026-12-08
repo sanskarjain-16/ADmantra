@@ -1739,7 +1739,7 @@ if ( ! $has_custom_content ) :
           <li><a class="hover:text-red-400 transition-colors" href="#why-admantra">The Formula</a></li>
           <li><a class="hover:text-red-400 transition-colors" href="#portfolio">Portfolio</a></li>
           <li><a class="hover:text-red-400 transition-colors" href="#protocol">Protocol</a></li>
-          <li><a class="hover:text-red-400 transition-colors" href="#contact">Contact</a></li>
+          <li><a class="hover:text-red-400 transition-colors" href="contact.html">Contact</a></li>
         </ul>
       </div>
 
