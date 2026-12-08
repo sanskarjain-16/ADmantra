@@ -48,15 +48,6 @@
         </ul>
       </div>
 
-      <div class="lg:col-span-4 space-y-3">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Growth Dispatch</p>
-        <p class="text-xs text-slate-400">Receive our bi-weekly breakdown of media performance dynamics, attribution algorithms, and scaling metrics.</p>
-        <form class="flex flex-col sm:flex-row gap-2 pt-1" onsubmit="alert('Thank you for subscribing to Growth Dispatch!'); return false;">
-          <input class="flex-1 h-10 px-3 rounded-lg bg-[#111219] border border-white/20 text-white placeholder:text-slate-500 text-xs outline-none focus:ring-2 focus:ring-red-500" placeholder="Enter executive email" type="email" required>
-          <button class="h-10 px-5 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition-all shrink-0 shadow-sm" type="submit">Subscribe</button>
-        </form>
-        <p class="text-[10px] text-slate-500 font-mono">Zero spam. High-signal growth analysis only.</p>
-      </div>
     </div>
 
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
