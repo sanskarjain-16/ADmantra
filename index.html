@@ -1221,7 +1221,7 @@
         </div>
 
         <!-- Dynamic Featured Sector Hero Card -->
-        <div class="relative rounded-2xl overflow-hidden p-5 flex flex-col gap-4 border border-white/10 bg-[#09090e]">
+        <div id="mobile-sector-card" class="relative rounded-2xl overflow-hidden p-5 flex flex-col gap-4 border border-white/10 bg-[#09090e] touch-pan-y">
           <!-- Dynamic Background Image -->
           <img id="mobile-sector-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEk-A2Y3k29pTGzaqVcv57-8PrneEC2OUfnlC7tTrZgvmZsu4CUSq1zEtegSO2NlbKEQk-bFizqVUvMjfuMG1cEK48JuGoAkX4NTA-4gDG4uBHBJcZrWa1MRDNTW5Gn5XJuXdsheKX6A7qzVvN1zr9RvkXHkf3qL3tLCTK99STAzujnp1Xnm8FAldcypsK5NyQkOLRaO_W10WPCsrulfuV9uaz3HGsMHyriC0Y3UK" alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-35 pointer-events-none" loading="lazy" decoding="async" onload="this.style.display=''" onerror="this.style.display='none'">
           <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40 pointer-events-none"></div>
@@ -2724,9 +2724,13 @@
       }
     ];
 
-    window.selectSector = function(index) {
+    let currentSectorIndex = 0;
+    let sectorAutoTimer = null;
+
+    window.selectSector = function(index, userTriggered = true) {
       const data = sectors[index];
       if (!data) return;
+      currentSectorIndex = index;
 
       const titleEl = document.getElementById('mobile-sector-title');
       const descEl = document.getElementById('mobile-sector-desc');
@@ -2754,6 +2758,9 @@
             dot.classList.add('bg-red-500', 'animate-pulse');
             dot.classList.remove('bg-white/20');
           }
+          if (userTriggered) {
+            tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
         } else {
           tab.classList.remove('bg-red-950/60', 'border-red-500/60', 'text-white');
           tab.classList.add('bg-white/[0.04]', 'border-white/10', 'text-slate-300');
@@ -2763,7 +2770,42 @@
           }
         }
       });
+
+      if (userTriggered) startSectorAutoPlay();
     };
+
+    function startSectorAutoPlay() {
+      if (sectorAutoTimer) clearInterval(sectorAutoTimer);
+      sectorAutoTimer = setInterval(() => {
+        const nextIdx = (currentSectorIndex + 1) % sectors.length;
+        window.selectSector(nextIdx, false);
+      }, 4000);
+    }
+
+    const sectorCard = document.getElementById('mobile-sector-card');
+    if (sectorCard) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      sectorCard.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+        if (sectorAutoTimer) clearInterval(sectorAutoTimer);
+      }, { passive: true });
+      sectorCard.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          const nextIdx = dx < 0
+            ? (currentSectorIndex + 1) % sectors.length
+            : (currentSectorIndex - 1 + sectors.length) % sectors.length;
+          window.selectSector(nextIdx, true);
+        } else {
+          startSectorAutoPlay();
+        }
+      }, { passive: true });
+    }
+
+    startSectorAutoPlay();
   })();
 
 
