@@ -875,7 +875,7 @@ if ( ! $has_custom_content ) :
                   <span>+240% Authority Reach</span>
                 </div>
 
-                <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
+                <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
                   <span>Explore Case Study</span>
                   <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">east</span>
                 </a>
@@ -935,7 +935,7 @@ if ( ! $has_custom_content ) :
                   <span>$85M+ Ingested Pipeline</span>
                 </div>
 
-                <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
+                <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
                   <span>Explore Case Study</span>
                   <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">east</span>
                 </a>
@@ -995,7 +995,7 @@ if ( ! $has_custom_content ) :
                   <span>4.8x High-Ticket ROAS</span>
                 </div>
 
-                <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
+                <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
                   <span>Explore Case Study</span>
                   <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">east</span>
                 </a>
@@ -1055,7 +1055,7 @@ if ( ! $has_custom_content ) :
                   <span>-38% Acquisition CAC</span>
                 </div>
 
-                <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
+                <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
                   <span>Explore Case Study</span>
                   <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">east</span>
                 </a>
@@ -1115,7 +1115,7 @@ if ( ! $has_custom_content ) :
                   <span>3.6x ARR Velocity</span>
                 </div>
 
-                <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
+                <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
                   <span>Explore Case Study</span>
                   <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">east</span>
                 </a>
@@ -1175,7 +1175,7 @@ if ( ! $has_custom_content ) :
                   <span>9.2x Desirability Index</span>
                 </div>
 
-                <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
+                <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 py-2.5 rounded-xl border border-white/25 shadow-lg shadow-red-600/30 hover:shadow-red-500/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 group/btn">
                   <span>Explore Case Study</span>
                   <span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">east</span>
                 </a>
