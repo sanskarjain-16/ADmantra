@@ -2665,86 +2665,117 @@
 
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <!-- Left: Briefing & Credentials -->
-        <div class="lg:col-span-6 space-y-4 sm:space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 text-red-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider border border-white/15">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            <span>Direct Partner Ingestion</span>
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-red-950/60 text-red-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider border border-red-500/35">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>2 Strategy Slots Open This Week</span>
           </div>
           <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white pb-0.5 sm:pb-1">
-            Ready to Build Your Category-Defining Growth Engine?
+            Ready to Build Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Category-Defining</span> Growth Engine?
           </h2>
           <p class="text-xs sm:text-base text-slate-300 leading-relaxed font-normal">
             Schedule a private 30-minute growth diagnostic session with our leadership team. We'll audit your positioning, review your digital architecture, and identify immediate high-leverage growth opportunities.
           </p>
-          <div class="pt-1 sm:pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-6 text-xs text-slate-300 font-mono">
-            <div class="flex items-center gap-2 bg-white/[0.03] sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none border border-white/5 sm:border-none">
-              <span class="material-symbols-outlined text-[17px] text-red-400 shrink-0">verified_user</span>
-              <span>Zero obligation or sales pressure</span>
+
+          <!-- Sleek 2-Column Trust & Response Strip -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+                <span class="material-symbols-outlined text-[17px]">verified_user</span>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-xs font-bold text-white leading-tight">Zero Obligation</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5 truncate">No sales pressure</span>
+              </div>
             </div>
-            <div class="flex items-center gap-2 bg-white/[0.03] sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none border border-white/5 sm:border-none">
-              <span class="material-symbols-outlined text-[17px] text-red-400 shrink-0">speed</span>
-              <span>Partner response within 24 hours</span>
+            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+                <span class="material-symbols-outlined text-[17px]">speed</span>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-xs font-bold text-white leading-tight">24-Hr Response</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5 truncate">Direct partner reply</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Right: Strategy Session Form Card -->
-        <div class="lg:col-span-6">
-          <div class="w-full border border-white/15 sm:border-white/20 rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 transition-all duration-300 hover:border-red-500/50 bg-[#07070c]/85 sm:bg-black/40 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+        <!-- Right: Glassmorphic 3D-Lit Strategy Session Form Card -->
+        <div class="lg:col-span-6 relative">
+          <!-- Subtle Crimson Ambient Spotlight -->
+          <div class="absolute -inset-4 bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.18)_0%,transparent_70%)] pointer-events-none"></div>
+
+          <div class="glass-hud-panel relative w-full rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5">
             <div class="space-y-1.5 pb-0.5">
-              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.05] border border-white/20 text-red-300 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-red-950/60 border border-red-500/35 text-red-300 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider">
                 <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
                 <span>Fast-Track Growth</span>
               </div>
               <h3 class="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">Schedule a Strategy Session</h3>
-              <p class="text-xs sm:text-sm text-slate-400 sm:text-slate-300">Connect directly with our senior growth architects.</p>
+              <p class="text-xs sm:text-sm text-slate-300/80">Connect directly with our senior growth architects.</p>
             </div>
             <form class="space-y-3.5 sm:space-y-4" onsubmit="alert('Thank you! Our growth architects will contact you shortly.'); return false;">
-              <!-- Full Name -->
+              <!-- Full Name (Required) -->
               <div class="space-y-1">
                 <label class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-300">
                   <span class="material-symbols-outlined text-[15px] text-red-400">person</span>
-                  <span>Full Name</span>
+                  <span>Full Name <span class="text-red-500">*</span></span>
                 </label>
-                <input class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-red-400/40 transition-all" placeholder="e.g. Alexander Vance" required="" type="text">
+                <input class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="e.g. Alexander Vance" required type="text">
               </div>
 
-              <!-- Phone Number -->
+              <!-- Phone Number (Required) -->
               <div class="space-y-1">
                 <label class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-300">
                   <span class="material-symbols-outlined text-[15px] text-red-400">call</span>
-                  <span>Direct Phone Number</span>
+                  <span>Direct Phone Number <span class="text-red-500">*</span></span>
                 </label>
-                <input class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-red-400/40 transition-all" placeholder="+1 (555) 019-2834" type="tel" required>
+                <input class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="+1 (555) 019-2834" type="tel" required>
               </div>
 
-              <!-- Growth Objective -->
+              <!-- Email Address (Optional) -->
               <div class="space-y-1">
+                <label class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-300">
+                  <span class="material-symbols-outlined text-[15px] text-red-400">mail</span>
+                  <span>Email Address <span class="text-slate-400 font-normal lowercase">(optional)</span></span>
+                </label>
+                <input class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="you@company.com" type="email">
+              </div>
+
+              <!-- Interactive Growth Objective Pill Selector -->
+              <div class="space-y-2">
                 <label class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-300">
                   <span class="material-symbols-outlined text-[15px] text-red-400">tune</span>
                   <span>Growth Objective</span>
                 </label>
-                <select class="w-full bg-[#12131d]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/20 hover:border-red-400/70 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white outline-none focus:ring-2 focus:ring-red-400/40 transition-all cursor-pointer">
-                  <option class="bg-[#12131d] text-white/70" value="">Select Growth Objective</option>
-                  <option class="bg-[#12131d] text-white" value="web">Website Development</option>
-                  <option class="bg-[#12131d] text-white" value="video">Ad Video Shoot &amp; Commercials</option>
-                  <option class="bg-[#12131d] text-white" value="photo">Product &amp; Editorial Photoshoot</option>
-                  <option class="bg-[#12131d] text-white" value="branding">Personal Branding &amp; Authority</option>
-                  <option class="bg-[#12131d] text-white" value="performance">Performance Marketing &amp; Demand</option>
-                  <option class="bg-[#12131d] text-white" value="ai">AI Visibility &amp; ChatGPT Solutions</option>
-                  <option class="bg-[#12131d] text-white" value="enterprise">Full Agency Enterprise Retainer</option>
-                </select>
+                <input type="hidden" id="contact-objective" name="objective" value="Website Development">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2" id="contact-objective-pills">
+                  <button type="button" onclick="selectContactObjective(this, 'Website Development')" class="contact-obj-pill w-full sm:w-auto text-center px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold bg-red-600/25 border border-red-500/70 text-white transition-all active:scale-95 truncate">Website Development</button>
+                  <button type="button" onclick="selectContactObjective(this, 'Ad Commercials')" class="contact-obj-pill w-full sm:w-auto text-center px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold bg-white/[0.04] border border-white/15 text-slate-300 hover:text-white hover:border-red-500/40 transition-all active:scale-95 truncate">Ad Commercials</button>
+                  <button type="button" onclick="selectContactObjective(this, 'Product Photoshoot')" class="contact-obj-pill w-full sm:w-auto text-center px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold bg-white/[0.04] border border-white/15 text-slate-300 hover:text-white hover:border-red-500/40 transition-all active:scale-95 truncate">Product Photoshoot</button>
+                  <button type="button" onclick="selectContactObjective(this, 'Personal Branding')" class="contact-obj-pill w-full sm:w-auto text-center px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold bg-white/[0.04] border border-white/15 text-slate-300 hover:text-white hover:border-red-500/40 transition-all active:scale-95 truncate">Personal Branding</button>
+                  <button type="button" onclick="selectContactObjective(this, 'Performance Ads')" class="contact-obj-pill w-full sm:w-auto text-center px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold bg-white/[0.04] border border-white/15 text-slate-300 hover:text-white hover:border-red-500/40 transition-all active:scale-95 truncate">Performance Ads</button>
+                  <button type="button" onclick="selectContactObjective(this, 'AI Automation')" class="contact-obj-pill w-full sm:w-auto text-center px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold bg-white/[0.04] border border-white/15 text-slate-300 hover:text-white hover:border-red-500/40 transition-all active:scale-95 truncate">AI Automation</button>
+                </div>
               </div>
 
-              <button class="cta-glow w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white py-3.5 px-5 rounded-xl font-black text-sm hover:-translate-y-0.5 active:scale-95 transition-all border border-red-400/50 mt-1 shadow-[0_0_20px_rgba(239,68,68,0.4)] hover:shadow-[0_0_30px_rgba(239,68,68,0.7)] cursor-pointer" type="submit">
-                <span class="font-extrabold tracking-wide">Request Diagnostic Call</span>
-                <span class="material-symbols-outlined text-[18px] text-red-200">east</span>
+              <button class="cta-glow group relative w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white py-3.5 px-5 rounded-xl font-black text-sm hover:-translate-y-0.5 active:scale-95 transition-all border border-red-400/50 mt-1 shadow-[0_0_24px_rgba(239,68,68,0.45)] hover:shadow-[0_0_36px_rgba(239,68,68,0.75)] cursor-pointer overflow-hidden" type="submit">
+                <span class="relative z-10 font-extrabold tracking-wide">Request Diagnostic Call</span>
+                <span class="relative z-10 material-symbols-outlined text-[18px] text-red-100 group-hover:translate-x-1 transition-transform">east</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"></div>
               </button>
             </form>
-            <p class="text-[10px] sm:text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5 pt-0.5 font-mono">
-              <span class="material-symbols-outlined text-[13px] text-red-400">lock</span>
-              <span>Zero obligation Â· NDA-backed Â· Direct partner response</span>
-            </p>
+            <script>
+              function selectContactObjective(btn, value) {
+                var input = document.getElementById('contact-objective');
+                if (input) input.value = value;
+                var pills = document.querySelectorAll('.contact-obj-pill');
+                pills.forEach(function (p) {
+                  p.className = 'contact-obj-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-white/[0.04] border border-white/15 text-slate-300 hover:text-white hover:border-red-500/40 transition-all active:scale-95';
+                });
+                btn.className = 'contact-obj-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-red-600/25 border border-red-500/70 text-white transition-all active:scale-95';
+              }
+            </script>
           </div>
         </div>
       </div>
