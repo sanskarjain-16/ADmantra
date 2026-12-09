@@ -128,8 +128,13 @@
     sync();
   }
 
+  var detectedProfile = detectPerformanceProfile();
+  if (detectedProfile.tier === 'lightweight') {
+    document.documentElement.classList.add('low-power');
+  }
+
   window.AdmantraPerf = {
-    profile: detectPerformanceProfile(),
+    profile: detectedProfile,
     getCappedDpr: getCappedDpr,
     debounce: debounce,
     attachCanvasLifecycle: attachCanvasLifecycle

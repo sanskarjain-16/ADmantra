@@ -54,6 +54,22 @@
         color: #ffffff;
       }
     }
+
+    /* Low-end device scroll & GPU compositing optimization (preserves layout & colors) */
+    html.low-power {
+      scroll-behavior: auto !important;
+    }
+    html.low-power .backdrop-blur-md,
+    html.low-power .backdrop-blur-xl,
+    html.low-power .backdrop-blur-sm,
+    html.low-power .glass-hud-panel,
+    html.low-power .outcome-glass-pill {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.low-power .animate-pulse {
+      animation: none !important;
+    }
     
     /* Obsidian & Crimson Theme Keyframes */
     @keyframes pulseGlow {
@@ -527,105 +543,152 @@
     <!-- REFINED EDITORIAL SERVICES BAR (MOBILE TOUCH-STRIP / DESKTOP 6-COL GRID) -->
     <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pointer-events-auto pb-4">
       
-      <!-- MOBILE VIEW (<640px): Interactive Flow Selector with Dynamic Teaser & Instant Navigation -->
-      <div class="sm:hidden w-full px-1">
-        <!-- Interactive Capsule Pills: Click/Tap Any Word to Switch Active State & Jump to Practice Area -->
-        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-2 pb-2.5">
+      <!-- MOBILE VIEW (<640px): 2x3 Compact Glassmorphic Service Mini-Cards -->
+      <div class="sm:hidden w-full">
+        <div class="grid grid-cols-2 gap-2 pt-2 pb-2">
           
           <!-- Item 01 -->
-          <button type="button" onclick="selectMobileService(0)" class="mobile-svc-btn group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 active:scale-95 transition-all text-left" data-index="0">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-500 indicator-dot transition-all"></span>
-            <span class="text-[11px] font-semibold text-slate-200 group-hover:text-white transition-colors">Website Development</span>
+          <button type="button" onclick="selectMobileService(0)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="0">
+            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+              <span class="material-symbols-outlined text-[15px]">language</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 indicator-dot shrink-0"></span>
+                <span class="text-[11px] font-bold text-white truncate">Website Dev</span>
+              </div>
+              <span class="block text-[9px] text-slate-400 truncate">High-Converting Web</span>
+            </div>
           </button>
 
           <!-- Item 02 -->
-          <button type="button" onclick="selectMobileService(1)" class="mobile-svc-btn group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 active:scale-95 transition-all text-left" data-index="1">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot transition-all"></span>
-            <span class="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">Ad Commercials</span>
+          <button type="button" onclick="selectMobileService(1)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="1">
+            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+              <span class="material-symbols-outlined text-[15px]">videocam</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">Ad Commercials</span>
+              </div>
+              <span class="block text-[9px] text-slate-400 truncate">Studio Video Ads</span>
+            </div>
           </button>
 
           <!-- Item 03 -->
-          <button type="button" onclick="selectMobileService(2)" class="mobile-svc-btn group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 active:scale-95 transition-all text-left" data-index="2">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot transition-all"></span>
-            <span class="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">Photoshoot</span>
+          <button type="button" onclick="selectMobileService(2)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="2">
+            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+              <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">Photoshoot</span>
+              </div>
+              <span class="block text-[9px] text-slate-400 truncate">Editorial Shoots</span>
+            </div>
           </button>
 
           <!-- Item 04 -->
-          <button type="button" onclick="selectMobileService(3)" class="mobile-svc-btn group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 active:scale-95 transition-all text-left" data-index="3">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot transition-all"></span>
-            <span class="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">Personal Branding</span>
+          <button type="button" onclick="selectMobileService(3)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="3">
+            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+              <span class="material-symbols-outlined text-[15px]">person_celebrate</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">Personal Brand</span>
+              </div>
+              <span class="block text-[9px] text-slate-400 truncate">Executive Authority</span>
+            </div>
           </button>
 
           <!-- Item 05 -->
-          <button type="button" onclick="selectMobileService(4)" class="mobile-svc-btn group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 active:scale-95 transition-all text-left" data-index="4">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot transition-all"></span>
-            <span class="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">Performance Ads</span>
+          <button type="button" onclick="selectMobileService(4)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="4">
+            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+              <span class="material-symbols-outlined text-[15px]">trending_up</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">Performance Ads</span>
+              </div>
+              <span class="block text-[9px] text-slate-400 truncate">ROI-Driven Scale</span>
+            </div>
           </button>
 
           <!-- Item 06 -->
-          <button type="button" onclick="selectMobileService(5)" class="mobile-svc-btn group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 active:scale-95 transition-all text-left" data-index="5">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot transition-all"></span>
-            <span class="text-[11px] font-semibold text-slate-300 group-hover:text-white transition-colors">AI Automation</span>
+          <button type="button" onclick="selectMobileService(5)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="5">
+            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+              <span class="material-symbols-outlined text-[15px]">smart_toy</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">AI Automation</span>
+              </div>
+              <span class="block text-[9px] text-slate-400 truncate">Smart Systems</span>
+            </div>
           </button>
 
         </div>
       </div>
 
-      <!-- DESKTOP VIEW (≥640px): 6-Column Minimal Architecture Grid -->
-      <div class="hidden sm:grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 border-t border-white/10 pt-6">
+      <!-- DESKTOP VIEW (≥640px): 6-Column Compact Glassmorphic Mini-Cards -->
+      <div class="hidden sm:grid grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
         
         <!-- Service 01 -->
-        <a href="#services" class="group block py-2 px-1 transition-all duration-300 hover:-translate-y-1">
-          <span class="text-[10px] font-mono font-medium text-red-500/80 group-hover:text-red-400 block tracking-wider mb-1">01</span>
-          <h4 class="text-xs sm:text-[13px] font-bold text-slate-300 group-hover:text-white transition-colors tracking-tight leading-snug">
-            Website Development
-          </h4>
-          <div class="h-[1px] w-0 group-hover:w-full bg-gradient-to-r from-red-500 to-transparent transition-all duration-300 mt-2"></div>
+        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">language</span>
+          </div>
+          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Website Development</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">High-Converting Web</p>
         </a>
 
         <!-- Service 02 -->
-        <a href="#services" class="group block py-2 px-1 transition-all duration-300 hover:-translate-y-1">
-          <span class="text-[10px] font-mono font-medium text-red-500/80 group-hover:text-red-400 block tracking-wider mb-1">02</span>
-          <h4 class="text-xs sm:text-[13px] font-bold text-slate-300 group-hover:text-white transition-colors tracking-tight leading-snug">
-            Ad Video Shoot & Commercials
-          </h4>
-          <div class="h-[1px] w-0 group-hover:w-full bg-gradient-to-r from-red-500 to-transparent transition-all duration-300 mt-2"></div>
+        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">videocam</span>
+          </div>
+          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Ad Commercials</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">Studio Video Ads</p>
         </a>
 
         <!-- Service 03 -->
-        <a href="#services" class="group block py-2 px-1 transition-all duration-300 hover:-translate-y-1">
-          <span class="text-[10px] font-mono font-medium text-red-500/80 group-hover:text-red-400 block tracking-wider mb-1">03</span>
-          <h4 class="text-xs sm:text-[13px] font-bold text-slate-300 group-hover:text-white transition-colors tracking-tight leading-snug">
-            Product & Editorial Photoshoot
-          </h4>
-          <div class="h-[1px] w-0 group-hover:w-full bg-gradient-to-r from-red-500 to-transparent transition-all duration-300 mt-2"></div>
+        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+          </div>
+          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Product Photoshoot</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">Editorial Shoots</p>
         </a>
 
         <!-- Service 04 -->
-        <a href="#services" class="group block py-2 px-1 transition-all duration-300 hover:-translate-y-1">
-          <span class="text-[10px] font-mono font-medium text-red-500/80 group-hover:text-red-400 block tracking-wider mb-1">04</span>
-          <h4 class="text-xs sm:text-[13px] font-bold text-slate-300 group-hover:text-white transition-colors tracking-tight leading-snug">
-            Personal Branding & Authority
-          </h4>
-          <div class="h-[1px] w-0 group-hover:w-full bg-gradient-to-r from-red-500 to-transparent transition-all duration-300 mt-2"></div>
+        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">person_celebrate</span>
+          </div>
+          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Personal Branding</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">Executive Authority</p>
         </a>
 
         <!-- Service 05 -->
-        <a href="#services" class="group block py-2 px-1 transition-all duration-300 hover:-translate-y-1">
-          <span class="text-[10px] font-mono font-medium text-red-500/80 group-hover:text-red-400 block tracking-wider mb-1">05</span>
-          <h4 class="text-xs sm:text-[13px] font-bold text-slate-300 group-hover:text-white transition-colors tracking-tight leading-snug">
-            Performance Marketing & Demand
-          </h4>
-          <div class="h-[1px] w-0 group-hover:w-full bg-gradient-to-r from-red-500 to-transparent transition-all duration-300 mt-2"></div>
+        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">trending_up</span>
+          </div>
+          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Performance Ads</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">ROI-Driven Scale</p>
         </a>
 
         <!-- Service 06 -->
-        <a href="#services" class="group block py-2 px-1 transition-all duration-300 hover:-translate-y-1">
-          <span class="text-[10px] font-mono font-medium text-red-500/80 group-hover:text-red-400 block tracking-wider mb-1">06</span>
-          <h4 class="text-xs sm:text-[13px] font-bold text-slate-300 group-hover:text-white transition-colors tracking-tight leading-snug">
-            AI Automation & Solutions
-          </h4>
-          <div class="h-[1px] w-0 group-hover:w-full bg-gradient-to-r from-red-500 to-transparent transition-all duration-300 mt-2"></div>
+        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
+          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[15px]">smart_toy</span>
+          </div>
+          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">AI Automation</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">Smart Systems</p>
         </a>
 
       </div>
@@ -1192,66 +1255,73 @@
         </p>
       </div>
 
-      <!-- MOBILE VIEW (<1024px): Interactive Sector Matrix Showcase (Touch-Friendly Tabs + Dynamic Hero Card) -->
+      <!-- MOBILE VIEW (<1024px): Interactive Sector Matrix Showcase (3x2 Wrapped Grid + Dynamic Hero Card) -->
       <div class="lg:hidden space-y-4">
-        <!-- Interactive Horizontal Capsule Selector -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-0.5 snap-x snap-mandatory">
-          <button type="button" onclick="selectSector(0)" class="sector-tab-btn snap-start shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-950/60 border border-red-500/60 text-white active:scale-95 transition-all text-left" data-index="0">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse tab-dot"></span>
-            <span class="text-xs font-bold whitespace-nowrap">Founders</span>
+        <!-- Interactive 3x2 Wrapped Capsule Selector (No Horizontal Scrollbar / Cutoff) -->
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="selectSector(0)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-red-950/60 border border-red-500/60 text-white active:scale-95 transition-all text-center" data-index="0">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse tab-dot shrink-0"></span>
+            <span class="text-[11px] font-bold truncate">Founders</span>
           </button>
-          <button type="button" onclick="selectSector(1)" class="sector-tab-btn snap-start shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-left" data-index="1">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot"></span>
-            <span class="text-xs font-bold whitespace-nowrap">D2C &amp; E-Com</span>
+          <button type="button" onclick="selectSector(1)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="1">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
+            <span class="text-[11px] font-bold truncate">D2C &amp; E-Com</span>
           </button>
-          <button type="button" onclick="selectSector(2)" class="sector-tab-btn snap-start shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-left" data-index="2">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot"></span>
-            <span class="text-xs font-bold whitespace-nowrap">B2B &amp; SaaS</span>
+          <button type="button" onclick="selectSector(2)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
+            <span class="text-[11px] font-bold truncate">B2B &amp; SaaS</span>
           </button>
-          <button type="button" onclick="selectSector(3)" class="sector-tab-btn snap-start shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-left" data-index="3">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot"></span>
-            <span class="text-xs font-bold whitespace-nowrap">Fintech</span>
+          <button type="button" onclick="selectSector(3)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="3">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
+            <span class="text-[11px] font-bold truncate">Fintech</span>
           </button>
-          <button type="button" onclick="selectSector(4)" class="sector-tab-btn snap-start shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-left" data-index="4">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot"></span>
-            <span class="text-xs font-bold whitespace-nowrap">Healthcare</span>
+          <button type="button" onclick="selectSector(4)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="4">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
+            <span class="text-[11px] font-bold truncate">Healthcare</span>
           </button>
-          <button type="button" onclick="selectSector(5)" class="sector-tab-btn snap-start shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-left" data-index="5">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot"></span>
-            <span class="text-xs font-bold whitespace-nowrap">Hospitality</span>
+          <button type="button" onclick="selectSector(5)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="5">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
+            <span class="text-[11px] font-bold truncate">Hospitality</span>
           </button>
         </div>
 
         <!-- Dynamic Featured Sector Hero Card -->
-        <div id="mobile-sector-card" class="relative rounded-2xl overflow-hidden p-5 flex flex-col gap-4 border border-white/10 bg-[#09090e] touch-pan-y">
-          <!-- Dynamic Background Image -->
-          <img id="mobile-sector-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEk-A2Y3k29pTGzaqVcv57-8PrneEC2OUfnlC7tTrZgvmZsu4CUSq1zEtegSO2NlbKEQk-bFizqVUvMjfuMG1cEK48JuGoAkX4NTA-4gDG4uBHBJcZrWa1MRDNTW5Gn5XJuXdsheKX6A7qzVvN1zr9RvkXHkf3qL3tLCTK99STAzujnp1Xnm8FAldcypsK5NyQkOLRaO_W10WPCsrulfuV9uaz3HGsMHyriC0Y3UK" alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-35 pointer-events-none" loading="lazy" decoding="async" onload="this.style.display=''" onerror="this.style.display='none'">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40 pointer-events-none"></div>
+        <div id="mobile-sector-card" class="relative rounded-2xl overflow-hidden p-5 min-h-[230px] flex flex-col justify-between gap-4 border border-red-500/35 bg-[#09090e] shadow-[0_16px_40px_rgba(0,0,0,0.75),0_0_25px_rgba(220,38,38,0.12)] touch-pan-y">
+          <!-- Top Specular Crimson Accent Line -->
+          <div class="absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-red-500/80 to-transparent z-20 pointer-events-none"></div>
+
+          <!-- Dynamic Background Image (Higher Visibility at Top) -->
+          <img id="mobile-sector-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEk-A2Y3k29pTGzaqVcv57-8PrneEC2OUfnlC7tTrZgvmZsu4CUSq1zEtegSO2NlbKEQk-bFizqVUvMjfuMG1cEK48JuGoAkX4NTA-4gDG4uBHBJcZrWa1MRDNTW5Gn5XJuXdsheKX6A7qzVvN1zr9RvkXHkf3qL3tLCTK99STAzujnp1Xnm8FAldcypsK5NyQkOLRaO_W10WPCsrulfuV9uaz3HGsMHyriC0Y3UK" alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-50 pointer-events-none" loading="lazy" decoding="async" onload="this.style.display=''" onerror="this.style.display='none'">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-black/30 pointer-events-none"></div>
 
           <!-- Top Header Info -->
-          <div class="relative z-10 flex items-center gap-3">
-            <div id="mobile-sector-icon-box" class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center shrink-0">
-              <span id="mobile-sector-icon" class="material-symbols-outlined text-[16px]">person_celebrate</span>
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="mobile-sector-icon-box" class="w-9 h-9 rounded-xl bg-red-500/15 text-red-400 border border-red-500/35 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(239,68,68,0.25)]">
+                <span id="mobile-sector-icon" class="material-symbols-outlined text-[18px]">person_celebrate</span>
+              </div>
+              <div class="min-w-0">
+                <span id="mobile-sector-vector" class="text-[10px] font-mono font-bold text-red-400 uppercase tracking-widest block">01 // VECTOR SECTOR</span>
+                <div id="mobile-sector-subtitle" class="text-xs font-medium text-slate-300 truncate">Category Sovereign</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <span id="mobile-sector-vector" class="text-[10px] font-mono text-red-400/90 uppercase tracking-widest block">01 // VECTOR SECTOR</span>
-              <div id="mobile-sector-subtitle" class="text-[11px] text-white/50 truncate">Category Sovereign</div>
-            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[9px] font-mono uppercase tracking-wider text-slate-300 shrink-0">Active</span>
           </div>
 
           <!-- Content Info -->
-          <div class="relative z-10 space-y-1.5">
-            <h3 id="mobile-sector-title" class="text-lg font-bold text-white tracking-tight leading-snug">
+          <div class="relative z-10 space-y-1.5 pt-2">
+            <h3 id="mobile-sector-title" class="text-xl font-extrabold text-white tracking-tight leading-snug">
               Founders &amp; Visionary Leaders
             </h3>
-            <p id="mobile-sector-desc" class="text-xs text-slate-400 leading-relaxed">
+            <p id="mobile-sector-desc" class="text-xs text-slate-300/90 leading-relaxed">
               Personal authority architectures &amp; category-defining prestige for enterprise leaders.
             </p>
           </div>
 
-          <!-- Footer -->
-          <div class="relative z-10 pt-3 border-t border-white/10 flex items-center justify-end gap-2">
-            <a href="contact.html" class="inline-flex items-center gap-1 text-xs font-semibold text-red-400 hover:text-white transition-colors">
+          <!-- Footer CTA -->
+          <div class="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Tailored Strategy</span>
+            <a href="contact.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_4px_15px_rgba(220,38,38,0.4)] active:scale-95 transition-all">
               <span>Explore</span>
               <span class="material-symbols-outlined text-[14px]">east</span>
             </a>
