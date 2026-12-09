@@ -1605,157 +1605,863 @@
   <!-- ========================================================================= -->
   <!-- 6. CORE PHILOSOPHY & THE ADMANTRA FORMULA                                 -->
   <!-- ========================================================================= -->
-  <section class="relative w-full overflow-hidden bg-[#07070a] py-14 sm:py-24 lg:py-28 border-y border-white/10 text-white shadow-xs" id="philosophy">
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        
-        <!-- Left Column: Core Philosophy -->
-        <div class="lg:col-span-5 flex flex-col justify-between space-y-6 sm:space-y-8">
-          <div class="space-y-4 sm:space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/70 border border-red-500/30 shadow-xs">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-              <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-red-400 font-mono">Core Philosophy</span>
-            </div>
+  <section class="relative w-full overflow-hidden bg-[#050507] py-12 sm:py-16 lg:py-20 border-y border-white/10 text-white" id="philosophy">
+    <style>
+      /* Floating 3D Glass HUD Panels */
+      .glass-hud-panel {
+        position: relative;
+        background: linear-gradient(135deg, rgba(24, 10, 14, 0.78) 0%, rgba(9, 9, 13, 0.88) 55%, rgba(28, 8, 12, 0.76) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(239, 68, 68, 0.42);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.85),
+          0 0 28px rgba(220, 38, 38, 0.18),
+          inset 0 1px 1px rgba(255, 165, 175, 0.28),
+          inset 0 -1px 1px rgba(220, 38, 38, 0.35);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        transform-style: preserve-3d;
+      }
+      .glass-hud-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.16), transparent 55%),
+                    linear-gradient(120deg, rgba(255, 255, 255, 0.06) 0%, transparent 35%);
+        pointer-events: none;
+      }
+      .glass-hud-panel::after {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: 16%;
+        right: 16%;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent, rgba(255, 130, 140, 0.9), transparent);
+        pointer-events: none;
+      }
+      .glass-hud-panel:hover {
+        border-color: rgba(248, 113, 113, 0.85);
+        box-shadow:
+          0 28px 70px rgba(0, 0, 0, 0.92),
+          0 0 42px rgba(239, 68, 68, 0.34),
+          inset 0 1px 1px rgba(255, 185, 195, 0.45),
+          inset 0 -1px 1px rgba(239, 68, 68, 0.5);
+      }
 
-            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-              <span class="block text-white/90 font-extrabold pb-1 sm:pb-2">“We don't believe in <span class="text-slate-400 font-semibold">marketing for the sake of marketing.</span></span>
-              <span class="block pt-1">We believe in <span class="shimmer-text bg-gradient-to-r from-red-500 via-rose-300 to-white bg-clip-text text-transparent font-black inline-block">marketing with direction.”</span></span>
-            </h2>
+      @media (min-width: 768px) {
+        .panel-top-3d {
+          transform: perspective(1050px) rotateX(9deg) rotateY(-4deg);
+        }
+        .panel-top-3d:hover {
+          transform: perspective(1050px) rotateX(3deg) rotateY(0deg) translateY(-6px);
+        }
+        .panel-left-3d {
+          transform: perspective(1050px) rotateY(17deg) rotateX(4deg);
+        }
+        .panel-left-3d:hover {
+          transform: perspective(1050px) rotateY(8deg) rotateX(1deg) translateY(-6px);
+        }
+        .panel-right-3d {
+          transform: perspective(1050px) rotateY(-17deg) rotateX(4deg);
+        }
+        .panel-right-3d:hover {
+          transform: perspective(1050px) rotateY(-8deg) rotateX(1deg) translateY(-6px);
+        }
+      }
 
-            <p class="text-xs sm:text-base text-slate-300 leading-relaxed font-normal">
-              Most agencies chase ephemeral vanity metrics and transient algorithms. Admantra re-engineers acquisition pipelines through rigorous unit economics, authoritative category dominance, and generative intelligence.
-            </p>
-          </div>
+      /* Outcome Banner Glass Pill */
+      .outcome-glass-pill {
+        position: relative;
+        background: linear-gradient(90deg, rgba(32, 6, 10, 0.88) 0%, rgba(115, 12, 24, 0.84) 50%, rgba(30, 6, 10, 0.88) 100%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(248, 113, 113, 0.45);
+        box-shadow:
+          0 16px 48px rgba(0, 0, 0, 0.85),
+          0 0 40px rgba(220, 38, 38, 0.32),
+          inset 0 1px 1px rgba(255, 165, 175, 0.32);
+      }
+      .outcome-glass-pill::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 20%;
+        right: 20%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 110, 125, 0.95), transparent);
+        pointer-events: none;
+      }
 
-          <!-- Execution Metric Readout Card -->
-          <div class="bg-[#111219] border border-white/10 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm hover:border-red-500/40 hover:shadow-md transition-all duration-300 flex items-center justify-between gap-3 group">
-            <div class="space-y-0.5 sm:space-y-1">
-              <div class="flex items-center gap-1.5 sm:gap-2">
-                <span class="material-symbols-outlined text-red-500 text-[18px] sm:text-[20px] group-hover:scale-110 transition-transform duration-300">verified</span>
-                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-red-400 font-mono">Execution Metric</span>
+      @keyframes hud-float-a {
+        0%, 100% { translate: 0 0px; }
+        50% { translate: 0 -7px; }
+      }
+      @keyframes hud-float-b {
+        0%, 100% { translate: 0 0px; }
+        50% { translate: 0 -6px; }
+      }
+      @keyframes hud-pulse-glow {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      .hud-float-1 { animation: hud-float-a 6.5s ease-in-out infinite; }
+      .hud-float-2 { animation: hud-float-b 7.2s ease-in-out 1.4s infinite; }
+      .hud-float-3 { animation: hud-float-a 6.8s ease-in-out 2.8s infinite; }
+      .hud-node-pulse { animation: hud-pulse-glow 3s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hud-float-1, .hud-float-2, .hud-float-3, .hud-node-pulse {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <!-- Cinematic Deep Obsidian & Volumetric Crimson Atmosphere (No Grid) -->
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_48%,rgba(185,20,30,0.22)_0%,rgba(45,6,12,0.28)_38%,rgba(5,5,7,0.98)_75%,#050507_100%)]"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl h-44 bg-[radial-gradient(ellipse_at_center,rgba(220,38,38,0.24)_0%,transparent_72%)] blur-2xl"></div>
+    </div>
+
+    <!-- Full-Width Stage -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="relative w-full md:h-[670px] lg:h-[740px] flex flex-col items-center">
+
+        <!-- 3D THREE.JS ORBITAL CORE & REACTOR STAGE (Mobile: Top full-bleed 320px block | Desktop: Full Background Stage) -->
+        <div id="orbital-canvas-stage" class="order-1 md:order-none relative md:absolute md:inset-0 -mx-4 w-[calc(100%+2rem)] md:mx-0 md:w-full h-[320px] sm:h-[380px] md:h-full z-10 pointer-events-none">
+          <canvas id="orbital-three-canvas" class="w-full h-full block" aria-label="Admantra 3D Growth Core and Orbital Network"></canvas>
+        </div>
+
+        <!-- Subtle Spatial Tether SVG Overlay (Desktop/Tablet Only) -->
+        <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-15" viewBox="0 0 1200 740" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tether-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(239,68,68,0)" />
+              <stop offset="50%" stop-color="rgba(248,113,113,0.75)" />
+              <stop offset="100%" stop-color="rgba(239,68,68,0)" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle radiant connection anchors -->
+          <path d="M 600 175 C 600 220, 600 245, 600 295" stroke="url(#tether-glow)" stroke-width="1.2" fill="none" />
+          <path d="M 355 375 C 425 365, 470 370, 515 390" stroke="url(#tether-glow)" stroke-width="1.2" fill="none" />
+          <path d="M 845 380 C 775 370, 730 375, 685 392" stroke="url(#tether-glow)" stroke-width="1.2" fill="none" />
+          <circle cx="600" cy="295" r="3.5" fill="#ff5a6a" class="hud-node-pulse" />
+          <circle cx="515" cy="390" r="3.5" fill="#ff5a6a" class="hud-node-pulse" />
+          <circle cx="685" cy="392" r="3.5" fill="#ff5a6a" class="hud-node-pulse" />
+        </svg>
+
+        <!-- PANEL 01: CREATIVE THINKING (Upper Center on Desktop, 2nd on Mobile) -->
+        <div class="order-2 md:order-none w-full max-w-md md:max-w-[335px] lg:max-w-[385px] md:absolute md:top-1 lg:top-2 md:left-1/2 md:-translate-x-1/2 z-20 mb-4 md:mb-0 hud-float-1">
+          <div class="glass-hud-panel panel-top-3d rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-400/40 flex items-center justify-center text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.28)]">
+                <span class="material-symbols-outlined text-[20px]">lightbulb</span>
               </div>
-              <span class="text-xs sm:text-sm font-bold text-white block group-hover:text-red-400 transition-colors">Outcome-Tied Attribution</span>
+              <div>
+                <h3 class="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight leading-snug">Creative Thinking</h3>
+                <p class="text-[11px] sm:text-xs text-slate-300/80 leading-relaxed mt-0.5">Brand storytelling &amp; attention engineering</p>
+              </div>
             </div>
-            <div class="text-right shrink-0">
-              <span class="text-2xl sm:text-3xl lg:text-4xl font-black text-red-500 tracking-tight">100%</span>
-              <span class="block text-[8px] sm:text-[10px] uppercase font-bold text-slate-400 tracking-wider font-mono">Guaranteed Audit</span>
+            <!-- Miniature Creative Campaign Preview -->
+            <div class="w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden border border-red-500/40 shadow-[0_0_20px_rgba(220,38,38,0.3)] relative shrink-0 bg-black">
+              <img src="assets/creative-campaign-preview.jpg" alt="Creative Campaign Preview" class="w-full h-full object-cover object-center scale-105" loading="lazy">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-red-500/15 pointer-events-none"></div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: System Architecture & The Admantra Formula Equation -->
-        <div class="lg:col-span-7">
-          <div class="bg-[#111219] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-9 shadow-lg space-y-4 sm:space-y-6 relative hover:border-red-500/30 transition-all duration-300">
-            
-            <!-- Top Header & Live Formula Status -->
-            <div class="flex items-center justify-between flex-wrap gap-2 pb-4 sm:pb-5 border-b border-white/10">
-              <div>
-                <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-red-400 pb-0.5 font-mono">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span class="text-emerald-400 font-bold">ACTIVE</span>
-                  <span class="text-white/20">|</span>
-                  <span>SYSTEM ARCHITECTURE</span>
-                </div>
-                <h3 class="text-lg sm:text-2xl font-black text-white tracking-tight leading-snug mt-0.5">The Admantra Formula</h3>
-                <p class="text-[11px] sm:text-sm text-slate-400 leading-relaxed">The proprietary equation behind compounded market dominance.</p>
+        <!-- PANEL 02: MARKETING INTELLIGENCE (Left on Desktop, 3rd on Mobile) -->
+        <div class="order-3 md:order-none w-full max-w-md md:max-w-[310px] lg:max-w-[365px] md:absolute md:top-[42%] md:-translate-y-1/2 md:left-2 lg:left-6 xl:left-12 z-20 mb-4 md:mb-0 hud-float-2">
+          <div class="glass-hud-panel panel-left-3d rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-400/40 flex items-center justify-center text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.28)]">
+                <span class="material-symbols-outlined text-[20px]">monitoring</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-red-950/70 text-red-400 border border-red-500/30 text-[9px] sm:text-xs font-bold uppercase tracking-wider font-mono shadow-xs">
-                PROPRIETARY FLOW
+              <div>
+                <h3 class="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight leading-snug">Marketing Intelligence</h3>
+                <p class="text-[11px] sm:text-xs text-slate-300/80 leading-relaxed mt-0.5">Data-driven growth &amp; precision targeting</p>
+              </div>
+            </div>
+            <!-- Detailed Miniature Analytics Graph -->
+            <div class="w-24 h-20 sm:w-28 sm:h-24 rounded-xl bg-gradient-to-b from-[#16080c] to-[#08080c] border border-red-500/35 p-2.5 flex flex-col justify-between shrink-0 relative overflow-hidden" aria-hidden="true">
+              <svg class="w-full h-full" viewBox="0 0 100 72" fill="none">
+                <defs>
+                  <linearGradient id="bar-red-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff6b78" />
+                    <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.3" />
+                  </linearGradient>
+                  <linearGradient id="area-red-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle horizontal chart lines -->
+                <line x1="0" y1="18" x2="100" y2="18" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <line x1="0" y1="36" x2="100" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <line x1="0" y1="54" x2="100" y2="54" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <!-- Bars -->
+                <rect x="6"  y="52" width="8" height="16" rx="2" fill="url(#bar-red-grad)" opacity="0.55" />
+                <rect x="19" y="44" width="8" height="24" rx="2" fill="url(#bar-red-grad)" opacity="0.65" />
+                <rect x="32" y="48" width="8" height="20" rx="2" fill="url(#bar-red-grad)" opacity="0.6" />
+                <rect x="45" y="34" width="8" height="34" rx="2" fill="url(#bar-red-grad)" opacity="0.78" />
+                <rect x="58" y="28" width="8" height="40" rx="2" fill="url(#bar-red-grad)" opacity="0.85" />
+                <rect x="71" y="18" width="8" height="50" rx="2" fill="url(#bar-red-grad)" opacity="0.95" />
+                <rect x="84" y="8"  width="8" height="60" rx="2" fill="#ff4d5e" />
+                <!-- Area & Curve -->
+                <path d="M 10 48 L 23 40 L 36 44 L 49 30 L 62 24 L 75 14 L 88 6 L 88 68 L 10 68 Z" fill="url(#area-red-grad)" />
+                <path d="M 10 48 L 23 40 L 36 44 L 49 30 L 62 24 L 75 14 L 88 6" stroke="#ff9ca6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="88" cy="6" r="2.6" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 03: EMERGING TECHNOLOGY (Right on Desktop, 4th on Mobile) -->
+        <div class="order-4 md:order-none w-full max-w-md md:max-w-[310px] lg:max-w-[365px] md:absolute md:top-[44%] md:-translate-y-1/2 md:right-2 lg:right-6 xl:right-12 z-20 mb-6 md:mb-0 hud-float-3">
+          <div class="glass-hud-panel panel-right-3d rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-400/40 flex items-center justify-center text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.28)]">
+                <span class="material-symbols-outlined text-[20px]">memory</span>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight leading-snug">Emerging Technology</h3>
+                <p class="text-[11px] sm:text-xs text-slate-300/80 leading-relaxed mt-0.5">AI search, LLM &amp; next-gen innovation</p>
+              </div>
+            </div>
+            <!-- Detailed Neural-Brain Network Visualization -->
+            <div class="w-24 h-20 sm:w-28 sm:h-24 rounded-xl bg-gradient-to-b from-[#16080c] to-[#08080c] border border-red-500/35 flex items-center justify-center shrink-0 relative overflow-hidden" aria-hidden="true">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.32),transparent_72%)]"></div>
+              <svg class="w-22 h-18 relative z-10" viewBox="0 0 110 86" fill="none">
+                <g stroke="#ef4444" stroke-opacity="0.58" stroke-width="0.9">
+                  <!-- Brain outer cortex contour -->
+                  <path d="M22 46 C18 30, 28 16, 46 14 C56 12, 68 14, 78 22 C88 28, 92 40, 86 52 C80 60, 70 62, 62 60 C56 64, 48 68, 40 62 C30 62, 24 55, 22 46 Z" stroke-opacity="0.45" stroke-width="1.1" />
+                  <!-- Synaptic pathways -->
+                  <line x1="22" y1="46" x2="35" y2="30" /><line x1="35" y1="30" x2="48" y2="16" />
+                  <line x1="48" y1="16" x2="66" y2="18" /><line x1="66" y1="18" x2="80" y2="28" />
+                  <line x1="80" y1="28" x2="86" y2="48" /><line x1="86" y1="48" x2="68" y2="58" />
+                  <line x1="68" y1="58" x2="50" y2="62" /><line x1="50" y1="62" x2="32" y2="56" />
+                  <line x1="35" y1="30" x2="52" y2="36" /><line x1="48" y1="16" x2="52" y2="36" />
+                  <line x1="66" y1="18" x2="52" y2="36" /><line x1="66" y1="18" x2="68" y2="38" />
+                  <line x1="80" y1="28" x2="68" y2="38" /><line x1="86" y1="48" x2="68" y2="38" />
+                  <line x1="68" y1="58" x2="68" y2="38" /><line x1="52" y1="36" x2="68" y2="38" />
+                  <line x1="52" y1="36" x2="50" y2="62" /><line x1="52" y1="36" x2="32" y2="56" />
+                  <line x1="35" y1="30" x2="32" y2="56" /><line x1="48" y1="16" x2="68" y2="38" />
+                  <line x1="35" y1="30" x2="66" y2="18" /><line x1="52" y1="36" x2="68" y2="58" />
+                </g>
+                <!-- Glowing Synaptic Nodes -->
+                <circle cx="22" cy="46" r="2.2" fill="#ff8a95" />
+                <circle cx="35" cy="30" r="2.6" fill="#ff9ca6" />
+                <circle cx="48" cy="16" r="2.5" fill="#ff6b78" />
+                <circle cx="66" cy="18" r="2.6" fill="#ff9ca6" />
+                <circle cx="80" cy="28" r="2.4" fill="#ff6b78" />
+                <circle cx="86" cy="48" r="2.3" fill="#ff8a95" />
+                <circle cx="68" cy="58" r="2.4" fill="#ff6b78" />
+                <circle cx="50" cy="62" r="2.6" fill="#ff9ca6" />
+                <circle cx="32" cy="56" r="2.3" fill="#ff6b78" />
+                <circle cx="52" cy="36" r="3.6" fill="#ffffff" />
+                <circle cx="68" cy="38" r="3.1" fill="#ffccd2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY LEADERSHIP OUTCOME BANNER (Bottom Center) -->
+        <div class="order-5 md:order-none w-full max-w-3xl lg:max-w-4xl mx-auto md:absolute md:bottom-4 lg:bottom-5 md:left-1/2 md:-translate-x-1/2 z-30">
+          <a href="#services" class="outcome-glass-pill group w-full text-white rounded-2xl md:rounded-full px-5 py-4 sm:px-8 sm:py-4.5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-300/70">
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-red-500/20 border border-red-400/50 flex items-center justify-center text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.4)] shrink-0">
+                <span class="material-symbols-outlined text-[22px]">emoji_events</span>
+              </div>
+              <div class="text-center sm:text-left">
+                <span class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.26em] text-red-300/90 font-mono">The Final Outcome</span>
+                <span class="block text-base sm:text-xl font-black tracking-wide text-white">CATEGORY LEADERSHIP</span>
+              </div>
+            </div>
+
+            <div class="hidden sm:block h-7 w-px bg-white/15 shrink-0"></div>
+
+            <div class="flex items-center gap-4">
+              <p class="text-xs sm:text-sm text-slate-200/90 font-medium text-center sm:text-right">Compounded authority &amp; market capture.</p>
+              <span class="w-9 h-9 rounded-full bg-white/10 border border-red-300/40 flex items-center justify-center text-white group-hover:bg-white group-hover:text-red-700 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
               </span>
             </div>
-
-            <!-- Mathematical Equation: 3 Inputs -->
-            <div class="relative pt-1">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 relative z-10">
-                
-                <!-- Input Step 01: Creative Thinking -->
-                <div class="bg-[#161722] hover:bg-[#1a1b28] border border-white/10 hover:border-red-500/60 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 flex items-center sm:flex-col sm:items-start justify-between gap-3 group cursor-pointer transition-all active:scale-98">
-                  <div class="flex items-center gap-3 sm:w-full sm:justify-between pb-0 sm:pb-2">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center border border-red-500/30 shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
-                      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">psychology</span>
-                    </div>
-                    <span class="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white/10 text-red-400 font-mono shrink-0">
-                      01
-                    </span>
-                  </div>
-                  <div class="flex-1 sm:flex-none">
-                    <div class="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors leading-tight">Creative Thinking</div>
-                    <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 leading-tight sm:leading-relaxed">Disruptive narrative hooks &amp; retention</p>
-                  </div>
-                </div>
-
-                <!-- Input Step 02: Marketing Intel -->
-                <div class="bg-[#161722] hover:bg-[#1a1b28] border border-white/10 hover:border-red-500/60 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 flex items-center sm:flex-col sm:items-start justify-between gap-3 group cursor-pointer transition-all active:scale-98">
-                  <div class="flex items-center gap-3 sm:w-full sm:justify-between pb-0 sm:pb-2">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center border border-red-500/30 shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
-                      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">analytics</span>
-                    </div>
-                    <span class="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white/10 text-red-400 font-mono shrink-0">
-                      02
-                    </span>
-                  </div>
-                  <div class="flex-1 sm:flex-none">
-                    <div class="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors leading-tight">Marketing Intel</div>
-                    <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 leading-tight sm:leading-relaxed">CAC &amp; LTV calibration, precision modeling</p>
-                  </div>
-                </div>
-
-                <!-- Input Step 03: Emerging Tech -->
-                <div class="bg-[#161722] hover:bg-[#1a1b28] border border-white/10 hover:border-red-500/60 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 flex items-center sm:flex-col sm:items-start justify-between gap-3 group cursor-pointer transition-all active:scale-98">
-                  <div class="flex items-center gap-3 sm:w-full sm:justify-between pb-0 sm:pb-2">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center border border-red-500/30 shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
-                      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">smart_toy</span>
-                    </div>
-                    <span class="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white/10 text-red-400 font-mono shrink-0">
-                      03
-                    </span>
-                  </div>
-                  <div class="flex-1 sm:flex-none">
-                    <div class="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors leading-tight">Emerging Tech</div>
-                    <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 leading-tight sm:leading-relaxed">AI search, LLM ingestion &amp; GEO dominance</p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <!-- Minimal Equation Connector -->
-            <div class="relative py-0.5 sm:py-1 flex items-center justify-center">
-              <div class="relative z-10 flex items-center gap-2">
-                <div class="h-px w-14 sm:w-28 bg-gradient-to-r from-transparent to-red-500/50"></div>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#161722] border border-red-500/50 flex items-center justify-center text-red-400 font-mono font-black text-xs sm:text-sm shadow-xs">
-                  =
-                </div>
-                <div class="h-px w-14 sm:w-28 bg-gradient-to-l from-transparent to-red-500/50"></div>
-              </div>
-            </div>
-
-            <!-- Outcome Result: Category Leadership -->
-            <div class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white rounded-xl sm:rounded-2xl p-4 sm:p-7 shadow-lg border border-red-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 relative overflow-hidden group">
-              <div class="flex items-center gap-3 sm:gap-4 relative z-10">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/25 shadow-md shrink-0">
-                  <span class="material-symbols-outlined text-[20px] sm:text-[26px]">workspace_premium</span>
-                </div>
-                <div>
-                  <div class="flex items-center gap-2 pb-0.5">
-                    <span class="text-base sm:text-lg font-black text-white tracking-tight leading-snug">Category Leadership</span>
-                    <span class="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white text-red-600 font-mono">Result</span>
-                  </div>
-                  <p class="text-[11px] sm:text-sm text-white/90 font-medium mt-0.5 leading-snug sm:leading-relaxed">Compounded authority &amp; market capture</p>
-                </div>
-              </div>
-
-              <a class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-red-600 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs shadow-md active:scale-95 transition-all group/btn shrink-0 relative z-10" href="#services">
-                <span class="tracking-wide">Explore Expertise</span>
-                <span class="material-symbols-outlined text-[15px] sm:text-[16px] group-hover/btn:translate-x-1 transition-transform duration-300">east</span>
-              </a>
-            </div>
-
-          </div>
+          </a>
         </div>
 
       </div>
     </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById('orbital-three-canvas');
+        const stage = document.getElementById('orbital-canvas-stage');
+        if (!canvas || !stage) return;
+
+        const perf = window.AdmantraPerf;
+        const profile = (perf && perf.profile) || {
+          tier: 'premium',
+          reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          dprCap: 2,
+          enableMouseTracking: true,
+          frameIntervalMs: 0
+        };
+
+        let initialized = false;
+
+        function createGlowTexture(innerColor, midColor, outerColor) {
+          const c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 256;
+          const g = c.getContext('2d');
+          const grad = g.createRadialGradient(128, 128, 2, 128, 128, 128);
+          grad.addColorStop(0, innerColor);
+          grad.addColorStop(0.28, midColor);
+          grad.addColorStop(0.65, outerColor);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 256, 256);
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        }
+
+        function createBeamTexture() {
+          const c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 256;
+          const g = c.getContext('2d');
+          const rad = g.createRadialGradient(128, 178, 6, 128, 140, 112);
+          rad.addColorStop(0, 'rgba(255, 210, 215, 0.92)');
+          rad.addColorStop(0.28, 'rgba(239, 68, 68, 0.48)');
+          rad.addColorStop(0.62, 'rgba(220, 38, 38, 0.14)');
+          rad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+          g.fillStyle = rad;
+          g.fillRect(0, 0, 256, 256);
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        }
+
+        function initFallback2D() {
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          let angle = 0;
+          function resize2D() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = stage.clientWidth || 800;
+            const h = stage.clientHeight || 500;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resize2D();
+          window.addEventListener('resize', resize2D);
+          function draw2D() {
+            const w = stage.clientWidth || 800;
+            const h = stage.clientHeight || 500;
+            const cx = w / 2;
+            const cy = h * 0.48;
+            ctx.clearRect(0, 0, w, h);
+            const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 130);
+            g.addColorStop(0, 'rgba(255, 190, 195, 0.95)');
+            g.addColorStop(0.35, 'rgba(220, 38, 38, 0.55)');
+            g.addColorStop(1, 'rgba(220, 38, 38, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 130, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+            ctx.lineWidth = 1.4;
+            for (let i = 0; i < 3; i++) {
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(angle * (i % 2 === 0 ? 0.5 : -0.35) + i * 0.6);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, 150 + i * 35, 42 + i * 12, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+            if (!profile.reducedMotion) {
+              angle += 0.01;
+              requestAnimationFrame(draw2D);
+            }
+          }
+          draw2D();
+        }
+
+        function initThreeScene() {
+          if (initialized || !window.THREE) return;
+          initialized = true;
+
+          let renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({
+              canvas: canvas,
+              antialias: profile.tier !== 'lightweight',
+              alpha: true,
+              powerPreference: 'high-performance'
+            });
+          } catch (e) {
+            initFallback2D();
+            return;
+          }
+
+          const dpr = perf ? perf.getCappedDpr(profile) : Math.min(window.devicePixelRatio || 1, 2);
+          renderer.setPixelRatio(dpr);
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.25;
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+
+          function updateSize() {
+            const w = stage.clientWidth || 800;
+            const h = stage.clientHeight || 500;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            // Frame cleanly across mobile and desktop aspect ratios
+            if (w < 768) {
+              camera.position.set(0, 0.78, 10.2);
+              camera.lookAt(0, -0.35, 0);
+            } else {
+              camera.position.set(0, 1.05, 9.4);
+              camera.lookAt(0, -0.1, 0);
+            }
+            camera.updateProjectionMatrix();
+          }
+          updateSize();
+
+          // Lighting
+          scene.add(new THREE.AmbientLight(0x280c12, 1.3));
+          const coreLight = new THREE.PointLight(0xff2438, 6.5, 16);
+          coreLight.position.set(0, 0.75, 0.2);
+          scene.add(coreLight);
+
+          const topLight = new THREE.DirectionalLight(0xff8e99, 2.0);
+          topLight.position.set(4, 6, 5);
+          scene.add(topLight);
+
+          const rimLight = new THREE.DirectionalLight(0xb91c1c, 1.6);
+          rimLight.position.set(-5, 2, -4);
+          scene.add(rimLight);
+
+          const rootGroup = new THREE.Group();
+          scene.add(rootGroup);
+
+          // Textures
+          const redGlowTex = createGlowTexture('rgba(255,245,246,1)', 'rgba(255,42,60,0.65)', 'rgba(185,28,28,0.18)');
+          const orbTex = createGlowTexture('rgba(255,255,255,1)', 'rgba(255,100,115,0.8)', 'rgba(220,38,38,0)');
+          const floorGlowTex = createGlowTexture('rgba(255,60,75,0.52)', 'rgba(185,20,35,0.22)', 'rgba(0,0,0,0)');
+          const beamTex = createBeamTexture();
+
+          // 1. GLOSSY REFLECTIVE FLOOR GLOW
+          const floorGeo = new THREE.PlaneGeometry(10.5, 8);
+          const floorMat = new THREE.MeshBasicMaterial({
+            map: floorGlowTex,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          const floorPlane = new THREE.Mesh(floorGeo, floorMat);
+          floorPlane.rotation.x = -Math.PI / 2;
+          floorPlane.position.y = -1.78;
+          rootGroup.add(floorPlane);
+
+          // 2. MULTILAYERED METALLIC REACTOR PLATFORM
+          const platformGroup = new THREE.Group();
+          platformGroup.position.y = -1.68;
+          rootGroup.add(platformGroup);
+
+          const metalMat = new THREE.MeshStandardMaterial({
+            color: 0x0b0b10,
+            metalness: 0.88,
+            roughness: 0.24
+          });
+
+          const tiers = [
+            { rTop: 2.55, rBot: 2.75, h: 0.14, y: 0.00, rim: 0xff2236, rimSize: 0.024 },
+            { rTop: 1.98, rBot: 2.12, h: 0.14, y: 0.14, rim: 0xff3346, rimSize: 0.022 },
+            { rTop: 1.44, rBot: 1.56, h: 0.14, y: 0.28, rim: 0xff4759, rimSize: 0.022 },
+            { rTop: 0.96, rBot: 1.06, h: 0.14, y: 0.42, rim: 0xff707d, rimSize: 0.026 }
+          ];
+
+          tiers.forEach((t) => {
+            const cyl = new THREE.Mesh(new THREE.CylinderGeometry(t.rTop, t.rBot, t.h, 64), metalMat);
+            cyl.position.y = t.y;
+            platformGroup.add(cyl);
+
+            const rimMat = new THREE.MeshBasicMaterial({ color: t.rim });
+            const rim = new THREE.Mesh(new THREE.TorusGeometry(t.rTop, t.rimSize, 12, 96), rimMat);
+            rim.rotation.x = Math.PI / 2;
+            rim.position.y = t.y + t.h * 0.5;
+            platformGroup.add(rim);
+
+            // Soft additive halo over each crimson rim
+            const haloMat = new THREE.MeshBasicMaterial({
+              color: 0xff1e34,
+              transparent: true,
+              opacity: 0.35,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(t.rTop, t.rimSize * 2.8, 8, 96), haloMat);
+            halo.rotation.x = Math.PI / 2;
+            halo.position.y = t.y + t.h * 0.5;
+            platformGroup.add(halo);
+          });
+
+          // Emitter Core Socket on Top Tier
+          const emitterDisc = new THREE.Mesh(
+            new THREE.CircleGeometry(0.92, 48),
+            new THREE.MeshBasicMaterial({
+              map: redGlowTex,
+              transparent: true,
+              opacity: 0.95,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            })
+          );
+          emitterDisc.rotation.x = -Math.PI / 2;
+          emitterDisc.position.y = 0.50;
+          platformGroup.add(emitterDisc);
+
+          // Rotating Segmented Arc Ring around Tier 2
+          const techRing = new THREE.Group();
+          techRing.position.y = 0.16;
+          for (let i = 0; i < 12; i++) {
+            const arc = new THREE.Mesh(
+              new THREE.TorusGeometry(2.32, 0.012, 6, 12, Math.PI * 0.09),
+              new THREE.MeshBasicMaterial({ color: 0xff4d5e, transparent: true, opacity: 0.75 })
+            );
+            arc.rotation.x = Math.PI / 2;
+            arc.rotation.z = (i / 12) * Math.PI * 2;
+            techRing.add(arc);
+          }
+          platformGroup.add(techRing);
+
+          // Soft Feathered Volumetric Energy Beam from Platform to Core
+          const beamSprite = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+              map: beamTex,
+              color: 0xff3347,
+              transparent: true,
+              opacity: 0.92,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            })
+          );
+          beamSprite.position.y = 1.45;
+          beamSprite.scale.set(2.35, 2.2, 1);
+          platformGroup.add(beamSprite);
+
+          // 3. CENTRAL INTRICATE FACETED 3D ENERGY CORE
+          const coreGroup = new THREE.Group();
+          coreGroup.position.y = 0.42;
+          rootGroup.add(coreGroup);
+
+          // White-hot / crimson internal singularity + additive bloom sprite
+          const nucleus = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.42, 1),
+            new THREE.MeshBasicMaterial({ color: 0xffe4e8 })
+          );
+          coreGroup.add(nucleus);
+
+          const coreSprite = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+              map: redGlowTex,
+              color: 0xff2b3e,
+              transparent: true,
+              opacity: 1.0,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            })
+          );
+          coreSprite.scale.set(4.5, 4.5, 1);
+          coreGroup.add(coreSprite);
+
+          // Inner Faceted Crystal Polyhedron (high-contrast dark ruby glass)
+          const innerCrystalGeo = new THREE.IcosahedronGeometry(0.88, 1);
+          const innerCrystalMat = new THREE.MeshPhongMaterial({
+            color: 0x1a0104,
+            emissive: 0xbd0f22,
+            emissiveIntensity: 0.85,
+            specular: 0xff949e,
+            shininess: 200,
+            flatShading: true,
+            transparent: true,
+            opacity: 0.82,
+            side: THREE.DoubleSide
+          });
+          const innerCrystal = new THREE.Mesh(innerCrystalGeo, innerCrystalMat);
+          const innerEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(innerCrystalGeo),
+            new THREE.LineBasicMaterial({ color: 0xff6675, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending })
+          );
+          innerCrystal.add(innerEdges);
+          coreGroup.add(innerCrystal);
+
+          // Interlocking Counter-Rotating Faceted Shell
+          const midCrystalGeo = new THREE.IcosahedronGeometry(1.16, 1);
+          const midCrystalMat = new THREE.MeshPhongMaterial({
+            color: 0x0d0103,
+            emissive: 0x6b0612,
+            emissiveIntensity: 0.52,
+            specular: 0xffb3ba,
+            shininess: 260,
+            flatShading: true,
+            transparent: true,
+            opacity: 0.48,
+            depthWrite: false,
+            side: THREE.DoubleSide
+          });
+          const midCrystal = new THREE.Mesh(midCrystalGeo, midCrystalMat);
+          midCrystal.rotation.set(0.45, 0.7, 0.25);
+          const midEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(midCrystalGeo),
+            new THREE.LineBasicMaterial({ color: 0xff2e43, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+          );
+          midCrystal.add(midEdges);
+          coreGroup.add(midCrystal);
+
+          // Outer Holographic Geodesic Cage + Sparkling Vertices
+          const outerShellGeo = new THREE.IcosahedronGeometry(1.36, 1);
+          const outerCage = new THREE.LineSegments(
+            new THREE.EdgesGeometry(outerShellGeo),
+            new THREE.LineBasicMaterial({ color: 0xff4759, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending })
+          );
+          const vertexPoints = new THREE.Points(
+            outerShellGeo,
+            new THREE.PointsMaterial({
+              map: orbTex,
+              color: 0xffadb5,
+              size: 0.14,
+              transparent: true,
+              opacity: 0.9,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            })
+          );
+          outerCage.add(vertexPoints);
+          coreGroup.add(outerCage);
+
+          // 4. 3D LUMINOUS ORBITAL RINGS & TRAVELING LIGHT NODES
+          const orbitsGroup = new THREE.Group();
+          orbitsGroup.position.y = 0.22;
+          rootGroup.add(orbitsGroup);
+
+          const orbitConfigs = [
+            { radius: 2.35, tube: 0.011, rx: 1.24, ry: 0.15, rz: -0.22, speed: 0.65, nodes: 2, op: 0.85 },
+            { radius: 3.15, tube: 0.012, rx: 1.30, ry: -0.22, rz: 0.18, speed: -0.45, nodes: 2, op: 0.75 },
+            { radius: 3.95, tube: 0.013, rx: 1.18, ry: 0.28, rz: -0.14, speed: 0.35, nodes: 3, op: 0.65 },
+            { radius: 4.80, tube: 0.010, rx: 1.36, ry: -0.12, rz: 0.26, speed: -0.28, nodes: 2, op: 0.48 }
+          ];
+
+          const orbitDrivers = [];
+
+          orbitConfigs.forEach((cfg) => {
+            const pivot = new THREE.Group();
+            pivot.rotation.set(cfg.rx, cfg.ry, cfg.rz);
+
+            const ringMesh = new THREE.Mesh(
+              new THREE.TorusGeometry(cfg.radius, cfg.tube, 8, 128),
+              new THREE.MeshBasicMaterial({
+                color: 0xff4254,
+                transparent: true,
+                opacity: cfg.op,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+              })
+            );
+            pivot.add(ringMesh);
+
+            const haloMesh = new THREE.Mesh(
+              new THREE.TorusGeometry(cfg.radius, cfg.tube * 3.4, 8, 128),
+              new THREE.MeshBasicMaterial({
+                color: 0xdc2626,
+                transparent: true,
+                opacity: cfg.op * 0.28,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+              })
+            );
+            pivot.add(haloMesh);
+
+            const spinner = new THREE.Group();
+            for (let n = 0; n < cfg.nodes; n++) {
+              const theta = (n / cfg.nodes) * Math.PI * 2;
+              const nodeGroup = new THREE.Group();
+              nodeGroup.position.set(Math.cos(theta) * cfg.radius, Math.sin(theta) * cfg.radius, 0);
+
+              const bead = new THREE.Mesh(
+                new THREE.SphereGeometry(0.055, 10, 10),
+                new THREE.MeshBasicMaterial({ color: 0xffe4e6 })
+              );
+              const beadGlow = new THREE.Sprite(
+                new THREE.SpriteMaterial({
+                  map: orbTex,
+                  color: 0xff3b4d,
+                  transparent: true,
+                  opacity: 0.95,
+                  blending: THREE.AdditiveBlending,
+                  depthWrite: false
+                })
+              );
+              beadGlow.scale.set(0.48, 0.48, 1);
+              nodeGroup.add(bead);
+              nodeGroup.add(beadGlow);
+              spinner.add(nodeGroup);
+            }
+            pivot.add(spinner);
+            orbitsGroup.add(pivot);
+            orbitDrivers.push({ spinner, speed: cfg.speed });
+          });
+
+          // 5. FINE FLOATING ATMOSPHERIC PARTICLES
+          const particleCount = profile.tier === 'lightweight' ? 75 : 165;
+          const pPos = new Float32Array(particleCount * 3);
+          for (let i = 0; i < particleCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 12;
+            pPos[i * 3 + 1] = (Math.random() - 0.35) * 6.5;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 6.5;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          const particles = new THREE.Points(
+            pGeo,
+            new THREE.PointsMaterial({
+              map: orbTex,
+              color: 0xff949e,
+              size: 0.09,
+              transparent: true,
+              opacity: 0.72,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            })
+          );
+          rootGroup.add(particles);
+
+          // Mouse parallax
+          let targetRotY = 0;
+          let targetRotX = 0;
+          if (profile.enableMouseTracking && !profile.reducedMotion) {
+            const sectionEl = document.getElementById('philosophy');
+            if (sectionEl) {
+              sectionEl.addEventListener('mousemove', function (ev) {
+                const rect = sectionEl.getBoundingClientRect();
+                const nx = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+                const ny = ((ev.clientY - rect.top) / rect.height) * 2 - 1;
+                targetRotY = nx * 0.14;
+                targetRotX = ny * 0.06;
+              }, { passive: true });
+            }
+          }
+
+          window.addEventListener('resize', perf ? perf.debounce(updateSize, 120) : updateSize);
+
+          let rafId = null;
+          let running = false;
+          let lastTime = performance.now();
+          let elapsed = 0;
+
+          function renderFrame(now) {
+            if (!running) return;
+            rafId = requestAnimationFrame(renderFrame);
+
+            const dt = Math.min((now - lastTime) / 1000, 0.05);
+            if (profile.frameIntervalMs && now - lastTime < profile.frameIntervalMs) return;
+            lastTime = now;
+            elapsed += dt;
+
+            if (!profile.reducedMotion) {
+              innerCrystal.rotation.y += dt * 0.42;
+              innerCrystal.rotation.x += dt * 0.18;
+
+              midCrystal.rotation.y -= dt * 0.28;
+              midCrystal.rotation.z += dt * 0.14;
+
+              outerCage.rotation.y += dt * 0.16;
+              outerCage.rotation.x -= dt * 0.08;
+
+              techRing.rotation.y += dt * 0.25;
+              particles.rotation.y += dt * 0.035;
+
+              const pulse = 1 + Math.sin(elapsed * 2.2) * 0.06;
+              coreSprite.scale.set(4.5 * pulse, 4.5 * pulse, 1);
+              coreLight.intensity = 6.2 + Math.sin(elapsed * 2.6) * 0.9;
+
+              orbitDrivers.forEach((d) => {
+                d.spinner.rotation.z += dt * d.speed;
+              });
+
+              rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.05;
+              rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.05;
+            }
+
+            renderer.render(scene, camera);
+          }
+
+          function start() {
+            if (profile.reducedMotion) {
+              renderer.render(scene, camera);
+              return;
+            }
+            if (running) return;
+            running = true;
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(renderFrame);
+          }
+
+          function stop() {
+            running = false;
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          }
+
+          if (perf && perf.attachCanvasLifecycle) {
+            perf.attachCanvasLifecycle(canvas, start, stop);
+          } else {
+            start();
+          }
+        }
+
+        function loadThreeAndBoot() {
+          if (window.THREE) {
+            initThreeScene();
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
+          s.async = true;
+          s.onload = initThreeScene;
+          s.onerror = function () {
+            const s2 = document.createElement('script');
+            s2.src = 'https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js';
+            s2.async = true;
+            s2.onload = initThreeScene;
+            s2.onerror = initFallback2D;
+            document.head.appendChild(s2);
+          };
+          document.head.appendChild(s);
+        }
+
+        if ('IntersectionObserver' in window) {
+          const loaderObs = new IntersectionObserver(function (entries) {
+            if (entries.some(e => e.isIntersecting)) {
+              loaderObs.disconnect();
+              loadThreeAndBoot();
+            }
+          }, { rootMargin: '450px 0px' });
+          loaderObs.observe(stage);
+        } else {
+          loadThreeAndBoot();
+        }
+      })();
+    </script>
   </section>
 
   <!-- ========================================================================= -->
