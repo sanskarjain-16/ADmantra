@@ -1751,17 +1751,7 @@
           document.head.appendChild(s);
         }
 
-        if ('IntersectionObserver' in window) {
-          const loaderObs = new IntersectionObserver(function (entries) {
-            if (entries.some(e => e.isIntersecting)) {
-              loaderObs.disconnect();
-              loadThreeAndBoot();
-            }
-          }, { rootMargin: '450px 0px' });
-          loaderObs.observe(stage);
-        } else {
-          loadThreeAndBoot();
-        }
+        loadThreeAndBoot();
       })();
     </script>
   </section>
