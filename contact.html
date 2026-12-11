@@ -92,7 +92,7 @@
   <!-- ========================================================================= -->
   <!-- NAVIGATION BAR (3-SLOT: MENU | LOGO | CTA)                                -->
   <!-- ========================================================================= -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#07070a]/60 backdrop-blur-md border-b border-white/5">
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#07070a]/60 backdrop-blur-md border-b border-white/5 pb-2 sm:pb-0">
     <div class="relative h-16 sm:h-20 max-w-7xl mx-auto px-3 sm:px-6 lg:px-12 flex items-center justify-between">
       <!-- Left: Menu Button -->
       <div class="flex items-center justify-start z-10">
@@ -105,7 +105,7 @@
       <!-- Center: Brand Logo (Guaranteed Absolute Center on All Devices) -->
       <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-10">
         <a class="flex items-center gap-2 sm:gap-3 group transition-transform duration-300 hover:scale-105" href="index.html">
-          <img id="nav-brand-logo" alt="Admantra Media Logo" class="h-6 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 max-w-[120px] sm:max-w-none" src="assets/logo-dark-mode.png" decoding="async">
+          <img id="nav-brand-logo" alt="Admantra Media Logo" class="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 max-w-[140px] sm:max-w-none" src="assets/logo-dark-mode.png" decoding="async">
         </a>
       </div>
 
@@ -254,7 +254,7 @@
                 </div>
                 <div class="space-y-0.5 sm:space-y-1 flex-1">
                   <h4 class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">Studio Headquarters</h4>
-                  <p class="text-sm sm:text-base font-bold text-white">Pune &amp; Mumbai, India</p>
+                  <p class="text-sm sm:text-base font-bold text-white">Trimurti Nagar, Nagpur</p>
                   <p class="text-xs text-slate-400">Available globally for remote &amp; on-location productions.</p>
                 </div>
               </div>
@@ -268,7 +268,7 @@
                 </div>
                 <div class="space-y-0.5 sm:space-y-1 flex-1">
                   <h4 class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">Project Inquiries</h4>
-                  <a href="mailto:contact@admantramedia.com" class="text-sm sm:text-base font-bold text-white hover:text-red-400 transition-colors block break-all">contact@admantramedia.com</a>
+                  <a href="mailto:admnatramedia@gmail.com" class="text-sm sm:text-base font-bold text-white hover:text-red-400 transition-colors block break-all">admnatramedia@gmail.com</a>
                   <p class="text-xs text-slate-400">Average response time: within 24 hours.</p>
                 </div>
               </div>
@@ -282,17 +282,12 @@
                 </div>
                 <div class="space-y-0.5 sm:space-y-1 flex-1">
                   <h4 class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">Immediate Briefing</h4>
-                  <a href="tel:+919876543210" class="text-sm sm:text-base font-bold text-white hover:text-red-400 transition-colors block">+91 98765 43210</a>
+                  <a href="tel:+917028937405" class="text-sm sm:text-base font-bold text-white hover:text-red-400 transition-colors block">+91 70289 37405</a>
                   <p class="text-xs text-slate-400">Monday to Saturday &bull; 10:00 AM – 7:00 PM IST</p>
                 </div>
               </div>
             </div>
 
-            <!-- Real-time Status Badge -->
-            <div class="p-3.5 sm:p-4 rounded-xl bg-red-950/20 border border-red-500/20 flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-slate-300 font-mono">
-              <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
-              <span>Accepting new client briefs for <strong>Q2 / Q3 2026</strong></span>
-            </div>
 
           </div>
 
@@ -313,62 +308,28 @@
 
               <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 sm:space-y-5">
                 
-                <!-- Service Selector Pills (Compact for Mobile) -->
-                <div class="space-y-2">
-                  <label class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-300 font-bold block">What are you looking to achieve?</label>
-                  <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                    <button type="button" onclick="toggleInterest(this)" class="interest-pill px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                      Website Development
-                    </button>
-                    <button type="button" onclick="toggleInterest(this)" class="interest-pill px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                      Ad Video Shoot &amp; Commercials
-                    </button>
-                    <button type="button" onclick="toggleInterest(this)" class="interest-pill px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                      Personal Branding
-                    </button>
-                    <button type="button" onclick="toggleInterest(this)" class="interest-pill px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                      Performance Marketing
-                    </button>
-                    <button type="button" onclick="toggleInterest(this)" class="interest-pill px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                      AI Automation &amp; ChatGPT
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Input Grid: Name & Email -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <div class="space-y-1 sm:space-y-1.5">
-                    <label for="contact-name" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Your Name *</label>
-                    <input id="contact-name" required type="text" placeholder="e.g. John Doe" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
-                  </div>
-                  <div class="space-y-1 sm:space-y-1.5">
-                    <label for="contact-email" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Email Address *</label>
-                    <input id="contact-email" required type="email" placeholder="john@company.com" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
-                  </div>
-                </div>
-
-                <!-- Input Grid: Company & Phone -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <div class="space-y-1 sm:space-y-1.5">
-                    <label for="contact-company" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Company / Brand</label>
-                    <input id="contact-company" type="text" placeholder="e.g. Acme Studio" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
-                  </div>
-                  <div class="space-y-1 sm:space-y-1.5">
-                    <label for="contact-phone" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Phone / WhatsApp *</label>
-                    <input id="contact-phone" type="tel" required placeholder="+91 00000 00000" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
-                  </div>
-                </div>
-
-                <!-- Message Field -->
+                <!-- Full Name (Required) -->
                 <div class="space-y-1 sm:space-y-1.5">
-                  <label for="contact-message" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Brief Overview of Your Objectives</label>
-                  <textarea id="contact-message" rows="3" placeholder="Tell us about what you want to achieve, your timeline, or any specific challenges you're facing..." class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors resize-none"></textarea>
+                  <label for="contact-name" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Full Name *</label>
+                  <input id="contact-name" required type="text" placeholder="e.g. Alexander Vance" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
+                </div>
+
+                <!-- Phone Number (Required) -->
+                <div class="space-y-1 sm:space-y-1.5">
+                  <label for="contact-phone" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Phone Number *</label>
+                  <input id="contact-phone" type="tel" required placeholder="+91 00000 00000" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
+                </div>
+
+                <!-- Email Address (Optional) -->
+                <div class="space-y-1 sm:space-y-1.5">
+                  <label for="contact-email" class="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 font-bold block">Email Address <span class="text-slate-500 font-normal lowercase">(optional)</span></label>
+                  <input id="contact-email" type="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/[0.03] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
                 </div>
 
                 <!-- Submit Button -->
                 <div class="pt-1 sm:pt-2">
                   <button type="submit" id="submit-btn" class="cta-glow w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white py-3.5 px-6 sm:py-4 sm:px-8 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl hover:shadow-red-600/50 hover:-translate-y-0.5 active:scale-[0.98] transition-all border border-red-500/50">
-                    <span id="btn-text">Submit Project Brief</span>
+                    <span id="btn-text">Request Diagnostic Call</span>
                     <span class="material-symbols-outlined text-[17px] sm:text-[18px]">send</span>
                   </button>
                 </div>
