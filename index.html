@@ -382,6 +382,19 @@
       contain-intrinsic-size: auto 700px;
     }
 
+    /* Mobile & low-end scroll performance: avoid expensive per-frame blur compositing */
+    @media (max-width: 767px) {
+      section [class*="backdrop-blur"],
+      footer [class*="backdrop-blur"] {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      section [class*="blur-["],
+      footer [class*="blur-["] {
+        filter: none !important;
+      }
+    }
+
     /* Respect reduced-motion preferences */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -3092,9 +3105,20 @@
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
       });
-      requestAnimationFrame(draw);
+      if (isVisible) rafId = requestAnimationFrame(draw);
     }
-    draw();
+    let isVisible = true;
+    let rafId = null;
+    if ('IntersectionObserver' in window && canvas) {
+      const obs = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible && !rafId) rafId = requestAnimationFrame(draw);
+        else if (!isVisible && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      }, { threshold: 0.05 });
+      obs.observe(canvas);
+    } else {
+      draw();
+    }
   })();
 
   // Accordion Interaction
