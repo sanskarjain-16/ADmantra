@@ -713,7 +713,7 @@
       }
 
       .split-item {
-        position: relative;
+        position: relative; cursor: pointer;
         flex: 0 0 82vw; max-width: 340px;
         scroll-snap-align: center;
         display: flex; flex-direction: column; align-items: flex-start; text-align: left;
@@ -1028,6 +1028,23 @@
           currentX = targetX;
           applyX(currentX);
         }
+        // Whole-card click & keyboard navigation (preserves native pill <a> behavior)
+        items.forEach((card) => {
+          const link = card.querySelector('a.split-pill');
+          if (!link) return;
+          card.setAttribute('role', 'link');
+          card.setAttribute('tabindex', '0');
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            window.location.href = link.getAttribute('href');
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              window.location.href = link.getAttribute('href');
+            }
+          });
+        });
         dots.forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = parseInt(btn.getAttribute('data-svc-jump'), 10);
