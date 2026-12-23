@@ -680,499 +680,229 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. SERVICES SECTION: CLEAN SCROLL-DRIVEN HORIZONTAL SHOWCASE               -->
+  <!-- 3. SERVICES SECTION: EDITORIAL 2-UP SCROLL GALLERY (PARALLAX + GLIDE)      -->
   <!-- ========================================================================= -->
-  <section class="w-full relative bg-[#0a0a0f] border-y border-white/10 text-white" id="services">
+  <section class="w-full relative bg-[#08080c] border-y border-white/10 text-white" id="services">
     <style>
-      .services-scroll-stage {
-        position: relative;
-        width: 100%;
+      .burrito-stage { position: relative; width: 100%; }
+      .burrito-sticky { position: relative; width: 100%; padding: 4.5rem 0 3.25rem; overflow: hidden; }
+      @media (min-width: 768px) {
+        .burrito-sticky.is-pinned {
+          position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh;
+          padding: 5.75rem 0 1.75rem; display: flex; flex-direction: column; justify-content: space-between;
+        }
       }
-      .services-sticky-frame {
-        position: relative;
-        width: 100%;
-        padding: 4.5rem 0 3.5rem;
-        overflow: hidden;
+      .burrito-viewport {
+        position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .burrito-viewport::-webkit-scrollbar { display: none; }
+      @media (min-width: 768px) {
+        .burrito-sticky.is-pinned .burrito-viewport { overflow: hidden; scroll-snap-type: none; }
+      }
+      #editorial-svc-track {
+        display: flex; align-items: flex-start; gap: 2.25rem;
+        padding: 0.75rem 1.25rem 0.5rem; width: max-content; will-change: transform;
       }
       @media (min-width: 768px) {
-        .services-sticky-frame.is-pinned {
-          position: sticky;
-          top: 0;
-          height: 100vh;
-          min-height: 640px;
-          max-height: 1040px;
-          padding: 4.75rem 0 2rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          gap: 1.5rem;
-        }
+        #editorial-svc-track { gap: clamp(2.75rem, 4.5vw, 5.5rem); padding: 0.5rem 4rem; }
       }
-
-      /* Track Viewport */
-      .services-track-viewport {
-        position: relative;
-        width: 100%;
-        overflow-x: auto;
-        overflow-y: visible;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-      .services-track-viewport::-webkit-scrollbar {
-        display: none;
+      .ed-svc-item {
+        flex: 0 0 82vw; max-width: 340px; scroll-snap-align: center;
+        display: flex; flex-direction: column; align-items: center; text-align: center; position: relative;
       }
       @media (min-width: 768px) {
-        .services-sticky-frame.is-pinned .services-track-viewport {
-          overflow: hidden;
-          scroll-snap-type: none;
+        .ed-svc-item {
+          flex: 0 0 calc((min(100vw, 1340px) - 8rem - clamp(2.75rem, 4.5vw, 5.5rem)) * 0.455);
+          max-width: 490px; min-width: 330px;
         }
       }
-
-      /* Moving Track */
-      #services-h-track {
-        display: flex;
-        align-items: stretch;
-        gap: 1rem;
-        padding: 0.75rem 1rem 1rem;
-        width: max-content;
-        will-change: transform;
+      .ed-svc-title-wrap { width: 100%; will-change: transform, opacity; }
+      .ed-svc-rule {
+        display: block; width: 52px; height: 2px; margin: 0.5rem auto 0; border-radius: 9999px;
+        transform-origin: center center; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
       }
-      @media (min-width: 768px) {
-        #services-h-track {
-          gap: 1.75rem;
-          padding: 1rem 3rem;
-        }
+      .ed-svc-item.is-red .ed-svc-rule { background: linear-gradient(90deg, transparent, #ef4444, transparent); box-shadow: 0 0 14px rgba(239, 68, 68, 0.65); }
+      .ed-svc-item.is-light .ed-svc-rule { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent); }
+      .ed-svc-media-wrap {
+        position: relative; width: 100%; max-width: 460px; height: clamp(200px, 31vh, 290px); margin: 1rem auto 1rem;
+        border-radius: 1.35rem; overflow: hidden; background: #0d0d14;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 26px 55px -16px rgba(0, 0, 0, 0.92), 0 0 42px -12px rgba(220, 38, 38, 0.24);
+        will-change: transform; transition: border-color 0.4s ease, box-shadow 0.45s ease;
       }
-
-      /* Clean Editorial Cards */
-      .svc-motion-card {
-        position: relative;
-        flex: 0 0 82vw;
-        max-width: 340px;
-        height: 410px;
-        border-radius: 1.5rem;
-        overflow: hidden;
-        scroll-snap-align: center;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: #09090e;
-        transform-origin: center center;
-        transition: border-color 0.35s ease, box-shadow 0.45s ease;
-        will-change: transform, opacity;
+      .ed-svc-item:hover .ed-svc-media-wrap { border-color: rgba(239, 68, 68, 0.48); box-shadow: 0 32px 70px -16px rgba(0, 0, 0, 0.95), 0 0 50px -10px rgba(220, 38, 38, 0.34); }
+      .ed-svc-media-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+      .ed-svc-item:hover .ed-svc-media-wrap img { transform: scale(1.06); }
+      .ed-svc-copy { width: 100%; max-width: 370px; will-change: transform, opacity; }
+      .ed-svc-pill {
+        display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.65rem 1.45rem;
+        border-radius: 9999px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #ffffff; font-size: 0.78rem; font-weight: 700; transition: all 0.3s ease;
       }
-      @media (min-width: 640px) {
-        .svc-motion-card {
-          flex: 0 0 420px;
-          max-width: none;
-          height: 440px;
-        }
-      }
-      @media (min-width: 1024px) {
-        .svc-motion-card {
-          flex: 0 0 clamp(440px, 38vw, 540px);
-          height: clamp(410px, 56vh, 510px);
-        }
-      }
-      .svc-motion-card.is-focus,
-      .svc-motion-card:hover {
-        border-color: rgba(239, 68, 68, 0.7);
-        box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.92), 0 0 44px -10px rgba(220, 38, 38, 0.38);
-      }
-      .svc-motion-card::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 14%;
-        right: 14%;
-        height: 1.5px;
-        background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.85), transparent);
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
-        z-index: 20;
-      }
-      .svc-motion-card.is-focus::after,
-      .svc-motion-card:hover::after {
-        opacity: 1;
-      }
-
-      .svc-parallax-img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        transform: scale(1.14);
-        will-change: transform;
-        transition: opacity 0.45s ease;
-      }
-      .svc-motion-card.is-focus .svc-parallax-img,
-      .svc-motion-card:hover .svc-parallax-img {
-        opacity: 0.78;
-      }
-
-      /* Step Indicator Pills */
-      .svc-step-dot {
-        transition: all 0.3s ease;
-      }
-      .svc-step-dot.is-active {
-        background: rgba(220, 38, 38, 0.25);
-        border-color: rgba(239, 68, 68, 0.8);
-        color: #ffffff;
-        box-shadow: 0 0 18px -4px rgba(239, 68, 68, 0.55);
-      }
+      .ed-svc-pill:hover { background: #dc2626; border-color: #f87171; box-shadow: 0 0 28px -4px rgba(239, 68, 68, 0.65); transform: translateY(-2px); }
+      .ed-dot-btn.is-active { color: #f87171; }
+      .ed-dot-btn.is-active .ed-dot-bar { width: 22px; background: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.7); }
     </style>
 
-    <div class="services-scroll-stage" id="services-scroll-stage">
-      <div class="services-sticky-frame" id="services-sticky-frame">
-        <!-- Ambient Obsidian & Crimson Glow -->
-        <div class="absolute -top-36 left-1/4 w-[500px] h-[500px] bg-red-600/15 rounded-full blur-[150px] pointer-events-none z-0"></div>
-        <div class="absolute -bottom-32 right-1/4 w-[480px] h-[480px] bg-rose-600/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="burrito-stage" id="burrito-stage">
+      <div class="burrito-sticky" id="burrito-sticky">
+        <div class="absolute top-1/4 left-1/4 w-[480px] h-[480px] bg-red-600/10 rounded-full blur-[160px] pointer-events-none z-0"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-rose-600/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-        <!-- Clean Minimal Header + Progress -->
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12" id="services-header-wrap">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/35 text-red-400 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest">
-                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                <span>Core Services</span>
+        <div id="ed-svc-header" class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 text-center mb-6 md:mb-0">
+          <p class="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.32em] text-red-400/90 mb-1.5">CORE SERVICES</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.6rem] font-black tracking-[0.03em] uppercase text-white leading-tight lg:whitespace-nowrap">
+            Services Built to <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Grow Your Brand</span>
+          </h2>
+        </div>
+
+        <div class="burrito-viewport relative z-10" id="burrito-viewport">
+          <div id="editorial-svc-track">
+            <article class="ed-svc-item is-red is-visible">
+              <div class="ed-svc-title-wrap">
+                <h3 class="text-lg sm:text-xl lg:text-[1.4rem] font-black uppercase tracking-[0.05em] text-white leading-tight">Performance Marketing</h3>
+                <span class="ed-svc-rule"></span>
               </div>
-              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]">
-                Four Services. <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Built to Scale.</span>
-              </h2>
-            </div>
+              <div class="ed-svc-media-wrap">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Performance Marketing" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080c]/70 via-transparent to-red-950/15 pointer-events-none"></div>
+                <span class="absolute top-3 left-3 text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-black/65 border border-red-500/50 text-red-300">01</span>
+              </div>
+              <div class="ed-svc-copy space-y-3">
+                <p class="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">Meta, Google &amp; YouTube ads engineered to lower CAC and scale predictable revenue.</p>
+                <div><a href="services.html#service-05" class="ed-svc-pill"><span class="material-symbols-outlined text-[15px]">north_east</span><span>Explore Service</span></a></div>
+              </div>
+            </article>
 
-            <!-- Live Counter & Clickable Step Numbers -->
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-svc-jump="0" class="svc-step-dot is-active px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">01</button>
-              <button type="button" data-svc-jump="1" class="svc-step-dot px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">02</button>
-              <button type="button" data-svc-jump="2" class="svc-step-dot px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">03</button>
-              <button type="button" data-svc-jump="3" class="svc-step-dot px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">04</button>
-              <span class="h-4 w-px bg-white/15 mx-1"></span>
-              <span id="svc-live-counter" class="text-xs font-mono font-bold text-slate-400 tracking-wider">
-                <span class="text-red-400">01</span> / 04
-              </span>
-            </div>
-          </div>
+            <article class="ed-svc-item is-light is-visible">
+              <div class="ed-svc-title-wrap">
+                <h3 class="text-lg sm:text-xl lg:text-[1.4rem] font-black uppercase tracking-[0.05em] text-white leading-tight">Personal Branding</h3>
+                <span class="ed-svc-rule"></span>
+              </div>
+              <div class="ed-svc-media-wrap">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=80" alt="Personal Branding" class="object-top" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080c]/70 via-transparent to-red-950/15 pointer-events-none"></div>
+                <span class="absolute top-3 left-3 text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-black/65 border border-white/25 text-white">02</span>
+              </div>
+              <div class="ed-svc-copy space-y-3">
+                <p class="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">Turn founders into the trusted voice their industry remembers and buys from.</p>
+                <div><a href="services.html#service-04" class="ed-svc-pill"><span class="material-symbols-outlined text-[15px]">north_east</span><span>Explore Service</span></a></div>
+              </div>
+            </article>
 
-          <!-- Razor-Thin Scroll Progress Beam -->
-          <div class="mt-4 h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
-            <div id="svc-scroll-beam" class="h-full bg-gradient-to-r from-red-600 via-rose-400 to-red-500 rounded-full" style="width: 12%; transform-origin: left center;"></div>
+            <article class="ed-svc-item is-red">
+              <div class="ed-svc-title-wrap">
+                <h3 class="text-lg sm:text-xl lg:text-[1.4rem] font-black uppercase tracking-[0.05em] text-white leading-tight">ChatGPT Ranking</h3>
+                <span class="ed-svc-rule"></span>
+              </div>
+              <div class="ed-svc-media-wrap">
+                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80" alt="ChatGPT Ranking GEO" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080c]/75 via-transparent to-red-950/20 pointer-events-none"></div>
+                <span class="absolute top-3 left-3 text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-black/65 border border-red-500/50 text-red-300">03</span>
+                <span class="absolute top-3 right-3 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-red-600/85 text-white tracking-wider">GEO</span>
+              </div>
+              <div class="ed-svc-copy space-y-3">
+                <p class="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">Get your brand recommended first inside ChatGPT, Gemini &amp; Perplexity.</p>
+                <div><a href="services.html#service-06" class="ed-svc-pill"><span class="material-symbols-outlined text-[15px]">north_east</span><span>Explore Service</span></a></div>
+              </div>
+            </article>
+
+            <article class="ed-svc-item is-light">
+              <div class="ed-svc-title-wrap">
+                <h3 class="text-lg sm:text-xl lg:text-[1.4rem] font-black uppercase tracking-[0.05em] text-white leading-tight">Product Photoshoot</h3>
+                <span class="ed-svc-rule"></span>
+              </div>
+              <div class="ed-svc-media-wrap">
+                <img src="assets/creative-campaign-preview.jpg" alt="Product Photoshoot" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080c]/70 via-transparent to-red-950/15 pointer-events-none"></div>
+                <span class="absolute top-3 left-3 text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-black/65 border border-white/25 text-white">04</span>
+              </div>
+              <div class="ed-svc-copy space-y-3">
+                <p class="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">Studio &amp; lifestyle photography built for e-commerce catalogs and paid ads.</p>
+                <div><a href="services.html#service-03" class="ed-svc-pill"><span class="material-symbols-outlined text-[15px]">north_east</span><span>Explore Service</span></a></div>
+              </div>
+            </article>
           </div>
         </div>
 
-        <!-- Horizontal Scroll-Animated Track -->
-        <div class="services-track-viewport relative z-10 mt-6 md:mt-0" id="services-track-viewport">
-          <div id="services-h-track">
-
-            <!-- 01: Performance Marketing -->
-            <a href="services.html#service-05" class="svc-motion-card is-focus group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
-              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="Performance Marketing" class="svc-parallax-img opacity-55" loading="lazy" decoding="async">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
-              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
-
-              <div class="relative z-20 flex items-center justify-between">
-                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">01</span>
-                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
-                  <span class="material-symbols-outlined text-[21px]">rocket_launch</span>
-                </span>
-              </div>
-
-              <div class="relative z-20 space-y-3">
-                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
-                  Performance Marketing
-                </h3>
-                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
-                  Turn ad spend into predictable revenue across Meta, Google &amp; YouTube.
-                </p>
-                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
-                  <span>Explore Service</span>
-                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 02: Personal Branding -->
-            <a href="services.html#service-04" class="svc-motion-card group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
-              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1400&q=80" alt="Personal Branding" class="svc-parallax-img opacity-55 object-top" loading="lazy" decoding="async">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
-              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
-
-              <div class="relative z-20 flex items-center justify-between">
-                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">02</span>
-                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
-                  <span class="material-symbols-outlined text-[21px]">stars</span>
-                </span>
-              </div>
-
-              <div class="relative z-20 space-y-3">
-                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
-                  Personal Branding
-                </h3>
-                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
-                  Position founders as the trusted voice their industry buys from.
-                </p>
-                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
-                  <span>Explore Service</span>
-                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 03: ChatGPT Ranking (GEO) -->
-            <a href="services.html#service-06" class="svc-motion-card group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
-              <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1400&q=80" alt="ChatGPT Ranking GEO" class="svc-parallax-img opacity-55" loading="lazy" decoding="async">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
-              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
-
-              <div class="relative z-20 flex items-center justify-between">
-                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">03</span>
-                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
-                  <span class="material-symbols-outlined text-[21px]">auto_awesome</span>
-                </span>
-              </div>
-
-              <div class="relative z-20 space-y-3">
-                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
-                  ChatGPT Ranking (GEO)
-                </h3>
-                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
-                  Get your brand recommended first inside ChatGPT, Gemini &amp; Perplexity.
-                </p>
-                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
-                  <span>Explore Service</span>
-                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 04: Product Photoshoot -->
-            <a href="services.html#service-03" class="svc-motion-card group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
-              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=80" alt="Product Photoshoot" class="svc-parallax-img opacity-55" loading="lazy" decoding="async">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
-              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
-
-              <div class="relative z-20 flex items-center justify-between">
-                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">04</span>
-                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
-                  <span class="material-symbols-outlined text-[21px]">photo_camera</span>
-                </span>
-              </div>
-
-              <div class="relative z-20 space-y-3">
-                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
-                  Product Photoshoot
-                </h3>
-                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
-                  Studio and lifestyle visuals crafted to stop the scroll and sell.
-                </p>
-                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
-                  <span>Explore Service</span>
-                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
-                </div>
-              </div>
-            </a>
-
+        <div class="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 mt-5 md:mt-0 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+          <div class="flex items-center gap-3">
+            <button type="button" data-svc-jump="0" class="ed-dot-btn is-active inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>01</span><span class="ed-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="1" class="ed-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>02</span><span class="ed-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="2" class="ed-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>03</span><span class="ed-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="3" class="ed-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>04</span><span class="ed-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px]">
+            <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-500 mr-1">Also Available</span>
+            <a href="services.html#service-01" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.09] border border-white/10 hover:border-red-500/45 text-slate-300 hover:text-white transition-all"><span class="material-symbols-outlined text-[13px] text-red-400">code</span><span>Website Dev</span></a>
+            <a href="services.html#service-02" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.09] border border-white/10 hover:border-red-500/45 text-slate-300 hover:text-white transition-all"><span class="material-symbols-outlined text-[13px] text-red-400">videocam</span><span>Ad Video &amp; Commercials</span></a>
           </div>
         </div>
-
-        <!-- Compact Supporting Options (Remaining 2 Services) -->
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mt-5 md:mt-0">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 pt-4 border-t border-white/10">
-            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-400 shrink-0">Also Available</span>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <a href="services.html#service-01" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-red-500/50 text-xs font-semibold text-slate-200 hover:text-white transition-all">
-                <span class="material-symbols-outlined text-[15px] text-red-400">code</span>
-                <span>Website Development</span>
-                <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all">arrow_forward</span>
-              </a>
-              <a href="services.html#service-02" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-red-500/50 text-xs font-semibold text-slate-200 hover:text-white transition-all">
-                <span class="material-symbols-outlined text-[15px] text-red-400">videocam</span>
-                <span>Ad Video &amp; Commercials</span>
-                <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all">arrow_forward</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
 
     <script>
       (function () {
-        const stage = document.getElementById('services-scroll-stage');
-        const sticky = document.getElementById('services-sticky-frame');
-        const viewport = document.getElementById('services-track-viewport');
-        const track = document.getElementById('services-h-track');
-        const headerWrap = document.getElementById('services-header-wrap');
-        const beam = document.getElementById('svc-scroll-beam');
-        const counter = document.getElementById('svc-live-counter');
+        const stage = document.getElementById('burrito-stage');
+        const sticky = document.getElementById('burrito-sticky');
+        const viewport = document.getElementById('burrito-viewport');
+        const track = document.getElementById('editorial-svc-track');
         if (!stage || !sticky || !viewport || !track) return;
-
-        const cards = Array.from(track.querySelectorAll('.svc-motion-card'));
-        const imgs = cards.map((c) => c.querySelector('.svc-parallax-img'));
+        const items = Array.from(track.querySelectorAll('.ed-svc-item'));
         const dots = Array.from(document.querySelectorAll('#services [data-svc-jump]'));
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let pinned = false, maxShift = 0, currentX = 0, targetX = 0, rafId = null;
 
-        let pinned = false;
-        let maxShift = 0;
-        let currentX = 0;
-        let targetX = 0;
-        let rafId = null;
-        let activeIdx = 0;
-
-        function setActiveIndicator(idx, progress) {
-          activeIdx = idx;
-          cards.forEach((c, i) => c.classList.toggle('is-focus', i === idx));
-          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
-          if (counter) {
-            counter.innerHTML = '<span class="text-red-400">' + String(idx + 1).padStart(2, '0') + '</span> / 0' + cards.length;
-          }
-          if (beam) {
-            const pct = Math.max(8, Math.min(100, progress * 100));
-            beam.style.width = pct.toFixed(2) + '%';
-          }
+        function clamp(v, min, max) { return v < min ? min : v > max ? max : v; }
+        function setDots(idx) { dots.forEach((d, i) => d.classList.toggle('is-active', i === idx)); }
+        function applyX(x) {
+          track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px, 0, 0)';
+          const idx = Math.round(clamp(maxShift > 0 ? x / maxShift : 0, 0, 1) * (items.length - 1));
+          setDots(idx);
         }
-
-        function updateCardMotion(offsetX) {
-          const vw = viewport.clientWidth || window.innerWidth;
-          const focalX = vw * 0.36;
-          let closest = 0;
-          let minDist = Infinity;
-
-          cards.forEach((card, i) => {
-            const cardLeft = card.offsetLeft - offsetX;
-            const cardCenter = cardLeft + card.offsetWidth * 0.5;
-            const dist = cardCenter - focalX;
-            const norm = dist / vw;
-
-            if (Math.abs(dist) < minDist) {
-              minDist = Math.abs(dist);
-              closest = i;
-            }
-
-            if (pinned) {
-              const scale = 1 - Math.min(Math.abs(norm), 1.1) * 0.06;
-              const opacity = 1 - Math.min(Math.abs(norm), 1.1) * 0.28;
-              card.style.transform = 'scale(' + scale.toFixed(4) + ')';
-              card.style.opacity = Math.max(0.55, opacity).toFixed(3);
-              if (imgs[i]) {
-                const shiftImg = Math.max(-44, Math.min(44, norm * 48));
-                imgs[i].style.transform = 'translate3d(' + shiftImg.toFixed(2) + 'px, 0, 0) scale(1.16)';
-              }
-            }
-          });
-
-          const progress = maxShift > 0 ? Math.max(0, Math.min(1, offsetX / maxShift)) : 0;
-          setActiveIndicator(closest, Math.max(0.25, progress));
-        }
-
-        function renderLoop() {
+        function tick() {
           const diff = targetX - currentX;
-          if (Math.abs(diff) > 0.35) {
-            currentX += diff * 0.11;
-            track.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
-            updateCardMotion(currentX);
-            rafId = requestAnimationFrame(renderLoop);
-          } else {
-            currentX = targetX;
-            track.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
-            updateCardMotion(currentX);
-            rafId = null;
-          }
+          if (Math.abs(diff) > 0.35) { currentX += diff * 0.12; applyX(currentX); rafId = requestAnimationFrame(tick); }
+          else { currentX = targetX; applyX(currentX); rafId = null; }
         }
-
-        function syncTargetFromScroll() {
+        function onScroll() {
           if (!pinned) return;
           const rect = stage.getBoundingClientRect();
           const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
-          const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-          targetX = progress * maxShift;
-          if (!rafId) rafId = requestAnimationFrame(renderLoop);
+          targetX = clamp(-rect.top / scrollable, 0, 1) * maxShift;
+          if (!rafId) rafId = requestAnimationFrame(tick);
         }
-
         function layout() {
-          const isDesktop = window.innerWidth >= 768 && !reducedMotion;
-          if (isDesktop) {
-            pinned = true;
-            sticky.classList.add('is-pinned');
-            viewport.scrollLeft = 0;
-
-            // Align track's start/end padding with the page header container
-            const headerRect = headerWrap ? headerWrap.getBoundingClientRect() : null;
-            const padLeft = headerRect ? Math.max(24, headerRect.left + (window.innerWidth >= 1024 ? 48 : 24)) : 48;
-            track.style.paddingLeft = padLeft + 'px';
-            track.style.paddingRight = padLeft + 'px';
-
+          if (window.innerWidth >= 768 && !reduced) {
+            pinned = true; sticky.classList.add('is-pinned'); viewport.scrollLeft = 0;
+            const gapPx = parseFloat(getComputedStyle(track).gap) || 64;
+            const pairW = items[0].offsetWidth * 2 + gapPx;
+            const sidePad = Math.max(40, Math.min(260, (window.innerWidth - pairW) * 0.5));
+            track.style.paddingLeft = sidePad + 'px'; track.style.paddingRight = sidePad + 'px';
             maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-            const stickyH = sticky.offsetHeight || window.innerHeight;
-            // Smooth scroll distance proportional to horizontal travel
-            stage.style.height = (stickyH + maxShift) + 'px';
-
-            syncTargetFromScroll();
-            currentX = targetX;
-            track.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
-            updateCardMotion(currentX);
+            const vh = sticky.offsetHeight || window.innerHeight;
+            stage.style.height = Math.round(vh + maxShift * 1.35) + 'px';
+            onScroll(); currentX = targetX; applyX(currentX);
           } else {
-            pinned = false;
-            if (rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-            sticky.classList.remove('is-pinned');
-            stage.style.height = 'auto';
-            track.style.paddingLeft = '';
-            track.style.paddingRight = '';
-            track.style.transform = '';
-            cards.forEach((card, i) => {
-              card.style.transform = '';
-              card.style.opacity = '';
-              if (imgs[i]) imgs[i].style.transform = '';
-            });
-            maxShift = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-            updateCardMotion(viewport.scrollLeft);
+            pinned = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            sticky.classList.remove('is-pinned'); stage.style.height = 'auto';
+            track.style.paddingLeft = ''; track.style.paddingRight = ''; track.style.transform = '';
           }
         }
-
-        // Clickable step pills scroll smoothly to the exact card
-        dots.forEach((dot) => {
-          dot.addEventListener('click', () => {
-            const idx = parseInt(dot.getAttribute('data-svc-jump'), 10);
-            if (isNaN(idx) || !cards[idx]) return;
+        dots.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-svc-jump'), 10);
+            if (isNaN(idx) || !items[idx]) return;
             if (pinned) {
-              const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-              const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-              const desiredX = Math.max(0, Math.min(maxShift, cards[idx].offsetLeft - padLeft));
-              const ratio = maxShift > 0 ? desiredX / maxShift : 0;
+              const top = stage.getBoundingClientRect().top + window.scrollY;
               const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
-              window.scrollTo({ top: stageTop + ratio * scrollable, behavior: 'smooth' });
-            } else {
-              viewport.scrollTo({ left: Math.max(0, cards[idx].offsetLeft - 16), behavior: 'smooth' });
-            }
+              window.scrollTo({ top: top + (idx < 2 ? 0 : 1) * scrollable, behavior: 'smooth' });
+            } else { viewport.scrollTo({ left: Math.max(0, items[idx].offsetLeft - 24), behavior: 'smooth' }); }
           });
         });
-
-        // Mobile native horizontal swipe sync
-        let mobTick = false;
-        viewport.addEventListener('scroll', () => {
-          if (pinned || mobTick) return;
-          mobTick = true;
-          requestAnimationFrame(() => {
-            maxShift = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-            updateCardMotion(viewport.scrollLeft);
-            mobTick = false;
-          });
-        }, { passive: true });
-
-        window.addEventListener('scroll', syncTargetFromScroll, { passive: true });
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(layout, 120);
-        });
-
+        window.addEventListener('scroll', onScroll, { passive: true });
+        let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
         layout();
       })();
     </script>
