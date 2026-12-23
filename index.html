@@ -658,11 +658,6 @@
         </button>
 
       </div>
-
-      <!-- Subtle Supporting Options Note -->
-      <p class="text-center text-[10px] sm:text-[11px] text-slate-400/80 mt-2.5 sm:mt-3">
-        Also offering <a href="services.html#service-01" class="text-slate-300 hover:text-red-400 underline underline-offset-2 transition-colors">Website Development</a> &amp; <a href="services.html#service-02" class="text-slate-300 hover:text-red-400 underline underline-offset-2 transition-colors">Ad Video &amp; Commercials</a>
-      </p>
     </div>
 
     <!-- BOTTOM CENTER: LUXURY CTA BUTTON -->
@@ -680,154 +675,105 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. SERVICES SECTION: CONCEPT 1 — CRIMSON GLASS MONOLITH                    -->
+  <!-- 3. SERVICES SECTION: CONCEPT 2 — UPGRADED SCULPTURAL 3D ELEMENTS           -->
   <!-- ========================================================================= -->
-  <section class="w-full relative bg-[#07070a] border-y border-white/10 text-white" id="services">
+  <section class="w-full relative bg-[#060609] border-y border-white/10 text-white" id="services">
     <style>
-      .monolith-stage { position: relative; width: 100%; }
-      .monolith-sticky {
+      .split-stage { position: relative; width: 100%; }
+      .split-sticky {
         position: relative; width: 100%; padding: 4.5rem 0 3rem; overflow: hidden;
         background:
-          radial-gradient(ellipse 65% 50% at 50% 42%, rgba(160, 16, 28, 0.14) 0%, transparent 72%),
-          #07070a;
+          radial-gradient(ellipse 70% 48% at 50% 45%, rgba(160, 18, 30, 0.13) 0%, transparent 72%),
+          #060609;
       }
       @media (min-width: 768px) {
-        .monolith-sticky.is-pinned {
+        .split-sticky.is-pinned {
           position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh;
           padding: 5.5rem 0 1.5rem;
           display: flex; flex-direction: column; justify-content: space-between;
         }
       }
 
-      .monolith-viewport {
+      .split-viewport {
         position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
         scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
       }
-      .monolith-viewport::-webkit-scrollbar { display: none; }
+      .split-viewport::-webkit-scrollbar { display: none; }
       @media (min-width: 768px) {
-        .monolith-sticky.is-pinned .monolith-viewport { overflow: hidden; scroll-snap-type: none; }
+        .split-sticky.is-pinned .split-viewport { overflow: hidden; scroll-snap-type: none; }
       }
 
-      #monolith-track {
-        display: flex; align-items: stretch; gap: 1.25rem;
-        padding: 0.75rem 1.25rem 0.75rem; width: max-content; will-change: transform;
+      #split-track {
+        display: flex; align-items: stretch; gap: 2rem;
+        padding: 0.75rem 1.25rem; width: max-content; will-change: transform;
       }
       @media (min-width: 768px) {
-        #monolith-track { gap: clamp(1.5rem, 2.4vw, 2.5rem); padding: 0.75rem 3rem; }
+        #split-track { gap: clamp(2.5rem, 4.5vw, 5rem); padding: 0.5rem 3rem; }
       }
 
-      /* Smoked-Glass Monolith Card */
-      .mono-card {
+      .split-item {
         position: relative;
-        flex: 0 0 84vw; max-width: 350px;
-        border-radius: 1.5rem;
-        padding: 1.25rem 1.25rem 1.5rem;
+        flex: 0 0 82vw; max-width: 340px;
         scroll-snap-align: center;
-        display: flex; flex-direction: column; align-items: center; text-align: center;
-        background: linear-gradient(170deg, rgba(26, 17, 21, 0.92) 0%, rgba(11, 11, 15, 0.96) 58%, rgba(20, 9, 13, 0.92) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow:
-          0 28px 65px -20px rgba(0, 0, 0, 0.95),
-          inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        overflow: hidden;
-        transition: border-color 0.4s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        display: flex; flex-direction: column; align-items: flex-start; text-align: left;
       }
       @media (min-width: 768px) {
-        .mono-card {
-          flex: 0 0 calc((min(100vw, 1320px) - 6rem - clamp(1.5rem, 2.4vw, 2.5rem)) * 0.465);
-          max-width: 500px; min-width: 340px;
-          padding: 1.4rem 1.5rem 1.65rem;
+        .split-item {
+          flex: 0 0 calc((min(100vw, 1320px) - 6rem - clamp(2.5rem, 4.5vw, 5rem)) * 0.46);
+          max-width: 480px; min-width: 330px;
         }
       }
-      /* Glowing Crimson Top Rim-Light */
-      .mono-card::before {
-        content: "";
-        position: absolute; top: -1px; left: 14%; right: 14%; height: 2px;
-        background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.35) 22%, #ff5c6c 50%, rgba(239, 68, 68, 0.35) 78%, transparent 100%);
-        opacity: 0.72;
-        filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.85));
-        transition: opacity 0.4s ease, left 0.4s ease, right 0.4s ease;
-        pointer-events: none; z-index: 20;
-      }
-      /* Subtle Top Ambient Ruby Reflection Inside Card */
-      .mono-card::after {
-        content: "";
-        position: absolute; inset: 0;
-        background: radial-gradient(ellipse 60% 34% at 50% 0%, rgba(220, 38, 38, 0.16) 0%, transparent 70%);
-        pointer-events: none; z-index: 0;
-        transition: opacity 0.4s ease;
-      }
-      .mono-card:hover {
-        border-color: rgba(239, 68, 68, 0.45);
-        box-shadow:
-          0 34px 75px -18px rgba(0, 0, 0, 0.98),
-          0 0 50px -14px rgba(220, 38, 38, 0.38),
-          inset 0 1px 0 rgba(255, 165, 175, 0.18);
-        transform: translateY(-4px);
-      }
-      .mono-card:hover::before { opacity: 1; left: 8%; right: 8%; }
 
-      /* Watermark Numeral Behind Visual Frame */
-      .mono-watermark {
-        position: absolute; top: 0.15rem; left: 0.85rem;
-        font-size: clamp(3.6rem, 6.2vw, 5.2rem);
-        font-weight: 900; line-height: 1; letter-spacing: -0.04em;
-        color: rgba(255, 255, 255, 0.065);
-        pointer-events: none; user-select: none; z-index: 1;
-        transition: color 0.4s ease;
+      .split-stage-visual {
+        position: relative; width: 100%; height: clamp(200px, 30vh, 275px);
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 1.15rem;
       }
-      .mono-card:hover .mono-watermark { color: rgba(239, 68, 68, 0.14); }
+      .split-halo-glow {
+        position: absolute; width: 255px; height: 255px; border-radius: 9999px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.34) 0%, rgba(140, 14, 24, 0.14) 46%, transparent 72%);
+        filter: blur(10px); pointer-events: none;
+        transition: transform 0.6s ease, opacity 0.5s ease;
+      }
+      .split-item:hover .split-halo-glow { transform: scale(1.14); opacity: 1; }
 
-      /* Inner Bespoke Obsidian Visual Plate */
-      .mono-plate {
+      .split-float {
         position: relative; z-index: 5;
-        width: 100%; height: clamp(168px, 26vh, 240px);
-        margin-top: 1rem; margin-bottom: 1.25rem;
-        border-radius: 1rem; overflow: hidden;
-        background: radial-gradient(ellipse 80% 75% at 50% 60%, rgba(35, 10, 15, 0.9) 0%, #060609 78%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.75);
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .mono-plate img {
-        width: 100%; height: 100%; object-fit: cover;
-        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .mono-card:hover .mono-plate img { transform: scale(1.06); }
+      .split-item:hover .split-float { transform: translateY(-8px) scale(1.03); }
 
-      /* Outlined Crimson Glass Pill CTA */
-      .mono-cta {
-        display: inline-flex; align-items: center; gap: 0.5rem;
-        padding: 0.6rem 1.4rem; border-radius: 9999px;
-        background: rgba(220, 38, 38, 0.08);
-        border: 1px solid rgba(239, 68, 68, 0.48);
-        color: #f8fafc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.015em;
-        box-shadow: inset 0 1px 0 rgba(255, 160, 170, 0.14), 0 0 22px -6px rgba(220, 38, 38, 0.35);
+      .split-pill {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.52rem 1.2rem; border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #f1f5f9; font-size: 0.74rem; font-weight: 700;
         transition: all 0.3s ease;
       }
-      .mono-cta:hover {
-        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-        border-color: #ff8a95; color: #ffffff;
-        box-shadow: 0 0 32px -4px rgba(239, 68, 68, 0.72);
-        transform: translateY(-1.5px);
+      .split-pill:hover {
+        background: #dc2626; border-color: #f87171; color: #ffffff;
+        box-shadow: 0 0 24px -4px rgba(239, 68, 68, 0.7);
       }
 
-      /* Orbital Ring Animation for ChatGPT Neural Sphere */
-      @keyframes monoSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes monoSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-      .mono-orbit-1 { transform-origin: 180px 110px; animation: monoSpinSlow 24s linear infinite; }
-      .mono-orbit-2 { transform-origin: 180px 110px; animation: monoSpinRev 19s linear infinite; }
+      @keyframes splitOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes splitOrbitRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes cubeCorePulse { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.18); } }
+      .split-ring-a { transform-origin: 140px 115px; animation: splitOrbit 24s linear infinite; }
+      .split-ring-b { transform-origin: 140px 115px; animation: splitOrbitRev 19s linear infinite; }
+      .cube-core-pulse { transform-origin: 140px 118px; animation: cubeCorePulse 3.2s ease-in-out infinite; }
       @media (prefers-reduced-motion: reduce) {
-        .mono-orbit-1, .mono-orbit-2 { animation: none !important; }
+        .split-ring-a, .split-ring-b, .cube-core-pulse { animation: none !important; }
       }
 
-      .mono-dot-btn.is-active { color: #f87171; }
-      .mono-dot-btn.is-active .mono-dot-bar {
+      .split-dot-btn.is-active { color: #f87171; }
+      .split-dot-btn.is-active .split-dot-bar {
         width: 24px; background: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
       }
     </style>
 
-    <div class="monolith-stage" id="monolith-stage">
-      <div class="monolith-sticky" id="monolith-sticky">
+    <div class="split-stage" id="split-stage">
+      <div class="split-sticky" id="split-sticky">
         <!-- Section Header -->
         <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 text-center mb-6 md:mb-0">
           <p class="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.32em] text-red-400/90 mb-1.5">CORE SERVICES</p>
@@ -836,140 +782,168 @@
           </h2>
         </div>
 
-        <!-- Horizontal Sliding Monolith Cards -->
-        <div class="monolith-viewport relative z-10" id="monolith-viewport">
-          <div id="monolith-track">
+        <!-- Frameless Editorial Horizontal Track -->
+        <div class="split-viewport relative z-10" id="split-viewport">
+          <div id="split-track">
 
-            <!-- 01: PERFORMANCE MARKETING -->
-            <article class="mono-card group">
-              <span class="mono-watermark" aria-hidden="true">01</span>
-              <div class="mono-plate flex items-center justify-center">
-                <!-- Bespoke 3D Smoked-Glass Rising Chart & Crimson Arrow -->
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_55%_60%,rgba(220,38,38,0.28),transparent_65%)] pointer-events-none"></div>
-                <svg class="relative z-10 w-[86%] h-[86%]" viewBox="0 0 320 190" fill="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="mGlassBar" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="rgba(255,255,255,0.24)" />
-                      <stop offset="45%" stop-color="rgba(180,30,45,0.22)" />
-                      <stop offset="100%" stop-color="rgba(20,8,12,0.55)" />
-                    </linearGradient>
-                    <linearGradient id="mArrowGlow" x1="0" y1="1" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#991b1b" />
-                      <stop offset="55%" stop-color="#ef4444" />
-                      <stop offset="100%" stop-color="#ff9ca6" />
-                    </linearGradient>
-                    <filter id="mRedGlow" x="-30%" y="-30%" width="160%" height="160%">
-                      <feGaussianBlur stdDeviation="5" result="blur" />
-                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                    </filter>
-                  </defs>
-                  <!-- Subtle baseline floor reflection -->
-                  <line x1="28" y1="164" x2="292" y2="164" stroke="rgba(239,68,68,0.28)" stroke-width="1" />
-                  <!-- Sculpted Smoked-Glass Bars -->
-                  <rect x="44"  y="130" width="28" height="34" rx="5" fill="url(#mGlassBar)" stroke="rgba(255,255,255,0.18)" />
-                  <rect x="86"  y="112" width="28" height="52" rx="5" fill="url(#mGlassBar)" stroke="rgba(255,255,255,0.2)" />
-                  <rect x="128" y="96"  width="28" height="68" rx="5" fill="url(#mGlassBar)" stroke="rgba(255,255,255,0.22)" />
-                  <rect x="170" y="76"  width="28" height="88" rx="5" fill="url(#mGlassBar)" stroke="rgba(248,113,113,0.34)" />
-                  <rect x="212" y="54"  width="28" height="110" rx="5" fill="url(#mGlassBar)" stroke="rgba(248,113,113,0.5)" />
-                  <rect x="254" y="34"  width="28" height="130" rx="5" fill="rgba(220,38,38,0.28)" stroke="#ff6b78" stroke-width="1.2" />
-                  <!-- Glowing Crimson Rising Curve + Arrowhead -->
-                  <path d="M52 124 C105 112, 165 86, 250 32" stroke="url(#mArrowGlow)" stroke-width="4" stroke-linecap="round" filter="url(#mRedGlow)" />
-                  <polygon points="262,22 238,24 252,44" fill="#ff9ca6" filter="url(#mRedGlow)" />
-                </svg>
+            <!-- 01: PERFORMANCE MARKETING (Sculpted 3D Glass Bars + Rising Light-Beam Arrow) -->
+            <article class="split-item group">
+              <div class="split-stage-visual">
+                <div class="split-halo-glow"></div>
+                <div class="split-float relative w-72 sm:w-80 h-48 sm:h-52 flex items-center justify-center">
+                  <!-- Soft Dark Glass Pedestal Plate -->
+                  <div class="absolute bottom-3 w-[88%] h-32 rounded-2xl bg-gradient-to-br from-[#1f1d26]/90 via-[#0a0a0f]/95 to-[#1c090e]/90 border border-white/15 shadow-[0_32px_65px_rgba(0,0,0,0.95),0_0_32px_rgba(220,38,38,0.22)]" style="transform: perspective(900px) rotateX(26deg) rotateY(-12deg) rotateZ(-2deg);">
+                    <span class="block absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-red-400/70 to-transparent pointer-events-none"></span>
+                  </div>
+                  <!-- Sculpted 3D Smoked-Glass Bars + Glowing Rising Beam -->
+                  <svg class="relative z-10 w-[86%] h-[86%] -translate-y-2 drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)]" viewBox="0 0 300 175" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="spBarFront" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
+                        <stop offset="42%" stop-color="rgba(180,32,48,0.24)" />
+                        <stop offset="100%" stop-color="rgba(16,8,12,0.82)" />
+                      </linearGradient>
+                      <linearGradient id="spBarHot" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ff6b78" />
+                        <stop offset="55%" stop-color="rgba(220,38,38,0.55)" />
+                        <stop offset="100%" stop-color="rgba(60,8,14,0.85)" />
+                      </linearGradient>
+                      <linearGradient id="spBeam" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#991b1b" />
+                        <stop offset="55%" stop-color="#ef4444" />
+                        <stop offset="100%" stop-color="#ffb8bf" />
+                      </linearGradient>
+                      <filter id="spBeamGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="4.5" result="b" />
+                        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                      </filter>
+                    </defs>
+                    <!-- 3D Glass Bars with subtle top caps -->
+                    <rect x="34"  y="118" width="26" height="38" rx="4" fill="url(#spBarFront)" stroke="rgba(255,255,255,0.18)" />
+                    <rect x="74"  y="98"  width="26" height="58" rx="4" fill="url(#spBarFront)" stroke="rgba(255,255,255,0.2)" />
+                    <rect x="114" y="84"  width="26" height="72" rx="4" fill="url(#spBarFront)" stroke="rgba(255,255,255,0.22)" />
+                    <rect x="154" y="66"  width="26" height="90" rx="4" fill="url(#spBarFront)" stroke="rgba(248,113,113,0.34)" />
+                    <rect x="194" y="46"  width="26" height="110" rx="4" fill="url(#spBarFront)" stroke="rgba(248,113,113,0.48)" />
+                    <rect x="234" y="28"  width="26" height="128" rx="4" fill="url(#spBarHot)" stroke="#ff8a95" stroke-width="1.2" />
+                    <!-- Glowing Rising Light-Beam Arrow -->
+                    <path d="M28 122 C92 108, 152 80, 240 24" stroke="url(#spBeam)" stroke-width="3.6" stroke-linecap="round" filter="url(#spBeamGlow)" />
+                    <polygon points="256,14 230,17 244,36" fill="#ffc2c8" filter="url(#spBeamGlow)" />
+                    <circle cx="127" cy="86" r="3" fill="#ffffff" />
+                    <circle cx="207" cy="46" r="3" fill="#ffccd2" />
+                  </svg>
+                </div>
               </div>
-              <div class="relative z-10 space-y-2.5 flex-1 flex flex-col items-center justify-between w-full">
-                <div class="space-y-1.5">
-                  <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">Performance Marketing</h3>
-                  <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-xs mx-auto">Meta, Google &amp; YouTube ads engineered to lower CAC and scale predictable revenue.</p>
-                </div>
-                <div class="pt-3">
-                  <a href="services.html#service-05" class="mono-cta"><span class="material-symbols-outlined text-[15px] text-red-400">north_east</span><span>Explore Service</span></a>
-                </div>
+              <div class="space-y-2">
+                <span class="text-[11px] font-mono font-bold text-red-400 block">01</span>
+                <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">Performance Marketing</h3>
+                <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-sm">Meta, Google &amp; YouTube ads engineered to lower CAC and scale predictable revenue.</p>
+                <div class="pt-1.5"><a href="services.html#service-05" class="split-pill"><span>Explore Service</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></div>
               </div>
             </article>
 
-            <!-- 02: PERSONAL BRANDING -->
-            <article class="mono-card group">
-              <span class="mono-watermark" aria-hidden="true">02</span>
-              <div class="mono-plate">
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=85" alt="Personal Branding" style="object-position: 50% 12%; filter: contrast(1.08) saturate(0.72) brightness(0.92);" loading="lazy" decoding="async">
-                <!-- Dramatic Crimson Rim-Light Studio Grading -->
-                <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_30%,rgba(220,38,38,0.28),transparent_68%)] pointer-events-none"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-transparent to-[#060609]/25 pointer-events-none"></div>
+            <!-- 02: PERSONAL BRANDING (True 3D Slanted Orbiting Crimson Ring Around Portrait) -->
+            <article class="split-item group">
+              <div class="split-stage-visual">
+                <div class="split-halo-glow"></div>
+                <div class="split-float relative w-64 sm:w-72 h-52 sm:h-56 flex items-center justify-center">
+                  <!-- BACK ARC (passes cleanly BEHIND the portrait!) -->
+                  <svg class="absolute inset-0 w-full h-full z-0 pointer-events-none" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+                    <g transform="rotate(-14 140 118)">
+                      <path d="M 28 118 A 112 36 0 0 1 252 118" stroke="rgba(239,68,68,0.48)" stroke-width="2" stroke-linecap="round" />
+                      <path d="M 42 118 A 98 30 0 0 1 238 118" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="4 5" />
+                    </g>
+                  </svg>
+
+                  <!-- Founder Circular Portrait (Middle Layer) -->
+                  <div class="relative z-[5] w-44 h-44 sm:w-48 sm:h-48 rounded-full overflow-hidden border border-white/20 shadow-[0_26px_60px_rgba(0,0,0,0.92),inset_0_0_24px_rgba(0,0,0,0.35)]">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85" alt="Personal Branding" class="w-full h-full object-cover" style="object-position: 50% 12%; filter: contrast(1.08) saturate(0.75);" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_65%_at_80%_25%,rgba(220,38,38,0.22),transparent_68%)] pointer-events-none"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#060609]/65 via-transparent to-transparent pointer-events-none"></div>
+                  </div>
+
+                  <!-- FRONT ARC (wraps cleanly IN FRONT of the portrait!) -->
+                  <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+                    <defs>
+                      <filter id="ringFrontGlow" x="-20%" y="-40%" width="140%" height="180%">
+                        <feGaussianBlur stdDeviation="3.5" result="b" />
+                        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                      </filter>
+                    </defs>
+                    <g transform="rotate(-14 140 118)">
+                      <path d="M 28 118 A 112 36 0 0 0 252 118" stroke="#ff5c6c" stroke-width="2.4" stroke-linecap="round" filter="url(#ringFrontGlow)" />
+                      <circle cx="222" cy="144" r="3.5" fill="#ffffff" filter="url(#ringFrontGlow)" />
+                    </g>
+                  </svg>
+                </div>
               </div>
-              <div class="relative z-10 space-y-2.5 flex-1 flex flex-col items-center justify-between w-full">
-                <div class="space-y-1.5">
-                  <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">Personal Branding</h3>
-                  <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-xs mx-auto">Turn founders into the trusted voice their industry remembers and buys from.</p>
-                </div>
-                <div class="pt-3">
-                  <a href="services.html#service-04" class="mono-cta"><span class="material-symbols-outlined text-[15px] text-red-400">north_east</span><span>Explore Service</span></a>
-                </div>
+              <div class="space-y-2">
+                <span class="text-[11px] font-mono font-bold text-red-400 block">02</span>
+                <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">Personal Branding</h3>
+                <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-sm">Turn founders into the trusted voice their industry remembers and buys from.</p>
+                <div class="pt-1.5"><a href="services.html#service-04" class="split-pill"><span>Explore Service</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></div>
               </div>
             </article>
 
-            <!-- 03: CHATGPT RANKING (GEO) -->
-            <article class="mono-card group">
-              <span class="mono-watermark" aria-hidden="true">03</span>
-              <div class="mono-plate flex items-center justify-center">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(220,38,38,0.32),transparent_62%)] pointer-events-none"></div>
-                <span class="absolute top-3 right-3 z-20 text-[9px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-red-950/85 border border-red-500/50 text-red-300">GEO</span>
-                <!-- Bespoke 3D Glass Neural Sphere -->
-                <svg class="relative z-10 w-[90%] h-[90%]" viewBox="0 0 360 220" fill="none" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="mSphereCore" cx="42%" cy="38%" r="55%">
-                      <stop offset="0%" stop-color="rgba(255,140,150,0.4)" />
-                      <stop offset="45%" stop-color="rgba(160,20,35,0.28)" />
-                      <stop offset="100%" stop-color="rgba(6,6,9,0.9)" />
-                    </radialGradient>
-                  </defs>
-                  <!-- Outer Orbiting Rings -->
-                  <g class="mono-orbit-1">
-                    <ellipse cx="180" cy="110" rx="108" ry="38" stroke="rgba(239,68,68,0.48)" stroke-width="1.2" stroke-dasharray="6 5" transform="rotate(-18 180 110)" />
-                    <circle cx="282" cy="88" r="3.5" fill="#ff9ca6" />
-                  </g>
-                  <g class="mono-orbit-2">
-                    <ellipse cx="180" cy="110" rx="92" ry="32" stroke="rgba(255,255,255,0.28)" stroke-width="1" transform="rotate(28 180 110)" />
-                    <circle cx="96" cy="136" r="3" fill="#ffffff" />
-                  </g>
-                  <!-- Central Smoked-Glass AI Sphere -->
-                  <circle cx="180" cy="110" r="56" fill="url(#mSphereCore)" stroke="rgba(248,113,113,0.55)" stroke-width="1.3" />
-                  <ellipse cx="180" cy="110" rx="56" ry="20" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
-                  <ellipse cx="180" cy="110" rx="22" ry="56" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" />
-                  <circle cx="180" cy="110" r="6" fill="#ffffff" />
-                  <circle cx="180" cy="110" r="14" fill="rgba(239,68,68,0.35)" />
-                </svg>
+            <!-- 03: CHATGPT RANKING (Sculptural Dark Glass Cube + Pulsing Core & Dual Orbit) -->
+            <article class="split-item group">
+              <div class="split-stage-visual">
+                <div class="split-halo-glow"></div>
+                <div class="split-float relative flex items-center justify-center">
+                  <svg class="w-64 h-52 sm:w-72 sm:h-56" viewBox="0 0 280 230" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.24)"/><stop offset="100%" stop-color="rgba(160,24,38,0.22)"/></linearGradient>
+                      <linearGradient id="cubeSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(28,12,18,0.9)"/><stop offset="100%" stop-color="rgba(8,8,12,0.96)"/></linearGradient>
+                      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,140,150,0.85)"/><stop offset="100%" stop-color="rgba(220,38,38,0)"/></radialGradient>
+                    </defs>
+                    <g class="split-ring-a">
+                      <ellipse cx="140" cy="115" rx="108" ry="38" stroke="rgba(239,68,68,0.75)" stroke-width="1.6" transform="rotate(-22 140 115)" />
+                      <circle cx="242" cy="96" r="3.5" fill="#ff9ca6" />
+                    </g>
+                    <g class="split-ring-b">
+                      <ellipse cx="140" cy="115" rx="94" ry="34" stroke="rgba(255,255,255,0.3)" stroke-width="1.1" stroke-dasharray="5 5" transform="rotate(24 140 115)" />
+                      <circle cx="52" cy="134" r="2.8" fill="#ffffff" />
+                    </g>
+                    <polygon points="140,62 190,90 140,118 90,90" fill="url(#cubeTop)" stroke="rgba(255,150,160,0.6)" stroke-width="1.2" />
+                    <polygon points="90,90 140,118 140,172 90,144" fill="url(#cubeSide)" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                    <polygon points="190,90 140,118 140,172 190,144" fill="rgba(45,10,16,0.88)" stroke="rgba(248,113,113,0.48)" stroke-width="1" />
+                    <circle cx="140" cy="118" r="22" fill="url(#coreGlow)" class="cube-core-pulse" />
+                    <circle cx="140" cy="118" r="5" fill="#ffffff" />
+                  </svg>
+                </div>
               </div>
-              <div class="relative z-10 space-y-2.5 flex-1 flex flex-col items-center justify-between w-full">
-                <div class="space-y-1.5">
-                  <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">ChatGPT Ranking (GEO)</h3>
-                  <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-xs mx-auto">Get your brand recommended first inside ChatGPT, Gemini &amp; Perplexity.</p>
-                </div>
-                <div class="pt-3">
-                  <a href="services.html#service-06" class="mono-cta"><span class="material-symbols-outlined text-[15px] text-red-400">north_east</span><span>Explore Service</span></a>
-                </div>
+              <div class="space-y-2">
+                <span class="text-[11px] font-mono font-bold text-red-400 block">03 &bull; GEO</span>
+                <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">ChatGPT Ranking (GEO)</h3>
+                <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-sm">Get your brand recommended first inside ChatGPT, Gemini &amp; Perplexity.</p>
+                <div class="pt-1.5"><a href="services.html#service-06" class="split-pill"><span>Explore Service</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></div>
               </div>
             </article>
 
-            <!-- 04: PRODUCT PHOTOSHOOT -->
-            <article class="mono-card group">
-              <span class="mono-watermark" aria-hidden="true">04</span>
-              <div class="mono-plate">
-                <img src="assets/creative-campaign-preview.jpg" alt="Product Photoshoot" style="object-position: center; filter: contrast(1.06) brightness(0.92);" loading="lazy" decoding="async">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#060609]/80 via-transparent to-red-950/20 pointer-events-none"></div>
-                <span class="absolute top-3 left-3 w-3.5 h-3.5 border-t border-l border-red-400/80 pointer-events-none"></span>
-                <span class="absolute top-3 right-3 w-3.5 h-3.5 border-t border-r border-red-400/80 pointer-events-none"></span>
-                <span class="absolute bottom-3 left-3 w-3.5 h-3.5 border-b border-l border-red-400/80 pointer-events-none"></span>
-                <span class="absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r border-red-400/80 pointer-events-none"></span>
+            <!-- 04: PRODUCT PHOTOSHOOT (Stacked Depth Photo Planes + Crimson Viewfinder Corners) -->
+            <article class="split-item group">
+              <div class="split-stage-visual">
+                <div class="split-halo-glow"></div>
+                <div class="split-float relative w-72 sm:w-80 h-48 sm:h-52 flex items-center justify-center">
+                  <!-- Darker Offset Smoked-Glass Backing Frame -->
+                  <div class="absolute w-64 sm:w-72 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d14] opacity-65 transition-transform duration-500 group-hover:-translate-x-3 group-hover:-translate-y-2" style="transform: translate(-14px, -10px) perspective(900px) rotateY(12deg) rotateZ(-4deg);">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=70" alt="" class="w-full h-full object-cover opacity-55" style="filter: grayscale(0.6) brightness(0.7);" loading="lazy" decoding="async">
+                  </div>
+                  <!-- Main Crisp Studio Photo Plane + Viewfinder Corners -->
+                  <div class="relative z-10 w-64 sm:w-72 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/25 shadow-[0_32px_65px_rgba(0,0,0,0.95),0_0_32px_rgba(220,38,38,0.24)] transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-1" style="transform: translate(10px, 8px) perspective(900px) rotateY(8deg) rotateX(3deg) rotateZ(2deg);">
+                    <img src="assets/creative-campaign-preview.jpg" alt="Product Photoshoot" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#060609]/55 via-transparent to-transparent pointer-events-none"></div>
+                    <span class="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-red-400/95 pointer-events-none"></span>
+                    <span class="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-red-400/95 pointer-events-none"></span>
+                    <span class="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-red-400/95 pointer-events-none"></span>
+                    <span class="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-red-400/95 pointer-events-none"></span>
+                  </div>
+                </div>
               </div>
-              <div class="relative z-10 space-y-2.5 flex-1 flex flex-col items-center justify-between w-full">
-                <div class="space-y-1.5">
-                  <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">Product Photoshoot</h3>
-                  <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-xs mx-auto">Studio &amp; lifestyle photography built for e-commerce catalogs and paid ads.</p>
-                </div>
-                <div class="pt-3">
-                  <a href="services.html#service-03" class="mono-cta"><span class="material-symbols-outlined text-[15px] text-red-400">north_east</span><span>Explore Service</span></a>
-                </div>
+              <div class="space-y-2">
+                <span class="text-[11px] font-mono font-bold text-red-400 block">04</span>
+                <h3 class="text-lg sm:text-xl font-black uppercase tracking-[0.04em] text-white leading-tight">Product Photoshoot</h3>
+                <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-sm">Studio &amp; lifestyle photography built for e-commerce catalogs and paid ads.</p>
+                <div class="pt-1.5"><a href="services.html#service-03" class="split-pill"><span>Explore Service</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></div>
               </div>
             </article>
 
@@ -979,10 +953,10 @@
         <!-- Minimal Bottom Bar -->
         <div class="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 mt-5 md:mt-0 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-3.5">
           <div class="flex items-center gap-3">
-            <button type="button" data-svc-jump="0" class="mono-dot-btn is-active inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>01</span><span class="mono-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
-            <button type="button" data-svc-jump="1" class="mono-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>02</span><span class="mono-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
-            <button type="button" data-svc-jump="2" class="mono-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>03</span><span class="mono-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
-            <button type="button" data-svc-jump="3" class="mono-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>04</span><span class="mono-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="0" class="split-dot-btn is-active inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>01</span><span class="split-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="1" class="split-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>02</span><span class="split-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="2" class="split-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>03</span><span class="split-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
+            <button type="button" data-svc-jump="3" class="split-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>04</span><span class="split-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] rounded-full bg-white/[0.025] border border-white/10 px-3 py-1">
             <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-slate-500 mr-1">Also Available</span>
@@ -997,12 +971,12 @@
 
     <script>
       (function () {
-        const stage = document.getElementById('monolith-stage');
-        const sticky = document.getElementById('monolith-sticky');
-        const viewport = document.getElementById('monolith-viewport');
-        const track = document.getElementById('monolith-track');
+        const stage = document.getElementById('split-stage');
+        const sticky = document.getElementById('split-sticky');
+        const viewport = document.getElementById('split-viewport');
+        const track = document.getElementById('split-track');
         if (!stage || !sticky || !viewport || !track) return;
-        const items = Array.from(track.querySelectorAll('.mono-card'));
+        const items = Array.from(track.querySelectorAll('.split-item'));
         const dots = Array.from(document.querySelectorAll('#services [data-svc-jump]'));
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let pinned = false, maxShift = 0, currentX = 0, targetX = 0, rafId = null;
@@ -1034,7 +1008,7 @@
         function layout() {
           if (window.innerWidth >= 768) {
             pinned = true; sticky.classList.add('is-pinned'); viewport.scrollLeft = 0;
-            const gapPx = parseFloat(getComputedStyle(track).gap) || 32;
+            const gapPx = parseFloat(getComputedStyle(track).gap) || 48;
             const itemW = items[0] ? items[0].getBoundingClientRect().width : 460;
             const pairW = itemW * 2 + gapPx;
             const sidePad = Math.max(36, Math.min(240, (window.innerWidth - pairW) * 0.5));
@@ -2333,7 +2307,6 @@
                 <span id="mobile-sector-icon" class="material-symbols-outlined text-[18px]">person_celebrate</span>
               </div>
               <div class="min-w-0">
-                <span id="mobile-sector-vector" class="text-[10px] font-mono font-bold text-red-400 uppercase tracking-widest block">01 // VECTOR SECTOR</span>
                 <div id="mobile-sector-subtitle" class="text-xs font-medium text-slate-300 truncate">Category Sovereign</div>
               </div>
             </div>
@@ -2389,7 +2362,6 @@
                   <span class="material-symbols-outlined text-[22px]">person_celebrate</span>
                 </div>
                 <div>
-                  <span class="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest">01 // VECTOR SECTOR</span>
                   <div class="text-[11px] font-mono text-white/60 uppercase">Category Sovereign</div>
                 </div>
               </div>
@@ -2445,7 +2417,6 @@
                   <span class="material-symbols-outlined text-[22px]">apartment</span>
                 </div>
                 <div>
-                  <span class="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest">02 // VECTOR SECTOR</span>
                   <div class="text-[11px] font-mono text-white/60 uppercase">Investor Ready</div>
                 </div>
               </div>
@@ -2501,7 +2472,6 @@
                   <span class="material-symbols-outlined text-[22px]">school</span>
                 </div>
                 <div>
-                  <span class="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest">03 // VECTOR SECTOR</span>
                   <div class="text-[11px] font-mono text-white/60 uppercase">Prestige Funnels</div>
                 </div>
               </div>
@@ -2557,7 +2527,6 @@
                   <span class="material-symbols-outlined text-[22px]">medical_services</span>
                 </div>
                 <div>
-                  <span class="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest">04 // VECTOR SECTOR</span>
                   <div class="text-[11px] font-mono text-white/60 uppercase">Trust Engineered</div>
                 </div>
               </div>
@@ -2613,7 +2582,6 @@
                   <span class="material-symbols-outlined text-[22px]">speed</span>
                 </div>
                 <div>
-                  <span class="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest">05 // VECTOR SECTOR</span>
                   <div class="text-[11px] font-mono text-white/60 uppercase">Hypergrowth Velocity</div>
                 </div>
               </div>
@@ -2669,7 +2637,6 @@
                   <span class="material-symbols-outlined text-[22px]">hotel</span>
                 </div>
                 <div>
-                  <span class="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest">06 // VECTOR SECTOR</span>
                   <div class="text-[11px] font-mono text-white/60 uppercase">Prestige Retention</div>
                 </div>
               </div>
