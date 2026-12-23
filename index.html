@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
-  <title>Admantra Media | Digital Growth, Performance &amp; Creative Agency</title>
+  <title>Admantra Media | Performance Marketing, Personal Branding, GEO &amp; Product Shoots</title>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link rel="preconnect" href="https://lh3.googleusercontent.com">
@@ -377,7 +377,7 @@
     }
 
     /* Performance: defer offscreen below-the-fold rendering */
-    #services, #portfolio, #contact, footer {
+    #portfolio, #contact, footer {
       content-visibility: auto;
       contain-intrinsic-size: auto 700px;
     }
@@ -510,7 +510,7 @@
     <div class="absolute inset-0 z-0 bg-[#050508]">
       <!-- Deep Luxury Obsidian & Volumetric Crimson Atmosphere -->
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(220,38,38,0.18)_0%,rgba(5,5,8,0.92)_65%,#050508_100%)] pointer-events-none"></div>
-      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-red-600/12 rounded-full blur-[160px] pointer-events-none"></div>
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-red-600/15 rounded-full blur-[160px] pointer-events-none"></div>
     </div>
 
     <!-- FULL-SCREEN LUXURY VOLUMETRIC FLUID SILK & OPTICAL CORE CANVAS -->
@@ -540,158 +540,129 @@
       </div>
     </div>
 
-    <!-- REFINED EDITORIAL SERVICES BAR (MOBILE TOUCH-STRIP / DESKTOP 6-COL GRID) -->
-    <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pointer-events-auto pb-4">
+    <!-- REFINED EDITORIAL SERVICES BAR (4 FLAGSHIP SERVICES) -->
+    <div class="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 pointer-events-auto pb-4">
       
-      <!-- MOBILE VIEW (<640px): 2x3 Compact Glassmorphic Service Mini-Cards -->
+      <!-- MOBILE VIEW (<640px): 2x2 Compact Glassmorphic Flagship Mini-Cards -->
       <div class="sm:hidden w-full">
-        <div class="grid grid-cols-2 gap-2 pt-2 pb-2">
+        <div class="grid grid-cols-2 gap-2 pt-2 pb-1">
           
           <!-- Item 01 -->
-          <button type="button" onclick="selectMobileService(0)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="0">
+          <button type="button" onclick="selectMobileService(0); jumpToFlagshipService(0);" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-red-950/40 border border-red-500/50 active:scale-95 transition-all text-left" data-index="0">
             <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-              <span class="material-symbols-outlined text-[15px]">language</span>
+              <span class="material-symbols-outlined text-[15px]">rocket_launch</span>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-red-500 indicator-dot shrink-0"></span>
-                <span class="text-[11px] font-bold text-white truncate">Website Dev</span>
+                <span class="text-[11px] font-bold text-white truncate">Performance</span>
               </div>
-              <span class="block text-[9px] text-slate-400 truncate">High-Converting Web</span>
+              <span class="block text-[9px] text-slate-400 truncate">ROI-Driven Ads</span>
             </div>
           </button>
 
           <!-- Item 02 -->
-          <button type="button" onclick="selectMobileService(1)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="1">
+          <button type="button" onclick="selectMobileService(1); jumpToFlagshipService(1);" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="1">
             <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-              <span class="material-symbols-outlined text-[15px]">videocam</span>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
-                <span class="text-[11px] font-bold text-slate-200 truncate">Ad Commercials</span>
-              </div>
-              <span class="block text-[9px] text-slate-400 truncate">Studio Video Ads</span>
-            </div>
-          </button>
-
-          <!-- Item 03 -->
-          <button type="button" onclick="selectMobileService(2)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="2">
-            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-              <span class="material-symbols-outlined text-[15px]">photo_camera</span>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
-                <span class="text-[11px] font-bold text-slate-200 truncate">Photoshoot</span>
-              </div>
-              <span class="block text-[9px] text-slate-400 truncate">Editorial Shoots</span>
-            </div>
-          </button>
-
-          <!-- Item 04 -->
-          <button type="button" onclick="selectMobileService(3)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="3">
-            <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-              <span class="material-symbols-outlined text-[15px]">person_celebrate</span>
+              <span class="material-symbols-outlined text-[15px]">stars</span>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
                 <span class="text-[11px] font-bold text-slate-200 truncate">Personal Brand</span>
               </div>
-              <span class="block text-[9px] text-slate-400 truncate">Executive Authority</span>
+              <span class="block text-[9px] text-slate-400 truncate">Founder Authority</span>
             </div>
           </button>
 
-          <!-- Item 05 -->
-          <button type="button" onclick="selectMobileService(4)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="4">
+          <!-- Item 03 -->
+          <button type="button" onclick="selectMobileService(2); jumpToFlagshipService(2);" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="2">
             <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-              <span class="material-symbols-outlined text-[15px]">trending_up</span>
+              <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
-                <span class="text-[11px] font-bold text-slate-200 truncate">Performance Ads</span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">ChatGPT (GEO)</span>
               </div>
-              <span class="block text-[9px] text-slate-400 truncate">ROI-Driven Scale</span>
+              <span class="block text-[9px] text-slate-400 truncate">AI Search Ranking</span>
             </div>
           </button>
 
-          <!-- Item 06 -->
-          <button type="button" onclick="selectMobileService(5)" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="5">
+          <!-- Item 04 -->
+          <button type="button" onclick="selectMobileService(3); jumpToFlagshipService(3);" class="mobile-svc-btn group flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-red-500/50 active:scale-95 transition-all text-left" data-index="3">
             <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-              <span class="material-symbols-outlined text-[15px]">smart_toy</span>
+              <span class="material-symbols-outlined text-[15px]">photo_camera</span>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-white/20 indicator-dot shrink-0"></span>
-                <span class="text-[11px] font-bold text-slate-200 truncate">AI Automation</span>
+                <span class="text-[11px] font-bold text-slate-200 truncate">Product Shoot</span>
               </div>
-              <span class="block text-[9px] text-slate-400 truncate">Smart Systems</span>
+              <span class="block text-[9px] text-slate-400 truncate">Studio Visuals</span>
             </div>
           </button>
 
         </div>
       </div>
 
-      <!-- DESKTOP VIEW (â‰¥640px): 6-Column Compact Glassmorphic Mini-Cards -->
-      <div class="hidden sm:grid grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
+      <!-- DESKTOP VIEW (&ge;640px): 4-Column Flagship Mini-Cards -->
+      <div class="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
         
         <!-- Service 01 -->
-        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-[15px]">language</span>
+        <button type="button" onclick="jumpToFlagshipService(0)" class="group text-left rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-red-500/55 p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:bg-red-600 group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-red-400/80">01</span>
           </div>
-          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Website Development</h4>
-          <p class="text-[10px] text-slate-400 mt-0.5">High-Converting Web</p>
-        </a>
+          <h4 class="text-xs sm:text-sm font-bold text-white tracking-tight leading-snug">Performance Marketing</h4>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">ROI-Driven Paid Ads</p>
+        </button>
 
         <!-- Service 02 -->
-        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-[15px]">videocam</span>
+        <button type="button" onclick="jumpToFlagshipService(1)" class="group text-left rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-red-500/55 p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:bg-red-600 group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[16px]">stars</span>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-red-400/80">02</span>
           </div>
-          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Ad Commercials</h4>
-          <p class="text-[10px] text-slate-400 mt-0.5">Studio Video Ads</p>
-        </a>
+          <h4 class="text-xs sm:text-sm font-bold text-white tracking-tight leading-snug">Personal Branding</h4>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Founder Authority</p>
+        </button>
 
         <!-- Service 03 -->
-        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+        <button type="button" onclick="jumpToFlagshipService(2)" class="group text-left rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-red-500/55 p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:bg-red-600 group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-red-400/80">03</span>
           </div>
-          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Product Photoshoot</h4>
-          <p class="text-[10px] text-slate-400 mt-0.5">Editorial Shoots</p>
-        </a>
+          <h4 class="text-xs sm:text-sm font-bold text-white tracking-tight leading-snug">ChatGPT Ranking (GEO)</h4>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">AI Search Visibility</p>
+        </button>
 
         <!-- Service 04 -->
-        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-[15px]">person_celebrate</span>
+        <button type="button" onclick="jumpToFlagshipService(3)" class="group text-left rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-red-500/55 p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:bg-red-600 group-hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-red-400/80">04</span>
           </div>
-          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Personal Branding</h4>
-          <p class="text-[10px] text-slate-400 mt-0.5">Executive Authority</p>
-        </a>
-
-        <!-- Service 05 -->
-        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-[15px]">trending_up</span>
-          </div>
-          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">Performance Ads</h4>
-          <p class="text-[10px] text-slate-400 mt-0.5">ROI-Driven Scale</p>
-        </a>
-
-        <!-- Service 06 -->
-        <a href="#services" class="group block rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-red-500/45 p-3.5 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-7 h-7 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-2 group-hover:bg-red-600 group-hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-[15px]">smart_toy</span>
-          </div>
-          <h4 class="text-xs font-bold text-white tracking-tight leading-snug">AI Automation</h4>
-          <p class="text-[10px] text-slate-400 mt-0.5">Smart Systems</p>
-        </a>
+          <h4 class="text-xs sm:text-sm font-bold text-white tracking-tight leading-snug">Product Photoshoot</h4>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Studio &amp; Ad Visuals</p>
+        </button>
 
       </div>
+
+      <!-- Subtle Supporting Options Note -->
+      <p class="text-center text-[10px] sm:text-[11px] text-slate-400/80 mt-2.5 sm:mt-3">
+        Also offering <a href="services.html#service-01" class="text-slate-300 hover:text-red-400 underline underline-offset-2 transition-colors">Website Development</a> &amp; <a href="services.html#service-02" class="text-slate-300 hover:text-red-400 underline underline-offset-2 transition-colors">Ad Video &amp; Commercials</a>
+      </p>
     </div>
 
     <!-- BOTTOM CENTER: LUXURY CTA BUTTON -->
@@ -709,199 +680,502 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. SERVICES SECTION: CLEAN HEADINGS WITH CINEMATIC BACKGROUNDS             -->
+  <!-- 3. SERVICES SECTION: CLEAN SCROLL-DRIVEN HORIZONTAL SHOWCASE               -->
   <!-- ========================================================================= -->
-  <!-- ========================================================================= -->
-  <!-- 3. SERVICES SECTION: CLEAN HEADINGS WITH CINEMATIC BACKGROUNDS             -->
-  <!-- ========================================================================= -->
-  <section class="w-full py-16 sm:py-24 relative overflow-hidden bg-[#0a0a0f] border-y border-white/10 text-white" id="services">
-    <div class="absolute -top-32 left-1/3 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="absolute -bottom-32 right-1/4 w-[500px] h-[500px] bg-rose-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+  <section class="w-full relative bg-[#0a0a0f] border-y border-white/10 text-white" id="services">
+    <style>
+      .services-scroll-stage {
+        position: relative;
+        width: 100%;
+      }
+      .services-sticky-frame {
+        position: relative;
+        width: 100%;
+        padding: 4.5rem 0 3.5rem;
+        overflow: hidden;
+      }
+      @media (min-width: 768px) {
+        .services-sticky-frame.is-pinned {
+          position: sticky;
+          top: 0;
+          height: 100vh;
+          min-height: 640px;
+          max-height: 1040px;
+          padding: 4.75rem 0 2rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 1.5rem;
+        }
+      }
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8 sm:space-y-12">
-      <!-- Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-white/10 pb-5 sm:pb-6">
-        <div class="max-w-2xl space-y-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/30 text-red-400 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider">
-            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-red-500 animate-pulse"></span>
-            <span>Practice Areas // Capabilities</span>
+      /* Track Viewport */
+      .services-track-viewport {
+        position: relative;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .services-track-viewport::-webkit-scrollbar {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        .services-sticky-frame.is-pinned .services-track-viewport {
+          overflow: hidden;
+          scroll-snap-type: none;
+        }
+      }
+
+      /* Moving Track */
+      #services-h-track {
+        display: flex;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 0.75rem 1rem 1rem;
+        width: max-content;
+        will-change: transform;
+      }
+      @media (min-width: 768px) {
+        #services-h-track {
+          gap: 1.75rem;
+          padding: 1rem 3rem;
+        }
+      }
+
+      /* Clean Editorial Cards */
+      .svc-motion-card {
+        position: relative;
+        flex: 0 0 82vw;
+        max-width: 340px;
+        height: 410px;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        scroll-snap-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #09090e;
+        transform-origin: center center;
+        transition: border-color 0.35s ease, box-shadow 0.45s ease;
+        will-change: transform, opacity;
+      }
+      @media (min-width: 640px) {
+        .svc-motion-card {
+          flex: 0 0 420px;
+          max-width: none;
+          height: 440px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .svc-motion-card {
+          flex: 0 0 clamp(440px, 38vw, 540px);
+          height: clamp(410px, 56vh, 510px);
+        }
+      }
+      .svc-motion-card.is-focus,
+      .svc-motion-card:hover {
+        border-color: rgba(239, 68, 68, 0.7);
+        box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.92), 0 0 44px -10px rgba(220, 38, 38, 0.38);
+      }
+      .svc-motion-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 14%;
+        right: 14%;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.85), transparent);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+        z-index: 20;
+      }
+      .svc-motion-card.is-focus::after,
+      .svc-motion-card:hover::after {
+        opacity: 1;
+      }
+
+      .svc-parallax-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: scale(1.14);
+        will-change: transform;
+        transition: opacity 0.45s ease;
+      }
+      .svc-motion-card.is-focus .svc-parallax-img,
+      .svc-motion-card:hover .svc-parallax-img {
+        opacity: 0.78;
+      }
+
+      /* Step Indicator Pills */
+      .svc-step-dot {
+        transition: all 0.3s ease;
+      }
+      .svc-step-dot.is-active {
+        background: rgba(220, 38, 38, 0.25);
+        border-color: rgba(239, 68, 68, 0.8);
+        color: #ffffff;
+        box-shadow: 0 0 18px -4px rgba(239, 68, 68, 0.55);
+      }
+    </style>
+
+    <div class="services-scroll-stage" id="services-scroll-stage">
+      <div class="services-sticky-frame" id="services-sticky-frame">
+        <!-- Ambient Obsidian & Crimson Glow -->
+        <div class="absolute -top-36 left-1/4 w-[500px] h-[500px] bg-red-600/15 rounded-full blur-[150px] pointer-events-none z-0"></div>
+        <div class="absolute -bottom-32 right-1/4 w-[480px] h-[480px] bg-rose-600/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+
+        <!-- Clean Minimal Header + Progress -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12" id="services-header-wrap">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/35 text-red-400 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                <span>Core Services</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]">
+                Four Services. <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Built to Scale.</span>
+              </h2>
+            </div>
+
+            <!-- Live Counter & Clickable Step Numbers -->
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-svc-jump="0" class="svc-step-dot is-active px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">01</button>
+              <button type="button" data-svc-jump="1" class="svc-step-dot px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">02</button>
+              <button type="button" data-svc-jump="2" class="svc-step-dot px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">03</button>
+              <button type="button" data-svc-jump="3" class="svc-step-dot px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.03] text-[11px] font-mono font-bold text-slate-300 cursor-pointer">04</button>
+              <span class="h-4 w-px bg-white/15 mx-1"></span>
+              <span id="svc-live-counter" class="text-xs font-mono font-bold text-slate-400 tracking-wider">
+                <span class="text-red-400">01</span> / 04
+              </span>
+            </div>
           </div>
-          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">Engineered for Compounded Growth</h2>
-          <p class="text-xs sm:text-base text-slate-400">High-leverage drivers built to compound enterprise value.</p>
+
+          <!-- Razor-Thin Scroll Progress Beam -->
+          <div class="mt-4 h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+            <div id="svc-scroll-beam" class="h-full bg-gradient-to-r from-red-600 via-rose-400 to-red-500 rounded-full" style="width: 12%; transform-origin: left center;"></div>
+          </div>
         </div>
-        <a class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-red-400 hover:text-red-300 group transition-colors pt-1" href="contact.html">
-          <span>Schedule capability consultation</span>
-          <span class="material-symbols-outlined text-[16px] sm:text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
-        </a>
-      </div>
 
-      <!-- Clean Cards with Background Images: 2 Columns on Mobile, 3 on Desktop -->
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
-        
-        <!-- 01: Website Development -->
-        <a href="services.html" class="group relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[175px] sm:min-h-[280px] p-3 sm:p-7 flex flex-col justify-between border border-white/10 hover:border-red-500/80 transition-all duration-500 shadow-xl hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(239,68,68,0.3)] block">
-          <!-- Background Image with Cinematic Overlay -->
-          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Website Development" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 opacity-70 group-hover:opacity-90 brightness-110 contrast-105" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/50 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#07070a]/50 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-          
-          <div class="relative z-10 flex items-center justify-between">
-            <span class="text-[10px] sm:text-xs font-mono font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-red-950/80 border border-red-500/50 text-red-300">01</span>
-            <span class="material-symbols-outlined text-white/50 group-hover:text-red-400 transition-colors text-[17px] sm:text-[24px]">code</span>
-          </div>
+        <!-- Horizontal Scroll-Animated Track -->
+        <div class="services-track-viewport relative z-10 mt-6 md:mt-0" id="services-track-viewport">
+          <div id="services-h-track">
 
-          <div class="relative z-10 pt-3 sm:pt-10 space-y-2">
-            <h3 class="text-xs sm:text-2xl lg:text-3xl font-bold sm:font-black text-white group-hover:text-red-400 transition-colors tracking-tight leading-snug drop-shadow-md">
-              Website Development
-            </h3>
-            
-            <!-- Navigation Direction: Click to know more -->
-            <div class="pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-red-400/90 group-hover:text-white transition-colors">
-              <span>Know more</span>
-              <span class="material-symbols-outlined text-[12px] sm:text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <!-- 01: Performance Marketing -->
+            <a href="services.html#service-05" class="svc-motion-card is-focus group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" alt="Performance Marketing" class="svc-parallax-img opacity-55" loading="lazy" decoding="async">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
+              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
+
+              <div class="relative z-20 flex items-center justify-between">
+                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">01</span>
+                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
+                  <span class="material-symbols-outlined text-[21px]">rocket_launch</span>
+                </span>
+              </div>
+
+              <div class="relative z-20 space-y-3">
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
+                  Performance Marketing
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
+                  Turn ad spend into predictable revenue across Meta, Google &amp; YouTube.
+                </p>
+                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
+                  <span>Explore Service</span>
+                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 02: Personal Branding -->
+            <a href="services.html#service-04" class="svc-motion-card group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1400&q=80" alt="Personal Branding" class="svc-parallax-img opacity-55 object-top" loading="lazy" decoding="async">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
+              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
+
+              <div class="relative z-20 flex items-center justify-between">
+                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">02</span>
+                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
+                  <span class="material-symbols-outlined text-[21px]">stars</span>
+                </span>
+              </div>
+
+              <div class="relative z-20 space-y-3">
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
+                  Personal Branding
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
+                  Position founders as the trusted voice their industry buys from.
+                </p>
+                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
+                  <span>Explore Service</span>
+                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 03: ChatGPT Ranking (GEO) -->
+            <a href="services.html#service-06" class="svc-motion-card group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
+              <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1400&q=80" alt="ChatGPT Ranking GEO" class="svc-parallax-img opacity-55" loading="lazy" decoding="async">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
+              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
+
+              <div class="relative z-20 flex items-center justify-between">
+                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">03</span>
+                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
+                  <span class="material-symbols-outlined text-[21px]">auto_awesome</span>
+                </span>
+              </div>
+
+              <div class="relative z-20 space-y-3">
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
+                  ChatGPT Ranking (GEO)
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
+                  Get your brand recommended first inside ChatGPT, Gemini &amp; Perplexity.
+                </p>
+                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
+                  <span>Explore Service</span>
+                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 04: Product Photoshoot -->
+            <a href="services.html#service-03" class="svc-motion-card group flex flex-col justify-between p-6 sm:p-8 lg:p-9">
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=80" alt="Product Photoshoot" class="svc-parallax-img opacity-55" loading="lazy" decoding="async">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-[#060609]/60 to-[#060609]/25 pointer-events-none z-10"></div>
+              <div class="absolute inset-0 bg-gradient-to-br from-red-950/35 via-transparent to-transparent pointer-events-none z-10"></div>
+
+              <div class="relative z-20 flex items-center justify-between">
+                <span class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-500/55 text-red-300">04</span>
+                <span class="w-10 h-10 rounded-xl bg-black/50 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-red-400 group-hover:border-red-500/50 transition-colors">
+                  <span class="material-symbols-outlined text-[21px]">photo_camera</span>
+                </span>
+              </div>
+
+              <div class="relative z-20 space-y-3">
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight group-hover:text-red-300 transition-colors">
+                  Product Photoshoot
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-sm">
+                  Studio and lifestyle visuals crafted to stop the scroll and sell.
+                </p>
+                <div class="pt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-400 group-hover:text-white transition-colors">
+                  <span>Explore Service</span>
+                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Compact Supporting Options (Remaining 2 Services) -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mt-5 md:mt-0">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 pt-4 border-t border-white/10">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-400 shrink-0">Also Available</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="services.html#service-01" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-red-500/50 text-xs font-semibold text-slate-200 hover:text-white transition-all">
+                <span class="material-symbols-outlined text-[15px] text-red-400">code</span>
+                <span>Website Development</span>
+                <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+              </a>
+              <a href="services.html#service-02" class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-red-500/50 text-xs font-semibold text-slate-200 hover:text-white transition-all">
+                <span class="material-symbols-outlined text-[15px] text-red-400">videocam</span>
+                <span>Ad Video &amp; Commercials</span>
+                <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+              </a>
             </div>
           </div>
-        </a>
-
-        <!-- 02: Ad Video Shoot & Commercials -->
-        <a href="services.html" class="group relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[175px] sm:min-h-[280px] p-3 sm:p-7 flex flex-col justify-between border border-white/10 hover:border-red-500/80 transition-all duration-500 shadow-xl hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(239,68,68,0.3)] block">
-          <!-- Background Image with Cinematic Overlay -->
-          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1579632652768-6cb9dcf85912?auto=format&fit=crop&w=1200&q=80" alt="Ad Video Shoot & Commercials" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 opacity-70 group-hover:opacity-90 brightness-110 contrast-105" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/50 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#07070a]/50 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-          
-          <div class="relative z-10 flex items-center justify-between">
-            <span class="text-[10px] sm:text-xs font-mono font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-red-950/80 border border-red-500/50 text-red-300">02</span>
-            <span class="material-symbols-outlined text-white/50 group-hover:text-red-400 transition-colors text-[17px] sm:text-[24px]">videocam</span>
-          </div>
-
-          <div class="relative z-10 pt-3 sm:pt-10 space-y-2">
-            <h3 class="text-xs sm:text-2xl lg:text-3xl font-bold sm:font-black text-white group-hover:text-red-400 transition-colors tracking-tight leading-snug drop-shadow-md">
-              Ad Video &amp; Commercials
-            </h3>
-
-            <!-- Navigation Direction: Click to know more -->
-            <div class="pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-red-400/90 group-hover:text-white transition-colors">
-              <span>Know more</span>
-              <span class="material-symbols-outlined text-[12px] sm:text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 03: Product & Editorial Photoshoot -->
-        <a href="services.html" class="group relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[175px] sm:min-h-[280px] p-3 sm:p-7 flex flex-col justify-between border border-white/10 hover:border-red-500/80 transition-all duration-500 shadow-xl hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(239,68,68,0.3)] block">
-          <!-- Background Image with Cinematic Overlay -->
-          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80" alt="Product & Editorial Photoshoot" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 opacity-70 group-hover:opacity-90 brightness-110 contrast-105" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/50 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#07070a]/50 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-          
-          <div class="relative z-10 flex items-center justify-between">
-            <span class="text-[10px] sm:text-xs font-mono font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-red-950/80 border border-red-500/50 text-red-300">03</span>
-            <span class="material-symbols-outlined text-white/50 group-hover:text-red-400 transition-colors text-[17px] sm:text-[24px]">photo_camera</span>
-          </div>
-
-          <div class="relative z-10 pt-3 sm:pt-10 space-y-2">
-            <h3 class="text-xs sm:text-2xl lg:text-3xl font-bold sm:font-black text-white group-hover:text-red-400 transition-colors tracking-tight leading-snug drop-shadow-md">
-              Editorial Photoshoot
-            </h3>
-
-            <!-- Navigation Direction: Click to know more -->
-            <div class="pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-red-400/90 group-hover:text-white transition-colors">
-              <span>Know more</span>
-              <span class="material-symbols-outlined text-[12px] sm:text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 04: Personal Branding & Authority -->
-        <a href="services.html" class="group relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[175px] sm:min-h-[280px] p-3 sm:p-7 flex flex-col justify-between border border-white/10 hover:border-red-500/80 transition-all duration-500 shadow-xl hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(239,68,68,0.3)] block">
-          <!-- Background Image with Cinematic Overlay -->
-          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=80" alt="Personal Branding & Authority" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 opacity-70 group-hover:opacity-90 brightness-110 contrast-105" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/50 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#07070a]/50 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-          
-          <div class="relative z-10 flex items-center justify-between">
-            <span class="text-[10px] sm:text-xs font-mono font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-red-950/80 border border-red-500/50 text-red-300">04</span>
-            <span class="material-symbols-outlined text-white/50 group-hover:text-red-400 transition-colors text-[17px] sm:text-[24px]">stars</span>
-          </div>
-
-          <div class="relative z-10 pt-3 sm:pt-10 space-y-2">
-            <h3 class="text-xs sm:text-2xl lg:text-3xl font-bold sm:font-black text-white group-hover:text-red-400 transition-colors tracking-tight leading-snug drop-shadow-md">
-              Personal Branding
-            </h3>
-
-            <!-- Navigation Direction: Click to know more -->
-            <div class="pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-red-400/90 group-hover:text-white transition-colors">
-              <span>Know more</span>
-              <span class="material-symbols-outlined text-[12px] sm:text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 05: Performance Marketing & Demand -->
-        <a href="services.html" class="group relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[175px] sm:min-h-[280px] p-3 sm:p-7 flex flex-col justify-between border border-white/10 hover:border-red-500/80 transition-all duration-500 shadow-xl hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(239,68,68,0.3)] block">
-          <!-- Background Image with Cinematic Overlay -->
-          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Performance Marketing & Demand" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 opacity-70 group-hover:opacity-90 brightness-110 contrast-105" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/50 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#07070a]/50 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-          
-          <div class="relative z-10 flex items-center justify-between">
-            <span class="text-[10px] sm:text-xs font-mono font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-red-950/80 border border-red-500/50 text-red-300">05</span>
-            <span class="material-symbols-outlined text-white/50 group-hover:text-red-400 transition-colors text-[17px] sm:text-[24px]">rocket_launch</span>
-          </div>
-
-          <div class="relative z-10 pt-3 sm:pt-10 space-y-2">
-            <h3 class="text-xs sm:text-2xl lg:text-3xl font-bold sm:font-black text-white group-hover:text-red-400 transition-colors tracking-tight leading-snug drop-shadow-md">
-              Performance Marketing
-            </h3>
-
-            <!-- Navigation Direction: Click to know more -->
-            <div class="pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-red-400/90 group-hover:text-white transition-colors">
-              <span>Know more</span>
-              <span class="material-symbols-outlined text-[12px] sm:text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 06: AI Automation & ChatGPT Solutions -->
-        <a href="services.html" class="group relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[175px] sm:min-h-[280px] p-3 sm:p-7 flex flex-col justify-between border border-white/10 hover:border-red-500/80 transition-all duration-500 shadow-xl hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(239,68,68,0.3)] block">
-          <!-- Background Image with Cinematic Overlay -->
-          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80" alt="AI Automation & ChatGPT Solutions" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 opacity-70 group-hover:opacity-90 brightness-110 contrast-105" loading="lazy" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/50 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#07070a]/50 via-transparent to-transparent pointer-events-none"></div>
-          </div>
-          
-          <div class="relative z-10 flex items-center justify-between">
-            <span class="text-[10px] sm:text-xs font-mono font-black px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-red-950/80 border border-red-500/50 text-red-300">06</span>
-            <span class="material-symbols-outlined text-white/50 group-hover:text-red-400 transition-colors text-[17px] sm:text-[24px]">smart_toy</span>
-          </div>
-
-          <div class="relative z-10 pt-3 sm:pt-10 space-y-2">
-            <h3 class="text-xs sm:text-2xl lg:text-3xl font-bold sm:font-black text-white group-hover:text-red-400 transition-colors tracking-tight leading-snug drop-shadow-md">
-              AI Solutions &amp; Automation
-            </h3>
-
-            <!-- Navigation Direction: Click to know more -->
-            <div class="pt-1 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-red-400/90 group-hover:text-white transition-colors">
-              <span>Know more</span>
-              <span class="material-symbols-outlined text-[12px] sm:text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-          </div>
-        </a>
+        </div>
 
       </div>
     </div>
+
+    <script>
+      (function () {
+        const stage = document.getElementById('services-scroll-stage');
+        const sticky = document.getElementById('services-sticky-frame');
+        const viewport = document.getElementById('services-track-viewport');
+        const track = document.getElementById('services-h-track');
+        const headerWrap = document.getElementById('services-header-wrap');
+        const beam = document.getElementById('svc-scroll-beam');
+        const counter = document.getElementById('svc-live-counter');
+        if (!stage || !sticky || !viewport || !track) return;
+
+        const cards = Array.from(track.querySelectorAll('.svc-motion-card'));
+        const imgs = cards.map((c) => c.querySelector('.svc-parallax-img'));
+        const dots = Array.from(document.querySelectorAll('#services [data-svc-jump]'));
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let pinned = false;
+        let maxShift = 0;
+        let currentX = 0;
+        let targetX = 0;
+        let rafId = null;
+        let activeIdx = 0;
+
+        function setActiveIndicator(idx, progress) {
+          activeIdx = idx;
+          cards.forEach((c, i) => c.classList.toggle('is-focus', i === idx));
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+          if (counter) {
+            counter.innerHTML = '<span class="text-red-400">' + String(idx + 1).padStart(2, '0') + '</span> / 0' + cards.length;
+          }
+          if (beam) {
+            const pct = Math.max(8, Math.min(100, progress * 100));
+            beam.style.width = pct.toFixed(2) + '%';
+          }
+        }
+
+        function updateCardMotion(offsetX) {
+          const vw = viewport.clientWidth || window.innerWidth;
+          const focalX = vw * 0.36;
+          let closest = 0;
+          let minDist = Infinity;
+
+          cards.forEach((card, i) => {
+            const cardLeft = card.offsetLeft - offsetX;
+            const cardCenter = cardLeft + card.offsetWidth * 0.5;
+            const dist = cardCenter - focalX;
+            const norm = dist / vw;
+
+            if (Math.abs(dist) < minDist) {
+              minDist = Math.abs(dist);
+              closest = i;
+            }
+
+            if (pinned) {
+              const scale = 1 - Math.min(Math.abs(norm), 1.1) * 0.06;
+              const opacity = 1 - Math.min(Math.abs(norm), 1.1) * 0.28;
+              card.style.transform = 'scale(' + scale.toFixed(4) + ')';
+              card.style.opacity = Math.max(0.55, opacity).toFixed(3);
+              if (imgs[i]) {
+                const shiftImg = Math.max(-44, Math.min(44, norm * 48));
+                imgs[i].style.transform = 'translate3d(' + shiftImg.toFixed(2) + 'px, 0, 0) scale(1.16)';
+              }
+            }
+          });
+
+          const progress = maxShift > 0 ? Math.max(0, Math.min(1, offsetX / maxShift)) : 0;
+          setActiveIndicator(closest, Math.max(0.25, progress));
+        }
+
+        function renderLoop() {
+          const diff = targetX - currentX;
+          if (Math.abs(diff) > 0.35) {
+            currentX += diff * 0.11;
+            track.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
+            updateCardMotion(currentX);
+            rafId = requestAnimationFrame(renderLoop);
+          } else {
+            currentX = targetX;
+            track.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
+            updateCardMotion(currentX);
+            rafId = null;
+          }
+        }
+
+        function syncTargetFromScroll() {
+          if (!pinned) return;
+          const rect = stage.getBoundingClientRect();
+          const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
+          const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+          targetX = progress * maxShift;
+          if (!rafId) rafId = requestAnimationFrame(renderLoop);
+        }
+
+        function layout() {
+          const isDesktop = window.innerWidth >= 768 && !reducedMotion;
+          if (isDesktop) {
+            pinned = true;
+            sticky.classList.add('is-pinned');
+            viewport.scrollLeft = 0;
+
+            // Align track's start/end padding with the page header container
+            const headerRect = headerWrap ? headerWrap.getBoundingClientRect() : null;
+            const padLeft = headerRect ? Math.max(24, headerRect.left + (window.innerWidth >= 1024 ? 48 : 24)) : 48;
+            track.style.paddingLeft = padLeft + 'px';
+            track.style.paddingRight = padLeft + 'px';
+
+            maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
+            const stickyH = sticky.offsetHeight || window.innerHeight;
+            // Smooth scroll distance proportional to horizontal travel
+            stage.style.height = (stickyH + maxShift) + 'px';
+
+            syncTargetFromScroll();
+            currentX = targetX;
+            track.style.transform = 'translate3d(' + (-currentX).toFixed(2) + 'px, 0, 0)';
+            updateCardMotion(currentX);
+          } else {
+            pinned = false;
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            sticky.classList.remove('is-pinned');
+            stage.style.height = 'auto';
+            track.style.paddingLeft = '';
+            track.style.paddingRight = '';
+            track.style.transform = '';
+            cards.forEach((card, i) => {
+              card.style.transform = '';
+              card.style.opacity = '';
+              if (imgs[i]) imgs[i].style.transform = '';
+            });
+            maxShift = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+            updateCardMotion(viewport.scrollLeft);
+          }
+        }
+
+        // Clickable step pills scroll smoothly to the exact card
+        dots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = parseInt(dot.getAttribute('data-svc-jump'), 10);
+            if (isNaN(idx) || !cards[idx]) return;
+            if (pinned) {
+              const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+              const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+              const desiredX = Math.max(0, Math.min(maxShift, cards[idx].offsetLeft - padLeft));
+              const ratio = maxShift > 0 ? desiredX / maxShift : 0;
+              const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
+              window.scrollTo({ top: stageTop + ratio * scrollable, behavior: 'smooth' });
+            } else {
+              viewport.scrollTo({ left: Math.max(0, cards[idx].offsetLeft - 16), behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Mobile native horizontal swipe sync
+        let mobTick = false;
+        viewport.addEventListener('scroll', () => {
+          if (pinned || mobTick) return;
+          mobTick = true;
+          requestAnimationFrame(() => {
+            maxShift = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+            updateCardMotion(viewport.scrollLeft);
+            mobTick = false;
+          });
+        }, { passive: true });
+
+        window.addEventListener('scroll', syncTargetFromScroll, { passive: true });
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(layout, 120);
+        });
+
+        layout();
+      })();
+    </script>
   </section>
 
   <!-- ========================================================================= -->
@@ -1024,6 +1298,20 @@
     <div class="absolute inset-0 pointer-events-none z-0">
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_48%,rgba(185,20,30,0.22)_0%,rgba(45,6,12,0.28)_38%,rgba(5,5,7,0.98)_75%,#050507_100%)]"></div>
       <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl h-44 bg-[radial-gradient(ellipse_at_center,rgba(220,38,38,0.24)_0%,transparent_72%)] blur-2xl"></div>
+    </div>
+
+    <!-- Section Header (Frames the 3D Orbital Stage) -->
+    <div class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-3 mb-6 sm:mb-8 lg:mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/70 border border-red-500/35 text-red-300 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest">
+        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-red-500 animate-pulse"></span>
+        <span>How It Connects</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+        Where Creative, Data &amp; AI <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Work as One System.</span>
+      </h2>
+      <p class="text-xs sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto">
+        Most brands split visuals, ads, and AI across disconnected vendors. We combine all three so every campaign compounds your reach and authority.
+      </p>
     </div>
 
     <!-- Full-Width Stage -->
@@ -1775,32 +2063,32 @@
     <!-- DUAL HIGH-SPEED KINETIC TYPOGRAPHY STREAMS -->
     <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 pointer-events-none overflow-hidden z-0 select-none opacity-20 space-y-6">
       <div class="kinetic-stream-1 whitespace-nowrap text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-500/40 via-rose-600/40 to-red-700/40">
-        <span class="px-6">âœ¦ SPECIALIZED THINKING</span>
-        <span class="px-6">âœ¦ AI-READY GROWTH</span>
-        <span class="px-6">âœ¦ CREATIVE Ã— PERFORMANCE</span>
-        <span class="px-6">âœ¦ STRATEGY FIRST</span>
-        <span class="px-6">âœ¦ ELITE PARTNER NETWORK</span>
-        <span class="px-6">âœ¦ BUSINESS IMPACT</span>
-        <span class="px-6">âœ¦ SPECIALIZED THINKING</span>
-        <span class="px-6">âœ¦ AI-READY GROWTH</span>
-        <span class="px-6">âœ¦ CREATIVE Ã— PERFORMANCE</span>
-        <span class="px-6">âœ¦ STRATEGY FIRST</span>
-        <span class="px-6">âœ¦ ELITE PARTNER NETWORK</span>
-        <span class="px-6">âœ¦ BUSINESS IMPACT</span>
+        <span class="px-6">&#10022; SPECIALIZED THINKING</span>
+        <span class="px-6">&#10022; AI-READY GROWTH</span>
+        <span class="px-6">&#10022; CREATIVE &times; PERFORMANCE</span>
+        <span class="px-6">&#10022; STRATEGY FIRST</span>
+        <span class="px-6">&#10022; ELITE PARTNER NETWORK</span>
+        <span class="px-6">&#10022; BUSINESS IMPACT</span>
+        <span class="px-6">&#10022; SPECIALIZED THINKING</span>
+        <span class="px-6">&#10022; AI-READY GROWTH</span>
+        <span class="px-6">&#10022; CREATIVE &times; PERFORMANCE</span>
+        <span class="px-6">&#10022; STRATEGY FIRST</span>
+        <span class="px-6">&#10022; ELITE PARTNER NETWORK</span>
+        <span class="px-6">&#10022; BUSINESS IMPACT</span>
       </div>
       <div class="kinetic-stream-2 whitespace-nowrap text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-rose-500/40 via-red-500/40 to-red-800/40">
-        <span class="px-6">â˜… BEYOND CAMPAIGNS</span>
-        <span class="px-6">â˜… NET MARGIN ROI</span>
-        <span class="px-6">â˜… 10X ATTRIBUTION</span>
-        <span class="px-6">â˜… ZERO COOKIE-CUTTER</span>
-        <span class="px-6">â˜… LLM CITATIONS</span>
-        <span class="px-6">â˜… UNIT ECONOMICS</span>
-        <span class="px-6">â˜… BEYOND CAMPAIGNS</span>
-        <span class="px-6">â˜… NET MARGIN ROI</span>
-        <span class="px-6">â˜… 10X ATTRIBUTION</span>
-        <span class="px-6">â˜… ZERO COOKIE-CUTTER</span>
-        <span class="px-6">â˜… LLM CITATIONS</span>
-        <span class="px-6">â˜… UNIT ECONOMICS</span>
+        <span class="px-6">&#9733; BEYOND CAMPAIGNS</span>
+        <span class="px-6">&#9733; NET MARGIN ROI</span>
+        <span class="px-6">&#9733; 10X ATTRIBUTION</span>
+        <span class="px-6">&#9733; ZERO COOKIE-CUTTER</span>
+        <span class="px-6">&#9733; LLM CITATIONS</span>
+        <span class="px-6">&#9733; UNIT ECONOMICS</span>
+        <span class="px-6">&#9733; BEYOND CAMPAIGNS</span>
+        <span class="px-6">&#9733; NET MARGIN ROI</span>
+        <span class="px-6">&#9733; 10X ATTRIBUTION</span>
+        <span class="px-6">&#9733; ZERO COOKIE-CUTTER</span>
+        <span class="px-6">&#9733; LLM CITATIONS</span>
+        <span class="px-6">&#9733; UNIT ECONOMICS</span>
       </div>
     </div>
 
@@ -1810,13 +2098,13 @@
       <div class="text-center max-w-3xl mx-auto space-y-3">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-300 text-xs font-mono font-bold tracking-widest uppercase shadow-[0_0_20px_rgba(239,68,68,0.35)]">
           <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
-          <span>THE ADMANTRA FORMULA // 0.0</span>
+          <span>WHY ADMANTRA</span>
         </div>
         <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-          We Think <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-red-300 to-red-500 drop-shadow-[0_0_35px_rgba(239,68,68,0.45)]">Beyond Campaigns.</span>
+          Built for Revenue &mdash; <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-red-300 to-red-500 drop-shadow-[0_0_35px_rgba(239,68,68,0.45)]">Not Just Pretty Decks.</span>
         </h2>
-        <p class="text-sm sm:text-base text-gray-400 max-w-xl mx-auto font-medium">
-          Zero cookie-cutter fluff. 6 non-negotiable vectors of market dominance.
+        <p class="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto leading-relaxed">
+          No recycled templates or vanity reports. Six execution principles that turn your budget into measurable demand and long-term brand recall.
         </p>
       </div>
 
@@ -1934,7 +2222,7 @@
         </div>
       </div>
 
-      <!-- DESKTOP VIEW (â‰¥768px): 3D GYRO NEXUS STAGE -->
+      <!-- DESKTOP VIEW (&ge;768px): 3D GYRO NEXUS STAGE -->
       <div id="nexus-stage" class="hidden md:flex relative min-h-[580px] lg:min-h-[640px] items-center justify-center" style="perspective: 1200px;">
         
         <!-- Animated Connecting Fiber Lines (SVG Background) -->
@@ -2098,13 +2386,13 @@
       <div class="text-center max-w-3xl mx-auto space-y-4">
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-950/70 border border-red-500/30 text-red-300 text-xs font-mono font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(239,68,68,0.25)]">
           <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-          <span>WHO WE EMPOWER // SECTOR MATRIX</span>
+          <span>WHO WE HELP</span>
         </div>
         <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-          Ambitious Brands. <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-300 to-white drop-shadow-[0_0_35px_rgba(239,68,68,0.6)]">Visionary Leaders.</span>
+          Playbooks Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-300 to-white drop-shadow-[0_0_35px_rgba(239,68,68,0.6)]">Brands Ready to Lead.</span>
         </h2>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl mx-auto">
-          Hover over each sector to inspect tailored penetration strategies and explore case study portfolios.
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
+          From founder-led businesses to fast-scaling D2C and B2B teams, we tailor ads, content, and AI discovery to how your buyers actually decide.
         </p>
       </div>
 
@@ -2182,7 +2470,7 @@
         </div>
       </div>
 
-      <!-- DESKTOP VIEW (â‰¥1024px): Silky Smooth Interactive Accordion Track -->
+      <!-- DESKTOP VIEW (&ge;1024px): Silky Smooth Interactive Accordion Track -->
       <div class="hidden lg:flex empower-accordion-track" id="empower-accordion">
         
         <!-- Accordion Panel 01: Founders & Visionaries -->
@@ -2539,11 +2827,15 @@
       
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-950/70 border border-red-500/35 text-red-300 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest">
+          <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span>OUR PROCESS</span>
+        </div>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-          Our 5-Step <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-300 to-white drop-shadow-[0_0_30px_rgba(239,68,68,0.5)]">Growth Engine</span>
+          From Audit to Scale in <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-300 to-white drop-shadow-[0_0_30px_rgba(239,68,68,0.5)]">5 Clear Steps.</span>
         </h2>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl mx-auto">
-          A structured, iterative methodology that eliminates guesswork and scales predictable demand.
+          A transparent workflow built to cut wasted ad spend, ship sharper creative faster, and keep every dollar accountable.
         </p>
       </div>
 
@@ -2661,10 +2953,10 @@
             <span>2 Strategy Slots Open This Week</span>
           </div>
           <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white pb-0.5 sm:pb-1">
-            Ready to Build Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Category-Defining</span> Growth Engine?
+            Ready to Turn Attention Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-200 to-white">Predictable Growth?</span>
           </h2>
           <p class="text-xs sm:text-base text-slate-300 leading-relaxed font-normal">
-            Schedule a private 30-minute growth diagnostic session with our leadership team. We'll audit your positioning, review your digital architecture, and identify immediate high-leverage growth opportunities.
+            Book a free 30-minute strategy call. We&apos;ll review your ads, brand authority, ChatGPT visibility, or product creatives and map your fastest win.
           </p>
 
           <!-- Sleek 2-Column Trust & Response Strip -->
@@ -2720,14 +3012,14 @@
               <h3 class="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">Schedule a Strategy Session</h3>
               <p class="text-xs sm:text-sm text-slate-300/80">Connect directly with our senior growth architects.</p>
             </div>
-            <form class="space-y-3.5 sm:space-y-4" onsubmit="alert('Thank you! Our growth architects will contact you shortly.'); return false;">
+            <form id="strategy-form" class="space-y-3.5 sm:space-y-4" onsubmit="return submitAdmantraLead(event, 'Homepage Form');">
               <!-- Full Name (Required) -->
               <div class="space-y-1">
                 <label class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-red-300">
                   <span class="material-symbols-outlined text-[15px] text-red-400">person</span>
                   <span>Full Name <span class="text-red-500">*</span></span>
                 </label>
-                <input class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="e.g. Alexander Vance" required type="text">
+                <input name="name" class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="e.g. Alexander Vance" required type="text">
               </div>
 
               <!-- Phone Number (Required) -->
@@ -2736,7 +3028,7 @@
                   <span class="material-symbols-outlined text-[15px] text-red-400">call</span>
                   <span>Direct Phone Number <span class="text-red-500">*</span></span>
                 </label>
-                <input class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="+91 70289 37405" type="tel" required>
+                <input name="phone" class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="+91 70289 37405" type="tel" required>
               </div>
 
               <!-- Email Address (Optional) -->
@@ -2745,15 +3037,63 @@
                   <span class="material-symbols-outlined text-[15px] text-red-400">mail</span>
                   <span>Email Address <span class="text-slate-400 font-normal lowercase">(optional)</span></span>
                 </label>
-                <input class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="you@company.com" type="email">
+                <input name="email" class="w-full bg-[#0b0c12]/90 hover:bg-[#12131d] focus:bg-[#12131d] border border-white/15 hover:border-red-400/60 focus:border-red-400 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:ring-2 focus:ring-red-400/35 transition-all" placeholder="you@company.com" type="email">
               </div>
 
-              <button class="cta-glow group relative w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white py-3.5 px-5 rounded-xl font-black text-sm hover:-translate-y-0.5 active:scale-95 transition-all border border-red-400/50 mt-1 shadow-[0_0_24px_rgba(239,68,68,0.45)] hover:shadow-[0_0_36px_rgba(239,68,68,0.75)] cursor-pointer overflow-hidden" type="submit">
-                <span class="relative z-10 font-extrabold tracking-wide">Request Diagnostic Call</span>
+              <button data-submit-btn class="cta-glow group relative w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white py-3.5 px-5 rounded-xl font-black text-sm hover:-translate-y-0.5 active:scale-95 transition-all border border-red-400/50 mt-1 shadow-[0_0_24px_rgba(239,68,68,0.45)] hover:shadow-[0_0_36px_rgba(239,68,68,0.75)] cursor-pointer overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed" type="submit">
+                <span data-btn-text class="relative z-10 font-extrabold tracking-wide">Request Diagnostic Call</span>
                 <span class="relative z-10 material-symbols-outlined text-[18px] text-red-100 group-hover:translate-x-1 transition-transform">east</span>
                 <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"></div>
               </button>
+              <div data-form-feedback class="hidden p-3 rounded-xl text-center text-xs font-mono"></div>
             </form>
+            <script>
+              const ADMANTRA_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxd5n8VlOizWQVjsw0Nq9XbQQq-GQ4p69to1_ucrG5qd9NPoP_oTh0_HpknHGXxZa9Usg/exec';
+              function submitAdmantraLead(event, source) {
+                event.preventDefault();
+                var form = event.target;
+                var btn = form.querySelector('[data-submit-btn]');
+                var btnText = form.querySelector('[data-btn-text]');
+                var feedback = form.querySelector('[data-form-feedback]');
+                var data = new URLSearchParams();
+                data.append('name', (form.elements.name.value || '').trim());
+                data.append('phone', (form.elements.phone.value || '').trim());
+                data.append('email', (form.elements.email.value || '').trim());
+                data.append('source', source || 'Homepage Form');
+
+                if (btn) btn.disabled = true;
+                if (btnText) btnText.textContent = 'Submitting...';
+                if (feedback) feedback.className = 'hidden';
+
+                fetch(ADMANTRA_SHEET_URL, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                  body: data.toString()
+                })
+                  .then(function () {
+                    form.reset();
+                    if (btnText) btnText.textContent = 'Request Received';
+                    if (feedback) {
+                      feedback.className = 'p-3 rounded-xl text-center text-xs font-mono bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 block';
+                      feedback.innerHTML = '<strong>Thank you!</strong> Your details have been submitted. Our growth architects will contact you shortly.';
+                    }
+                    setTimeout(function () {
+                      if (btn) btn.disabled = false;
+                      if (btnText) btnText.textContent = 'Request Diagnostic Call';
+                    }, 3000);
+                  })
+                  .catch(function () {
+                    if (btn) btn.disabled = false;
+                    if (btnText) btnText.textContent = 'Request Diagnostic Call';
+                    if (feedback) {
+                      feedback.className = 'p-3 rounded-xl text-center text-xs font-mono bg-red-950/40 border border-red-500/40 text-red-300 block';
+                      feedback.textContent = 'Could not submit right now. Please try again or call us directly.';
+                    }
+                  });
+                return false;
+              }
+            </script>
             <!-- Direct Contact Details (Mobile: after form) -->
             <div class="lg:hidden pt-4 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
               <a href="tel:+917028937405" class="flex items-center gap-2.5 hover:text-white transition-colors">
@@ -2815,21 +3155,21 @@
       </div>
 
       <div class="lg:col-span-2 space-y-3">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Capabilities</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-white">Core Services</p>
         <ul class="space-y-2 text-xs">
-          <li><a class="hover:text-red-400 transition-colors" href="#services">Website Development</a></li>
-          <li><a class="hover:text-red-400 transition-colors" href="#services">Ad Video Production</a></li>
-          <li><a class="hover:text-red-400 transition-colors" href="#services">Editorial Photoshoot</a></li>
-          <li><a class="hover:text-red-400 transition-colors" href="#services">Personal Branding &amp; PR</a></li>
-          <li><a class="hover:text-red-400 transition-colors" href="#services">Performance Marketing</a></li>
-          <li><a class="hover:text-red-400 transition-colors" href="#services">AI Automation (GEO)</a></li>
+          <li><a class="hover:text-red-400 transition-colors" href="services.html#service-05">Performance Marketing</a></li>
+          <li><a class="hover:text-red-400 transition-colors" href="services.html#service-04">Personal Branding</a></li>
+          <li><a class="hover:text-red-400 transition-colors" href="services.html#service-06">ChatGPT Ranking (GEO)</a></li>
+          <li><a class="hover:text-red-400 transition-colors" href="services.html#service-03">Product Photoshoot</a></li>
+          <li class="pt-1 border-t border-white/10"><a class="text-slate-400 hover:text-red-400 transition-colors" href="services.html#service-01">Website Development</a></li>
+          <li><a class="text-slate-400 hover:text-red-400 transition-colors" href="services.html#service-02">Ad Video &amp; Commercials</a></li>
         </ul>
       </div>
 
     </div>
 
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <p>Â© 2026 Admantra Media. All Rights Reserved.</p>
+      <p>&copy; 2026 Admantra Media. All Rights Reserved.</p>
       <div class="flex items-center gap-5">
         <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
         <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
@@ -3404,15 +3744,24 @@
     );
   })();
 
-  // Mobile Hero Service Interactive Selector
+  // Jump from Hero Flagship Cards directly to matching slide in #services
+  window.jumpToFlagshipService = function(index) {
+    const btn = document.querySelector('#services [data-svc-jump="' + index + '"]');
+    if (btn) {
+      btn.click();
+    } else {
+      const sec = document.getElementById('services');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  // Mobile Hero Service Interactive Selector (4 Flagship Services)
   (function() {
     const services = [
-      { num: '01', title: 'Website Development', tagline: 'High-speed web ecosystems engineered to convert', link: '#services' },
-      { num: '02', title: 'Ad Commercials', tagline: 'High-impact cinematic video shoots for conversion', link: '#services' },
-      { num: '03', title: 'Photoshoot', tagline: 'Editorial & product imagery built for authority', link: '#services' },
-      { num: '04', title: 'Personal Branding', tagline: 'Executive positioning & thought leadership assets', link: '#services' },
-      { num: '05', title: 'Performance Ads', tagline: 'Full-funnel paid acquisition delivering ROI', link: '#services' },
-      { num: '06', title: 'AI Automation', tagline: 'Autonomous agents & custom intelligence workflows', link: '#services' }
+      { num: '01', title: 'Performance Marketing', tagline: 'ROI-driven paid ads across Meta, Google & YouTube', link: '#services' },
+      { num: '02', title: 'Personal Branding', tagline: 'Founder positioning & authority built to sell', link: '#services' },
+      { num: '03', title: 'ChatGPT Ranking (GEO)', tagline: 'Get recommended first inside ChatGPT & AI search', link: '#services' },
+      { num: '04', title: 'Product Photoshoot', tagline: 'Studio & lifestyle visuals crafted to convert', link: '#services' }
     ];
 
     let currentIndex = 0;
