@@ -686,11 +686,14 @@
           radial-gradient(ellipse 70% 48% at 50% 45%, rgba(160, 18, 30, 0.13) 0%, transparent 72%),
           #060609;
       }
+      .split-sticky.is-pinned {
+        position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh;
+        padding: 4.75rem 0 1.25rem;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
       @media (min-width: 768px) {
         .split-sticky.is-pinned {
-          position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh;
           padding: 5.5rem 0 1.5rem;
-          display: flex; flex-direction: column; justify-content: space-between;
         }
       }
 
@@ -699,9 +702,7 @@
         scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
       }
       .split-viewport::-webkit-scrollbar { display: none; }
-      @media (min-width: 768px) {
-        .split-sticky.is-pinned .split-viewport { overflow: hidden; scroll-snap-type: none; }
-      }
+      .split-sticky.is-pinned .split-viewport { overflow: hidden; scroll-snap-type: none; }
 
       #split-track {
         display: flex; align-items: stretch; gap: 2rem;
@@ -958,12 +959,14 @@
             <button type="button" data-svc-jump="2" class="split-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>03</span><span class="split-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
             <button type="button" data-svc-jump="3" class="split-dot-btn inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-400 hover:text-white cursor-pointer"><span>04</span><span class="split-dot-bar block h-[2px] w-2.5 rounded-full bg-white/25 transition-all duration-300"></span></button>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] rounded-full bg-white/[0.025] border border-white/10 px-3 py-1">
-            <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-slate-500 mr-1">Also Available</span>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 sm:rounded-full sm:bg-white/[0.025] sm:border sm:border-white/10 sm:px-3 sm:py-1 w-full sm:w-auto">
+            <span class="text-[9px] font-mono uppercase tracking-[0.22em] text-slate-500">Also Available</span>
             <span class="h-3 w-px bg-white/10 hidden sm:inline"></span>
-            <a href="services.html#service-01" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-slate-300 hover:text-red-400 transition-colors"><span>Website Dev</span></a>
-            <span class="h-3 w-px bg-white/10 hidden sm:inline"></span>
-            <a href="services.html#service-02" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-slate-300 hover:text-red-400 transition-colors"><span>Ad Video &amp; Commercials</span></a>
+            <div class="flex items-center justify-center gap-2 flex-nowrap">
+              <a href="services.html#service-01" class="inline-flex items-center px-3 sm:px-2 py-1 sm:py-0.5 rounded-full bg-white/[0.04] sm:bg-transparent border border-white/10 sm:border-0 text-[11px] text-slate-300 hover:text-red-400 hover:border-red-500/40 whitespace-nowrap transition-colors">Website Dev</a>
+              <span class="h-3 w-px bg-white/10 hidden sm:inline"></span>
+              <a href="services.html#service-02" class="inline-flex items-center px-3 sm:px-2 py-1 sm:py-0.5 rounded-full bg-white/[0.04] sm:bg-transparent border border-white/10 sm:border-0 text-[11px] text-slate-300 hover:text-red-400 hover:border-red-500/40 whitespace-nowrap transition-colors">Ad Video &amp; Commercials</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1006,32 +1009,33 @@
           if (!rafId) rafId = requestAnimationFrame(tick);
         }
         function layout() {
-          if (window.innerWidth >= 768) {
-            pinned = true; sticky.classList.add('is-pinned'); viewport.scrollLeft = 0;
-            const gapPx = parseFloat(getComputedStyle(track).gap) || 48;
-            const itemW = items[0] ? items[0].getBoundingClientRect().width : 460;
-            const pairW = itemW * 2 + gapPx;
-            const sidePad = Math.max(36, Math.min(240, (window.innerWidth - pairW) * 0.5));
-            track.style.paddingLeft = sidePad + 'px'; track.style.paddingRight = sidePad + 'px';
-            void track.offsetWidth;
-            maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-            stage.style.height = Math.round(window.innerHeight + maxShift * 1.25) + 'px';
-            onScroll(); currentX = targetX; applyX(currentX);
-          } else {
-            pinned = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-            sticky.classList.remove('is-pinned'); stage.style.height = 'auto';
-            track.style.paddingLeft = ''; track.style.paddingRight = ''; track.style.transform = '';
-          }
+          const isDesktop = window.innerWidth >= 768;
+          pinned = true;
+          sticky.classList.add('is-pinned');
+          viewport.scrollLeft = 0;
+          const gapPx = parseFloat(getComputedStyle(track).gap) || (isDesktop ? 48 : 32);
+          const itemW = items[0] ? items[0].getBoundingClientRect().width : (isDesktop ? 460 : window.innerWidth * 0.82);
+          const sidePad = isDesktop
+            ? Math.max(36, Math.min(240, (window.innerWidth - (itemW * 2 + gapPx)) * 0.5))
+            : Math.max(20, (window.innerWidth - itemW) * 0.5);
+          track.style.paddingLeft = sidePad + 'px';
+          track.style.paddingRight = sidePad + 'px';
+          void track.offsetWidth;
+          maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
+          const mult = isDesktop ? 1.25 : 0.95;
+          stage.style.height = Math.round(window.innerHeight + maxShift * mult) + 'px';
+          onScroll();
+          currentX = targetX;
+          applyX(currentX);
         }
         dots.forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = parseInt(btn.getAttribute('data-svc-jump'), 10);
             if (isNaN(idx) || !items[idx]) return;
-            if (pinned) {
-              const top = stage.getBoundingClientRect().top + window.scrollY;
-              const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
-              window.scrollTo({ top: top + (idx < 2 ? 0 : 1) * scrollable, behavior: 'smooth' });
-            } else { viewport.scrollTo({ left: Math.max(0, items[idx].offsetLeft - 20), behavior: 'smooth' }); }
+            const top = stage.getBoundingClientRect().top + window.scrollY;
+            const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
+            const ratio = window.innerWidth >= 768 ? (idx < 2 ? 0 : 1) : (idx / (items.length - 1));
+            window.scrollTo({ top: top + ratio * scrollable, behavior: 'smooth' });
           });
         });
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -2253,7 +2257,7 @@
           <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
           <span>WHO WE HELP</span>
         </div>
-        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+        <h2 class="text-[1.7rem] sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] text-balance">
           Playbooks Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-300 to-white drop-shadow-[0_0_35px_rgba(239,68,68,0.6)]">Brands Ready to Lead.</span>
         </h2>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
@@ -2261,77 +2265,273 @@
         </p>
       </div>
 
-      <!-- MOBILE VIEW (<1024px): Interactive Sector Matrix Showcase (3x2 Wrapped Grid + Dynamic Hero Card) -->
-      <div class="lg:hidden space-y-4">
-        <!-- Interactive 3x2 Wrapped Capsule Selector (No Horizontal Scrollbar / Cutoff) -->
-        <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center gap-1.5 sm:gap-2">
-          <button type="button" onclick="selectSector(0)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-red-950/60 border border-red-500/60 text-white active:scale-95 transition-all text-center" data-index="0">
-            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse tab-dot shrink-0"></span>
-            <span class="text-[11px] font-bold truncate">Founders</span>
-          </button>
-          <button type="button" onclick="selectSector(1)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="1">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
-            <span class="text-[11px] font-bold truncate">D2C &amp; E-Com</span>
-          </button>
-          <button type="button" onclick="selectSector(2)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="2">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
-            <span class="text-[11px] font-bold truncate">B2B &amp; SaaS</span>
-          </button>
-          <button type="button" onclick="selectSector(3)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="3">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
-            <span class="text-[11px] font-bold truncate">Fintech</span>
-          </button>
-          <button type="button" onclick="selectSector(4)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="4">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
-            <span class="text-[11px] font-bold truncate">Healthcare</span>
-          </button>
-          <button type="button" onclick="selectSector(5)" class="sector-tab-btn flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all text-center" data-index="5">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/20 tab-dot shrink-0"></span>
-            <span class="text-[11px] font-bold truncate">Hospitality</span>
-          </button>
-        </div>
+      <!-- MOBILE VIEW (<1024px): Option A — Vertical Expanding Photo Accordion -->
+      <div class="lg:hidden">
+        <style>
+          .mob-acc-stack { display: flex; flex-direction: column; gap: 0.65rem; }
+          .mob-acc-item {
+            position: relative; border-radius: 1.15rem; overflow: hidden;
+            height: 66px; cursor: pointer;
+            display: flex; flex-direction: column; justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #0b0b12;
+            transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .mob-acc-item.is-open {
+            height: 258px;
+            border-color: rgba(239, 68, 68, 0.72);
+            box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.9), 0 0 28px -6px rgba(220, 38, 38, 0.38);
+          }
+          .mob-acc-img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            opacity: 0.32; transform: scale(1.04);
+            transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+          }
+          .mob-acc-item.is-open .mob-acc-img { opacity: 0.72; transform: scale(1); }
+          .mob-acc-scrim {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg, rgba(8, 8, 13, 0.72) 0%, rgba(8, 8, 13, 0.45) 45%, rgba(7, 7, 11, 0.95) 100%);
+            transition: opacity 0.4s ease;
+          }
+          .mob-acc-top-glow {
+            position: absolute; top: 0; left: 16%; right: 16%; height: 1.5px; pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.95), transparent);
+            opacity: 0; transition: opacity 0.4s ease; z-index: 15;
+          }
+          .mob-acc-item.is-open .mob-acc-top-glow { opacity: 1; }
+          .mob-acc-head {
+            position: relative; z-index: 10; height: 66px; flex-shrink: 0;
+            padding: 0 0.95rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+          }
+          .mob-acc-icon-box {
+            width: 36px; height: 36px; border-radius: 0.75rem; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1; transition: all 0.35s ease;
+          }
+          .mob-acc-item.is-open .mob-acc-icon-box {
+            background: #dc2626; border-color: #f87171; color: #ffffff;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+          }
+          .mob-acc-num {
+            display: block; font-size: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 800; color: rgba(248, 113, 113, 0.85); letter-spacing: 0.14em; line-height: 1;
+            margin-bottom: 2px;
+          }
+          .mob-acc-title {
+            font-size: 0.88rem; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em;
+            line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+          }
+          .mob-acc-item.is-open .mob-acc-title { color: #ffffff; font-size: 1rem; }
+          .mob-acc-chevron {
+            color: rgba(255, 255, 255, 0.55); flex-shrink: 0;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+          }
+          .mob-acc-item.is-open .mob-acc-chevron { transform: rotate(180deg); color: #f87171; }
+          .mob-acc-body {
+            position: relative; z-index: 10; padding: 0 1rem 1.15rem;
+            display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem;
+            opacity: 0; transform: translateY(10px); pointer-events: none;
+            transition: opacity 0.32s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .mob-acc-item.is-open .mob-acc-body {
+            opacity: 1; transform: translateY(0); pointer-events: auto; transition-delay: 0.14s;
+          }
+        </style>
 
-        <!-- Dynamic Featured Sector Hero Card -->
-        <div id="mobile-sector-card" class="relative rounded-2xl overflow-hidden p-5 min-h-[230px] flex flex-col justify-between gap-4 border border-red-500/35 bg-[#09090e] shadow-[0_16px_40px_rgba(0,0,0,0.75),0_0_25px_rgba(220,38,38,0.12)] touch-pan-y">
-          <!-- Top Specular Crimson Accent Line -->
-          <div class="absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-red-500/80 to-transparent z-20 pointer-events-none"></div>
+        <div class="mob-acc-stack" id="mob-sector-accordion">
+          <div class="mob-acc-item is-open" data-mob-acc="0" role="button" tabindex="0" aria-expanded="true">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEk-A2Y3k29pTGzaqVcv57-8PrneEC2OUfnlC7tTrZgvmZsu4CUSq1zEtegSO2NlbKEQk-bFizqVUvMjfuMG1cEK48JuGoAkX4NTA-4gDG4uBHBJcZrWa1MRDNTW5Gn5XJuXdsheKX6A7qzVvN1zr9RvkXHkf3qL3tLCTK99STAzujnp1Xnm8FAldcypsK5NyQkOLRaO_W10WPCsrulfuV9uaz3HGsMHyriC0Y3UK" alt="Founders &amp; Visionary Leaders" class="mob-acc-img" loading="lazy" decoding="async">
+            <div class="mob-acc-scrim"></div>
+            <div class="mob-acc-top-glow"></div>
 
-          <!-- Dynamic Background Image (Higher Visibility at Top) -->
-          <img id="mobile-sector-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEk-A2Y3k29pTGzaqVcv57-8PrneEC2OUfnlC7tTrZgvmZsu4CUSq1zEtegSO2NlbKEQk-bFizqVUvMjfuMG1cEK48JuGoAkX4NTA-4gDG4uBHBJcZrWa1MRDNTW5Gn5XJuXdsheKX6A7qzVvN1zr9RvkXHkf3qL3tLCTK99STAzujnp1Xnm8FAldcypsK5NyQkOLRaO_W10WPCsrulfuV9uaz3HGsMHyriC0Y3UK" alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-50 pointer-events-none" loading="lazy" decoding="async" onload="this.style.display=''" onerror="this.style.display='none'">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07070b] via-[#07070b]/80 to-black/30 pointer-events-none"></div>
-
-          <!-- Top Header Info -->
-          <div class="relative z-10 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div id="mobile-sector-icon-box" class="w-9 h-9 rounded-xl bg-red-500/15 text-red-400 border border-red-500/35 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(239,68,68,0.25)]">
-                <span id="mobile-sector-icon" class="material-symbols-outlined text-[18px]">person_celebrate</span>
+            <!-- Header Strip (Always Visible) -->
+            <div class="mob-acc-head">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="mob-acc-icon-box">
+                  <span class="material-symbols-outlined text-[18px]">person_celebrate</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="mob-acc-num">01</span>
+                  <h3 class="mob-acc-title">Founders &amp; Visionary Leaders</h3>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div id="mobile-sector-subtitle" class="text-xs font-medium text-slate-300 truncate">Category Sovereign</div>
-              </div>
+              <span class="mob-acc-chevron material-symbols-outlined text-[20px]">expand_more</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[9px] font-mono uppercase tracking-wider text-slate-300 shrink-0">Active</span>
-          </div>
 
-          <!-- Content Info -->
-          <div class="relative z-10 space-y-1.5 pt-2">
-            <h3 id="mobile-sector-title" class="text-xl font-extrabold text-white tracking-tight leading-snug">
-              Founders &amp; Visionary Leaders
-            </h3>
-            <p id="mobile-sector-desc" class="text-xs text-slate-300/90 leading-relaxed">
-              Personal authority architectures &amp; category-defining prestige for enterprise leaders.
-            </p>
+            <!-- Expandable Body -->
+            <div class="mob-acc-body">
+              <p class="text-xs text-slate-200/95 leading-relaxed">Personal authority architectures &amp; category-defining prestige for enterprise leaders.</p>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(220,38,38,0.45)] active:scale-95 transition-transform" onclick="event.stopPropagation();">
+                <span>Explore Strategy</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
+            </div>
           </div>
+          <div class="mob-acc-item" data-mob-acc="1" role="button" tabindex="0" aria-expanded="false">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT3Gy55NZPL0KjACkxKKcndX06f1JgR8Eb_WSwazAoHlbPAoyEg_U3zTF5IoZHVv6_sjjECir4fhyxlYu6vFbWeaH9_RohFPPCCm1QwqQCZP0V1IfJYEcNk4YtyZyAtUrJ83OSWKEw69LOv8HTfJNYZ7CpqhYFzVlNUcbSpR9SCOEVIDj4ThtppIxWAFKDWcBaloybDNhdBzYHO3jlFmJdL324f8-SMPe82URvUTZm" alt="Real Estate &amp; Luxury Assets" class="mob-acc-img" loading="lazy" decoding="async">
+            <div class="mob-acc-scrim"></div>
+            <div class="mob-acc-top-glow"></div>
 
-          <!-- Footer CTA -->
-          <div class="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Tailored Strategy</span>
-            <a href="contact.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_4px_15px_rgba(220,38,38,0.4)] active:scale-95 transition-all">
-              <span>Explore</span>
-              <span class="material-symbols-outlined text-[14px]">east</span>
-            </a>
+            <!-- Header Strip (Always Visible) -->
+            <div class="mob-acc-head">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="mob-acc-icon-box">
+                  <span class="material-symbols-outlined text-[18px]">apartment</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="mob-acc-num">02</span>
+                  <h3 class="mob-acc-title">Real Estate &amp; Luxury Assets</h3>
+                </div>
+              </div>
+              <span class="mob-acc-chevron material-symbols-outlined text-[20px]">expand_more</span>
+            </div>
+
+            <!-- Expandable Body -->
+            <div class="mob-acc-body">
+              <p class="text-xs text-slate-200/95 leading-relaxed">High-ticket investor ingestion &amp; global ultra-luxury asset acquisition funnels.</p>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(220,38,38,0.45)] active:scale-95 transition-transform" onclick="event.stopPropagation();">
+                <span>Explore Strategy</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="mob-acc-item" data-mob-acc="2" role="button" tabindex="0" aria-expanded="false">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHlp2MQfTENdZ_XKVTU6MIywKnftJcYIAF9ZLi7gc4B1Df_h3QTIuJJqMq61EtkA9eJGFbvEhc1AvfisV_8vBsUZU1ffMH6z24WmAUQy_VFk6MkF41shuQt3IgTGDZGKODScxB5ppW-4LUGJcyNSh4TW9TGU3koYcawgkNc44lGVIMakoWU6vo6y4S0hHyx2VyY3xr-ejLGRuXakvpkeOpP1eB5sr_cDHudWnETEg3" alt="Coaching &amp; High-End Education" class="mob-acc-img" loading="lazy" decoding="async">
+            <div class="mob-acc-scrim"></div>
+            <div class="mob-acc-top-glow"></div>
+
+            <!-- Header Strip (Always Visible) -->
+            <div class="mob-acc-head">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="mob-acc-icon-box">
+                  <span class="material-symbols-outlined text-[18px]">school</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="mob-acc-num">03</span>
+                  <h3 class="mob-acc-title">Coaching &amp; High-End Education</h3>
+                </div>
+              </div>
+              <span class="mob-acc-chevron material-symbols-outlined text-[20px]">expand_more</span>
+            </div>
+
+            <!-- Expandable Body -->
+            <div class="mob-acc-body">
+              <p class="text-xs text-slate-200/95 leading-relaxed">High-ticket advisory funnels, masterclass syndication, and high-trust conversion pipelines.</p>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(220,38,38,0.45)] active:scale-95 transition-transform" onclick="event.stopPropagation();">
+                <span>Explore Strategy</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="mob-acc-item" data-mob-acc="3" role="button" tabindex="0" aria-expanded="false">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIdt5-Snn5u4RoCA3iOpIjBGsWamTWFHupDpJoLVuRW4VJTsYwqKnR9jGCk4gCy6zVo6_SnIW7-NRUODbqKvHSi2TEuXGWHe8hDroZ_THiu_uBBpqK5UWAuljMa_KOFP4dLDH15o16FlR_eEGn0e8Xgqq0MY0KiFVKezf0rcQUQnUdgjHxdanmGZYQNCfALsUALLIL_4LzalVkGSJ4sMTpuPmrrtU1StxqXqXror3z" alt="Clinical Healthcare &amp; MedTech" class="mob-acc-img" loading="lazy" decoding="async">
+            <div class="mob-acc-scrim"></div>
+            <div class="mob-acc-top-glow"></div>
+
+            <!-- Header Strip (Always Visible) -->
+            <div class="mob-acc-head">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="mob-acc-icon-box">
+                  <span class="material-symbols-outlined text-[18px]">medical_services</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="mob-acc-num">04</span>
+                  <h3 class="mob-acc-title">Clinical Healthcare &amp; MedTech</h3>
+                </div>
+              </div>
+              <span class="mob-acc-chevron material-symbols-outlined text-[20px]">expand_more</span>
+            </div>
+
+            <!-- Expandable Body -->
+            <div class="mob-acc-body">
+              <p class="text-xs text-slate-200/95 leading-relaxed">Predictable private-patient booking pipelines and medical authority positioning.</p>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(220,38,38,0.45)] active:scale-95 transition-transform" onclick="event.stopPropagation();">
+                <span>Explore Strategy</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="mob-acc-item" data-mob-acc="4" role="button" tabindex="0" aria-expanded="false">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh93TYX5mT5QUolxjtWYry6GqjRPh_vJFcc4J_sG2077xYrPumKtiv3lc4YvgBRjHBDkXif_RwE6dtclGNXb5rpJoFLn3_eFpeKdwFc7WrczhbaeZwM90Cs-XIn2eDEwNeJ94B-fJeLuri0mTOEZslG0friZ_gjn7qxjxnFlSQ7UvbKDM2n-8Mf0-G-8zOW_QNGQYkx5JpxDLn7zZXCSqobjpaivjg5JlonIb6l1Ky" alt="Tech Startups &amp; Scaleups" class="mob-acc-img" loading="lazy" decoding="async">
+            <div class="mob-acc-scrim"></div>
+            <div class="mob-acc-top-glow"></div>
+
+            <!-- Header Strip (Always Visible) -->
+            <div class="mob-acc-head">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="mob-acc-icon-box">
+                  <span class="material-symbols-outlined text-[18px]">speed</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="mob-acc-num">05</span>
+                  <h3 class="mob-acc-title">Tech Startups &amp; Scaleups</h3>
+                </div>
+              </div>
+              <span class="mob-acc-chevron material-symbols-outlined text-[20px]">expand_more</span>
+            </div>
+
+            <!-- Expandable Body -->
+            <div class="mob-acc-body">
+              <p class="text-xs text-slate-200/95 leading-relaxed">Aggressive product-led and sales-assisted GTM acceleration engines for venture innovators.</p>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(220,38,38,0.45)] active:scale-95 transition-transform" onclick="event.stopPropagation();">
+                <span>Explore Strategy</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="mob-acc-item" data-mob-acc="5" role="button" tabindex="0" aria-expanded="false">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdpA8XVBdbonC0ATXs-eySdk71oUCKa0T0YgFiStM58g4mPAMf7-ZiZ0C10yk7Nd0Lz_cdLO6tJf0p-rtLiUNhwFkbq3EQI1v-Eq6m7zte-BT4OroPFJ3ZBjNeTjqw7WgnS5tBtDfSFT5jtqtRLDlCtMlJ8FHdUBjbsFwg0DPomBWz2dieGPO6gopTdySapF5ENSSW5WcQY3DhxNqmOOpe8Jrptd91b9LPce1rqTEb" alt="Hospitality &amp; Boutique Lifestyle" class="mob-acc-img" loading="lazy" decoding="async">
+            <div class="mob-acc-scrim"></div>
+            <div class="mob-acc-top-glow"></div>
+
+            <!-- Header Strip (Always Visible) -->
+            <div class="mob-acc-head">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="mob-acc-icon-box">
+                  <span class="material-symbols-outlined text-[18px]">hotel</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="mob-acc-num">06</span>
+                  <h3 class="mob-acc-title">Hospitality &amp; Boutique Lifestyle</h3>
+                </div>
+              </div>
+              <span class="mob-acc-chevron material-symbols-outlined text-[20px]">expand_more</span>
+            </div>
+
+            <!-- Expandable Body -->
+            <div class="mob-acc-body">
+              <p class="text-xs text-slate-200/95 leading-relaxed">Aesthetic desirability modeling, premium brand equity, and direct reservation dominance.</p>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(220,38,38,0.45)] active:scale-95 transition-transform" onclick="event.stopPropagation();">
+                <span>Explore Strategy</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </a>
+            </div>
           </div>
         </div>
+
+        <script>
+          (function () {
+            const stack = document.getElementById('mob-sector-accordion');
+            if (!stack) return;
+            const panels = Array.from(stack.querySelectorAll('.mob-acc-item'));
+            function openPanel(idx) {
+              panels.forEach((p, i) => {
+                const open = i === idx;
+                p.classList.toggle('is-open', open);
+                p.setAttribute('aria-expanded', open ? 'true' : 'false');
+              });
+            }
+            panels.forEach((p, idx) => {
+              p.addEventListener('click', () => openPanel(idx));
+              p.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(idx); }
+              });
+            });
+          })();
+        </script>
       </div>
 
       <!-- DESKTOP VIEW (&ge;1024px): Silky Smooth Interactive Accordion Track -->
