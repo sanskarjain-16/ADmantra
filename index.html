@@ -706,7 +706,11 @@
 
       #split-track {
         display: flex; align-items: stretch; gap: 2rem;
-        padding: 0.75rem 1.25rem; width: max-content; will-change: transform;
+        padding: 0.75rem 1.25rem; width: max-content;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
       }
       @media (min-width: 768px) {
         #split-track { gap: clamp(2.5rem, 4.5vw, 5rem); padding: 0.5rem 3rem; }
@@ -717,6 +721,7 @@
         flex: 0 0 82vw; max-width: 340px;
         scroll-snap-align: center;
         display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+        contain: layout style paint;
       }
       @media (min-width: 768px) {
         .split-item {
@@ -730,10 +735,11 @@
         display: flex; align-items: center; justify-content: center;
         margin-bottom: 1.15rem;
       }
+      /* Zero-cost radial gradient glow (replaces expensive GPU blur(10px) filter) */
       .split-halo-glow {
-        position: absolute; width: 255px; height: 255px; border-radius: 9999px;
-        background: radial-gradient(circle, rgba(220, 38, 38, 0.34) 0%, rgba(140, 14, 24, 0.14) 46%, transparent 72%);
-        filter: blur(10px); pointer-events: none;
+        position: absolute; width: 290px; height: 290px; border-radius: 9999px;
+        background: radial-gradient(circle, rgba(220, 38, 38, 0.34) 0%, rgba(160, 16, 28, 0.16) 36%, rgba(120, 10, 20, 0.05) 58%, transparent 74%);
+        pointer-events: none;
         transition: transform 0.6s ease, opacity 0.5s ease;
       }
       .split-item:hover .split-halo-glow { transform: scale(1.14); opacity: 1; }
@@ -796,8 +802,8 @@
                   <div class="absolute bottom-3 w-[88%] h-32 rounded-2xl bg-gradient-to-br from-[#1f1d26]/90 via-[#0a0a0f]/95 to-[#1c090e]/90 border border-white/15 shadow-[0_32px_65px_rgba(0,0,0,0.95),0_0_32px_rgba(220,38,38,0.22)]" style="transform: perspective(900px) rotateX(26deg) rotateY(-12deg) rotateZ(-2deg);">
                     <span class="block absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-red-400/70 to-transparent pointer-events-none"></span>
                   </div>
-                  <!-- Sculpted 3D Smoked-Glass Bars + Glowing Rising Beam -->
-                  <svg class="relative z-10 w-[86%] h-[86%] -translate-y-2 drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)]" viewBox="0 0 300 175" fill="none" aria-hidden="true">
+                  <!-- Sculpted 3D Smoked-Glass Bars + Glowing Rising Beam (Zero-blur SVG for silky 60fps) -->
+                  <svg class="relative z-10 w-[86%] h-[86%] -translate-y-2" viewBox="0 0 300 175" fill="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="spBarFront" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
@@ -814,10 +820,6 @@
                         <stop offset="55%" stop-color="#ef4444" />
                         <stop offset="100%" stop-color="#ffb8bf" />
                       </linearGradient>
-                      <filter id="spBeamGlow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="4.5" result="b" />
-                        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                      </filter>
                     </defs>
                     <!-- 3D Glass Bars with subtle top caps -->
                     <rect x="34"  y="118" width="26" height="38" rx="4" fill="url(#spBarFront)" stroke="rgba(255,255,255,0.18)" />
@@ -826,9 +828,10 @@
                     <rect x="154" y="66"  width="26" height="90" rx="4" fill="url(#spBarFront)" stroke="rgba(248,113,113,0.34)" />
                     <rect x="194" y="46"  width="26" height="110" rx="4" fill="url(#spBarFront)" stroke="rgba(248,113,113,0.48)" />
                     <rect x="234" y="28"  width="26" height="128" rx="4" fill="url(#spBarHot)" stroke="#ff8a95" stroke-width="1.2" />
-                    <!-- Glowing Rising Light-Beam Arrow -->
-                    <path d="M28 122 C92 108, 152 80, 240 24" stroke="url(#spBeam)" stroke-width="3.6" stroke-linecap="round" filter="url(#spBeamGlow)" />
-                    <polygon points="256,14 230,17 244,36" fill="#ffc2c8" filter="url(#spBeamGlow)" />
+                    <!-- Soft translucent glow stroke (replaces heavy feGaussianBlur) -->
+                    <path d="M28 122 C92 108, 152 80, 240 24" stroke="rgba(239,68,68,0.34)" stroke-width="10" stroke-linecap="round" />
+                    <path d="M28 122 C92 108, 152 80, 240 24" stroke="url(#spBeam)" stroke-width="3.6" stroke-linecap="round" />
+                    <polygon points="256,14 230,17 244,36" fill="#ffc2c8" />
                     <circle cx="127" cy="86" r="3" fill="#ffffff" />
                     <circle cx="207" cy="46" r="3" fill="#ffccd2" />
                   </svg>
@@ -862,17 +865,13 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-[#060609]/65 via-transparent to-transparent pointer-events-none"></div>
                   </div>
 
-                  <!-- FRONT ARC (wraps cleanly IN FRONT of the portrait!) -->
+                  <!-- FRONT ARC (layered soft glow stroke replaces heavy feGaussianBlur) -->
                   <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" viewBox="0 0 280 220" fill="none" aria-hidden="true">
-                    <defs>
-                      <filter id="ringFrontGlow" x="-20%" y="-40%" width="140%" height="180%">
-                        <feGaussianBlur stdDeviation="3.5" result="b" />
-                        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                      </filter>
-                    </defs>
                     <g transform="rotate(-14 140 118)">
-                      <path d="M 28 118 A 112 36 0 0 0 252 118" stroke="#ff5c6c" stroke-width="2.4" stroke-linecap="round" filter="url(#ringFrontGlow)" />
-                      <circle cx="222" cy="144" r="3.5" fill="#ffffff" filter="url(#ringFrontGlow)" />
+                      <path d="M 28 118 A 112 36 0 0 0 252 118" stroke="rgba(239,68,68,0.3)" stroke-width="8" stroke-linecap="round" />
+                      <path d="M 28 118 A 112 36 0 0 0 252 118" stroke="#ff5c6c" stroke-width="2.4" stroke-linecap="round" />
+                      <circle cx="222" cy="144" r="8" fill="rgba(239,68,68,0.32)" />
+                      <circle cx="222" cy="144" r="3.5" fill="#ffffff" />
                     </g>
                   </svg>
                 </div>
@@ -982,30 +981,31 @@
         const items = Array.from(track.querySelectorAll('.split-item'));
         const dots = Array.from(document.querySelectorAll('#services [data-svc-jump]'));
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let pinned = false, maxShift = 0, currentX = 0, targetX = 0, rafId = null;
+        let pinned = false, maxShift = 0, scrollable = 1, stageTop = 0, lastIdx = -1, currentX = 0, targetX = 0, rafId = null;
 
         function clamp(v, min, max) { return v < min ? min : v > max ? max : v; }
-        function setDots(idx) { dots.forEach((d, i) => d.classList.toggle('is-active', i === idx)); }
+        function setDots(idx) {
+          if (idx === lastIdx) return;
+          lastIdx = idx;
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+        }
         function applyX(x) {
-          track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px, 0, 0)';
+          track.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px, 0, 0)';
           const idx = Math.round(clamp(maxShift > 0 ? x / maxShift : 0, 0, 1) * (items.length - 1));
           setDots(idx);
         }
         function tick() {
           if (reduced) { currentX = targetX; applyX(currentX); rafId = null; return; }
           const diff = targetX - currentX;
-          if (Math.abs(diff) > 0.35) { currentX += diff * 0.14; applyX(currentX); rafId = requestAnimationFrame(tick); }
+          if (Math.abs(diff) > 0.5) { currentX += diff * 0.28; applyX(currentX); rafId = requestAnimationFrame(tick); }
           else { currentX = targetX; applyX(currentX); rafId = null; }
         }
         function onScroll() {
           if (!pinned) return;
-          if (maxShift <= 0) {
-            maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-            if (maxShift > 0) stage.style.height = Math.round(window.innerHeight + maxShift * 1.25) + 'px';
-          }
-          const rect = stage.getBoundingClientRect();
-          const scrollable = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
-          targetX = clamp(-rect.top / scrollable, 0, 1) * maxShift;
+          if (maxShift <= 0) layout();
+          // Pure cached arithmetic — zero forced layout reflows during scroll!
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          targetX = clamp((scrollY - stageTop) / scrollable, 0, 1) * maxShift;
           if (!rafId) rafId = requestAnimationFrame(tick);
         }
         function layout() {
@@ -1022,8 +1022,12 @@
           track.style.paddingRight = sidePad + 'px';
           void track.offsetWidth;
           maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-          const mult = isDesktop ? 1.25 : 0.95;
-          stage.style.height = Math.round(window.innerHeight + maxShift * mult) + 'px';
+          const mult = isDesktop ? 1.15 : 0.9;
+          const totalH = Math.round(window.innerHeight + maxShift * mult);
+          stage.style.height = totalH + 'px';
+          stageTop = stage.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+          scrollable = Math.max(1, totalH - (sticky.offsetHeight || window.innerHeight));
+          lastIdx = -1;
           onScroll();
           currentX = targetX;
           applyX(currentX);
